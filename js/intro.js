@@ -38,7 +38,7 @@ fit(); addEventListener('resize',fit);
 
 let finished=false;
 function finish(){ if(finished) return; finished=true; wrap.classList.add('done'); skipB.classList.remove('on'); document.body.classList.remove('locked'); }
-function frame(){
+function tzFrame(){
   if(finished) return;
   const t=tz.currentTime;
   if(gl && tz.readyState>=2){
@@ -48,7 +48,7 @@ function frame(){
   wrap.classList.toggle('keyed',t>=GREEN_IN-.05);
   skipB.classList.toggle('on',t<SKIP_TO-.3 && !tz.paused);
   if(t>=ALL_GREEN || !gl && t>=GREEN_IN) finish();
-  requestAnimationFrame(frame);
+  requestAnimationFrame(tzFrame);
 }
 tz.addEventListener('ended',()=>{ SB.hidden=true; tapB.hidden=true; finish(); });
 tz.addEventListener('error',finish);
@@ -63,10 +63,15 @@ async function start(){
     try{ tz.muted=true; await tz.play(); tapB.hidden=false; addEventListener('pointerdown',soundOn); addEventListener('keydown',soundOn); }
     catch(e2){ finish(); return; }
   }
-  requestAnimationFrame(frame);
+  requestAnimationFrame(tzFrame);
 }
 start();
-skipB.onclick=e=>{ e.stopPropagation(); tz.currentTime=SKIP_TO; skipB.classList.remove('on'); };
+function skip(){ if(finished) return; if(tz.currentTime<SKIP_TO) tz.currentTime=SKIP_TO; skipB.classList.remove('on'); }
+skipB.onclick=e=>{ e.stopPropagation(); skip(); };
+// trying to scroll during the teaser skips straight to the reveal, and the page never stays locked
+addEventListener('wheel',skip,{passive:true}); addEventListener('touchmove',skip,{passive:true});
+addEventListener('keydown',e=>{ if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','PageDown','PageUp',' '].includes(e.key)) skip(); });
+setTimeout(finish,26000);
 tapB.onclick=e=>{ e.stopPropagation(); soundOn(); };
 
 SB.onclick=e=>{ e.stopPropagation(); tz.muted=!tz.muted; tapB.hidden=true; SB.innerHTML=tz.muted?S_OFF:S_ON; };
