@@ -1,0 +1,23 @@
+/* ============ tokens: the smallest decisions of the brand ============ */
+@font-face{font-family:"FriendsF";src:url("../assets/fonts/friends.ttf") format("truetype");font-display:block}
+:root{
+  /* colour: the world */
+  --door:#9F8AC8;    /* the purple door */
+  --yellow:#E2B33C;  /* the peephole frame, the rod, Rachel's workplaces */
+  --plum:#2A2236;    /* ink */
+  --cream:#F6F0E4;   /* paper, tickets */
+  /* colour: the five eras */
+  --era-1:#C8693A;   /* S1–2 couch orange */
+  --era-2:#5F6F3A;   /* S3–4 olive */
+  --era-3:#8A7B6A;   /* S5–7 Ralph Lauren taupe */
+  --era-4:#7A2E3A;   /* S8–9 bordeaux */
+  --era-5:#0055A4;   /* S10 Paris blue */
+  --era:var(--era-1); /* the live era colour, set while scrolling */
+  /* type */
+  --serif:'Newsreader',Georgia,serif;          /* big italic lines */
+  --sans:'Assistant',system-ui,sans-serif;     /* everything small */
+  --friends:"FriendsF",'Newsreader',serif;     /* the small "The One…" line */
+  /* motion */
+  --ease-out:cubic-bezier(.2,.9,.3,1);
+  --ease-swing:cubic-bezier(.25,1.25,.35,1);
+}

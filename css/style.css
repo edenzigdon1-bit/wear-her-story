@@ -1,7 +1,3 @@
-
-@font-face{font-family:"FriendsF";src:url("../assets/fonts/friends.ttf") format("truetype");font-display:block}
-:root{--door:#9F8AC8;--plum:#2A2236;--cream:#F6F0E4;--yellow:#E2B33C;
-  --serif:'Newsreader',Georgia,serif;--sans:'Assistant',system-ui,sans-serif;--friends:"FriendsF",'Newsreader',serif;--era:#C8693A}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{scrollbar-width:none}html::-webkit-scrollbar{display:none}

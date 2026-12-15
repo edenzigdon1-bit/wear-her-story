@@ -3,14 +3,15 @@ const look=k=>`assets/looks/${k}.webp`;
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;
 const $=id=>document.getElementById(id);
+const tok=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 const ERAS=[
- {ss:'SEASONS 1–2',nm:'The One Where She’s on Her Own',c:'#C8693A'},
- {ss:'SEASONS 3–4',nm:'The One Where Rachel Quits',c:'#5F6F3A'},
- {ss:'SEASONS 5–7',nm:'The One at Ralph Lauren',c:'#8A7B6A'},
- {ss:'SEASONS 8–9',nm:'The One Where She Has It All',c:'#7A2E3A'},
- {ss:'SEASON 10',nm:'The One Where She Got Off the Plane',c:'#0055A4'}
+ {ss:'SEASONS 1–2',nm:'The One Where She’s on Her Own',c:tok('--era-1')},
+ {ss:'SEASONS 3–4',nm:'The One Where Rachel Quits',c:tok('--era-2')},
+ {ss:'SEASONS 5–7',nm:'The One at Ralph Lauren',c:tok('--era-3')},
+ {ss:'SEASONS 8–9',nm:'The One Where She Has It All',c:tok('--era-4')},
+ {ss:'SEASON 10',nm:'The One Where She Got Off the Plane',c:tok('--era-5')}
 ];
 const RL='Ralph Lauren', BL='Bloomingdale’s', LV='Louis Vuitton', ZA='Zara', HM='H&M', LE='Levi’s', MA='Mango';
 const LKEY={[RL]:'rl',[BL]:'bl',[LV]:'lv',[ZA]:'za',[HM]:'hm',[LE]:'le',[MA]:'ma'};

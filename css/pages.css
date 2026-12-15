@@ -1,0 +1,33 @@
+/* ============ the story page and the system page ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--plum);font-family:var(--sans);font-size:19px;line-height:1.55}
+a{color:inherit}
+.page{max-width:1080px;margin:0 auto;padding:12vh 6vw 16vh}
+.page>header{margin-bottom:12vh}
+.t-small{font-family:var(--friends);letter-spacing:.04em;display:block;line-height:1;font-size:30px}
+.t-big{font-family:var(--serif);font-style:italic;font-weight:500;display:block;line-height:.92;font-size:clamp(56px,9vw,120px);letter-spacing:-.01em}
+.nav{display:flex;gap:28px;margin-top:36px;font-weight:700;font-size:16px}
+section{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:56px 0;border-top:1.5px solid var(--plum)}
+section h2{font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:800;padding-top:8px}
+.lead{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1.1}
+.lines p{font-family:var(--serif);font-size:30px;line-height:1.25;margin-bottom:14px}
+.lines b{font-family:var(--sans);font-size:13px;letter-spacing:.24em;text-transform:uppercase;display:block;margin-bottom:2px}
+.prose p{margin-bottom:18px;max-width:66ch}
+.letter{background:#fff;padding:56px 60px;font-family:var(--serif);font-size:21px;line-height:1.6;box-shadow:0 20px 50px rgba(42,34,54,.12);max-width:680px}
+.letter p{margin-bottom:18px}
+.letter .sig{font-style:italic;font-size:26px}
+.todo{background:var(--yellow);padding:2px 8px;border-radius:4px;font-size:15px;font-weight:700}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.sw{border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(42,34,54,.12)}
+.sw i{display:block;height:96px}
+.sw span{display:block;padding:10px 12px;font-size:14px;line-height:1.35}
+.sw code{font-size:12px;opacity:.7}
+.types>div{padding:18px 0;border-bottom:1px solid rgba(42,34,54,.15)}
+.types small{display:block;font-size:13px;opacity:.7;margin-top:4px}
+.board{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end}
+.cell{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.cell>small{font-size:13px;opacity:.7}
+.dark{background:var(--era-1);padding:28px;border-radius:12px}
+.mock{position:relative}
+.links{display:flex;flex-direction:column;gap:10px;font-size:22px}
+@media (max-width:760px){section{grid-template-columns:1fr;gap:16px}}
