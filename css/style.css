@@ -13,45 +13,15 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #play{width:13vh;height:13vh;border-radius:50%;border:2px solid var(--yellow);display:grid;place-items:center;transition:transform .4s cubic-bezier(.3,1.6,.4,1),background .3s}
 #play:hover{transform:scale(1.08);background:rgba(226,179,60,.12)}
 #play svg{width:36%;fill:var(--yellow);margin-left:8%}
-#teaser{position:fixed;inset:0;z-index:70;overflow:hidden;background:var(--plum);pointer-events:none}
-#teaser.gone{display:none}
-.cut{position:absolute;inset:0;display:grid;place-items:center;opacity:0}
-.cut.on{opacity:1}
-.cut .obj{width:62vh;max-width:60vw;filter:drop-shadow(0 18px 26px rgba(0,0,0,.28));transform:scale(.7) rotate(-6deg)}
-.cut.on .obj{animation:pop 1s cubic-bezier(.2,1.4,.4,1) forwards}
-.cut .obj2{position:absolute;width:28vh;right:14vw;bottom:10vh;transform:rotate(8deg) scale(0);filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
-.cut.on .obj2{animation:pop2 .9s .18s cubic-bezier(.2,1.5,.4,1) forwards}
-.cut .ss{position:absolute;left:5vw;top:6vh;font-weight:800;letter-spacing:.28em;font-size:1.6vh;opacity:.85}
-.cut .huge{position:absolute;left:5vw;bottom:6vh;font-family:var(--serif);font-style:italic;font-size:12vh;line-height:.9;max-width:70vw;opacity:0;transform:translateY(4vh)}
-.cut.on .huge{animation:rise .7s .05s cubic-bezier(.2,.9,.3,1) forwards}
-@keyframes pop{to{transform:scale(1) rotate(-2deg)}}
-@keyframes pop2{to{transform:scale(1) rotate(5deg)}}
-@keyframes rise{to{opacity:1;transform:none}}
-.cut.title{background:var(--plum);text-align:center}
-.cut.title h1{color:var(--cream)}
-.cut.title .t-small{font-size:5.6vh;color:var(--yellow);opacity:0;transform:translateY(2vh)}
-.cut.title .t-big{font-size:15vh;opacity:0;transform:translateY(3vh);font-weight:500}
-.cut.title.on .t-small{animation:rise .8s .1s forwards}
-.cut.title.on .t-big{animation:rise 1s .45s cubic-bezier(.2,.9,.3,1) forwards}
-
-/* ---------- 1. doors ---------- */
-#doors{position:fixed;inset:0;z-index:60;perspective:1800px;pointer-events:none}
-#doors.gone{display:none}
-#doors .jamb{position:absolute;inset:0;border:3.2vh solid var(--yellow);box-shadow:inset 0 0 0 .5vh #b88a1f;z-index:3;transition:transform 1.6s cubic-bezier(.6,0,.2,1),opacity 1.2s .6s}
-#doors .leaf{position:absolute;top:0;bottom:0;width:50%;background:var(--door);transition:transform 1.7s cubic-bezier(.65,0,.25,1);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-#doors .leaf.l{left:0;transform-origin:0 50%}
-#doors .leaf.r{right:0;transform-origin:100% 50%}
-#doors .leaf:before,#doors .leaf:after{content:"";position:absolute;left:14%;right:14%;border:.5vh solid rgba(42,34,54,.14);border-radius:.6vh;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-#doors .leaf:before{top:9%;height:38%}
-#doors .leaf:after{top:53%;height:38%}
-#doors .knob{position:absolute;top:52%;width:2.6vh;height:2.6vh;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,var(--yellow) 45%,#8a6416);z-index:2}
-#doors .leaf.l .knob{right:7%}
-#doors .leaf.r .knob{left:7%}
-#doors .eye{position:absolute;left:50%;top:30%;width:1.8vh;height:1.8vh;margin-left:-.9vh;border-radius:50%;background:#2a2236;box-shadow:0 0 0 .5vh var(--yellow);z-index:4;transition:opacity .4s}
-#doors.open .leaf.l{transform:rotateY(-104deg)}
-#doors.open .leaf.r{transform:rotateY(104deg)}
-#doors.open .jamb{transform:scale(1.5);opacity:0}
-#doors.open .eye{opacity:0}
+/* the teaser: the Friends opening, then the green screen slides away to reveal the site */
+#tz{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:70;background:#000;pointer-events:none;opacity:0;transition:opacity .4s}
+#tz.on{opacity:1}
+#tz.done{visibility:hidden}
+#skip{position:fixed;right:4vw;bottom:6vh;z-index:75;color:var(--cream);font-weight:700;font-size:1.8vh;letter-spacing:.04em;padding:1.3vh 2.6vh;border-radius:99px;
+  box-shadow:inset 0 0 0 1.5px rgba(246,240,228,.8);background:rgba(42,34,54,.35);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s,background .25s}
+#skip span{font-family:var(--serif);font-style:italic;margin-left:.4em}
+#skip.on{opacity:1;pointer-events:auto}
+#skip:hover{background:var(--yellow);color:var(--plum);box-shadow:none}
 
 /* ---------- 2. the scroll world ---------- */
 #view{position:fixed;inset:0;overflow:hidden}
@@ -145,5 +115,5 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #cursor{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;z-index:100;pointer-events:none;opacity:0;transition:opacity .3s;
   background:conic-gradient(var(--yellow) var(--p,0%),rgba(226,179,60,.25) 0);-webkit-mask:radial-gradient(circle,transparent 15px,#000 16px);mask:radial-gradient(circle,transparent 15px,#000 16px)}
 #cursor.on{opacity:1}
-#sound{position:fixed;right:2.4vw;top:4.4vh;z-index:90;width:4.4vh;height:4.4vh;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--cream);color:var(--cream);display:grid;place-items:center}
+#sound{position:fixed;right:2.4vw;top:4.4vh;z-index:90;background:rgba(42,34,54,.35);backdrop-filter:blur(6px);width:4.4vh;height:4.4vh;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--cream);color:var(--cream);display:grid;place-items:center}
 #sound svg{width:45%}

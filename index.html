@@ -12,8 +12,8 @@
 <body class="locked">
 
 <div id="intro"><button id="play" aria-label="Play"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z"/></svg></button></div>
-<div id="teaser"></div>
-<div id="doors"><div class="leaf l"><span class="knob"></span></div><div class="leaf r"><span class="knob"></span></div><div class="jamb"></div><span class="eye"></span></div>
+<video id="tz" src="assets/teaser.mp4" playsinline preload="auto"></video>
+<button id="skip">Skip intro <span>→</span></button>
 
 <div id="view">
   <section id="hero">
@@ -42,7 +42,6 @@
 
 <div id="cursor"></div>
 <button id="sound" hidden aria-label="Sound"></button>
-<audio id="theme" src="theme.mp3" preload="auto"></audio>
 
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
 <script src="js/data.js"></script>
