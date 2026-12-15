@@ -1,36 +1,73 @@
 /* ---------- teaser: the Friends opening, focused on Rachel ----------
-   At 20.3 s the frame is pushed right and a green screen comes in from the left.
-   The green is the site itself: wherever the video is green, the page shows through.
-   The song keeps playing under the site until the video ends. */
-const tz=$('tz'), skipB=$('skip'), SB=$('sound');
-const SKIP_TO=19.9;
-// how much of the frame width is green, measured from the video: [time, fraction]
-const GREEN=[[20.32,0],[20.333,.35],[21.6,.968],[21.62,1]];
-function greenAt(t){
-  if(t<GREEN[0][0]) return 0;
-  for(let i=1;i<GREEN.length;i++){ const [t1,g1]=GREEN[i]; if(t<=t1){ const [t0,g0]=GREEN[i-1]; return g0+(g1-g0)*(t-t0)/(t1-t0); } }
-  return 1;
-}
-function revealFrame(){
-  const t=tz.currentTime, g=greenAt(t);
-  // the video fills the screen like object-fit:cover, so map the green edge to screen pixels
-  const vw=innerWidth, vh=innerHeight, dw=Math.max(vw,vh*16/9), ox=(vw-dw)/2, edge=clamp(ox+g*dw,0,vw);
-  tz.style.clipPath=edge>0?`inset(0 0 0 ${edge}px)`:'none';
-  skipB.classList.toggle('on',t<SKIP_TO-.3 && !tz.paused);
-  if(g>=1 && !tz.classList.contains('done')){ tz.classList.add('done'); document.body.classList.remove('locked'); }
-  if(!tz.ended) requestAnimationFrame(revealFrame);
-}
-tz.addEventListener('ended',()=>{ SB.hidden=true; skipB.classList.remove('on'); tz.classList.add('done'); document.body.classList.remove('locked'); });
-
-$('play').onclick=()=>{
-  scrollTo(0,0); $('intro').classList.add('gone');
-  tz.currentTime=0; tz.muted=false; tz.classList.add('on');
-  tz.play().then(()=>{ SB.hidden=false; SB.innerHTML=S_ON; requestAnimationFrame(revealFrame); })
-    .catch(()=>{ tz.classList.add('done'); document.body.classList.remove('locked'); });
-};
-skipB.onclick=()=>{ tz.currentTime=SKIP_TO; skipB.classList.remove('on'); };
-
+   It starts by itself when the site opens. At 19.6 s the frame is pushed right and a green
+   screen comes in from the left: the canvas drops every green pixel, so the poster behind
+   shows through and the green itself is never seen. The song keeps playing under the site
+   until the video ends. */
 /* ---------- sound on / off, in the site's own language ---------- */
 const S_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>', S_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
-SB.onclick=()=>{ tz.muted=!tz.muted; SB.innerHTML=tz.muted?S_OFF:S_ON; };
+const tz=$('tz'), wrap=$('tzWrap'), cv=$('tzCv'), skipB=$('skip'), SB=$('sound'), tapB=$('tapSound');
+const SKIP_TO=19.6, GREEN_IN=20.3, ALL_GREEN=21.65;
+
+/* WebGL chroma key: transparent where the pixel is screen green, with a soft edge and no green fringe */
+const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true});
+let prog=null, tex=null, uScale, uOff;
+if(gl){
+  const vs=`attribute vec2 p;varying vec2 uv;uniform vec2 sc,of;void main(){gl_Position=vec4(p,0.,1.);uv=(vec2(p.x,-p.y)*.5+.5)*sc+of;}`;
+  const fs=`precision mediump float;varying vec2 uv;uniform sampler2D t;void main(){
+    vec3 c=texture2D(t,uv).rgb; float k=c.g-max(c.r,c.b);
+    float a=1.-smoothstep(.12,.28,k);
+    c.g=min(c.g,max(c.r,c.b)+.04);            // remove green spill on the edge
+    gl_FragColor=vec4(c*a,a);}`;
+  const sh=(type,src)=>{ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; };
+  prog=gl.createProgram(); gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(prog); gl.useProgram(prog);
+  const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(prog,'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  tex=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,tex);
+  [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(p=>gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE));
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  uScale=gl.getUniformLocation(prog,'sc'); uOff=gl.getUniformLocation(prog,'of');
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+}
+function fit(){ // fill the screen like object-fit: cover
+  const dpr=Math.min(devicePixelRatio||1,2), W=innerWidth, H=innerHeight;
+  cv.width=W*dpr; cv.height=H*dpr; if(!gl) return; gl.viewport(0,0,cv.width,cv.height);
+  const va=16/9, sa=W/H; let sx=1, sy=1; if(sa>va) sy=va/sa; else sx=sa/va;
+  gl.uniform2f(uScale,sx,sy); gl.uniform2f(uOff,(1-sx)/2,(1-sy)/2);
+}
+fit(); addEventListener('resize',fit);
+
+let finished=false;
+function finish(){ if(finished) return; finished=true; wrap.classList.add('done'); skipB.classList.remove('on'); document.body.classList.remove('locked'); }
+function frame(){
+  if(finished) return;
+  const t=tz.currentTime;
+  if(gl && tz.readyState>=2){
+    gl.bindTexture(gl.TEXTURE_2D,tex); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,tz);
+    gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  }
+  wrap.classList.toggle('keyed',t>=GREEN_IN-.05);
+  skipB.classList.toggle('on',t<SKIP_TO-.3 && !tz.paused);
+  if(t>=ALL_GREEN || !gl && t>=GREEN_IN) finish();
+  requestAnimationFrame(frame);
+}
+tz.addEventListener('ended',()=>{ SB.hidden=true; tapB.hidden=true; finish(); });
+tz.addEventListener('error',finish);
+
+/* start by itself. Browsers allow sound only after the visitor touches the page,
+   so if they refuse, the teaser plays silently and the first touch turns the sound on. */
+scrollTo(0,0);
+function soundOn(){ tz.muted=false; tapB.hidden=true; SB.hidden=false; SB.innerHTML=S_ON; removeEventListener('pointerdown',soundOn); removeEventListener('keydown',soundOn); }
+async function start(){
+  try{ tz.muted=false; await tz.play(); SB.hidden=false; SB.innerHTML=S_ON; }
+  catch(e){
+    try{ tz.muted=true; await tz.play(); tapB.hidden=false; addEventListener('pointerdown',soundOn); addEventListener('keydown',soundOn); }
+    catch(e2){ finish(); return; }
+  }
+  requestAnimationFrame(frame);
+}
+start();
+skipB.onclick=e=>{ e.stopPropagation(); tz.currentTime=SKIP_TO; skipB.classList.remove('on'); };
+tapB.onclick=e=>{ e.stopPropagation(); soundOn(); };
+
+SB.onclick=e=>{ e.stopPropagation(); tz.muted=!tz.muted; tapB.hidden=true; SB.innerHTML=tz.muted?S_OFF:S_ON; };
 history.scrollRestoration='manual';

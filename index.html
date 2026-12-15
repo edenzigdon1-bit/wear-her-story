@@ -11,8 +11,8 @@
 </head>
 <body class="locked">
 
-<div id="intro"><button id="play" aria-label="Play"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z"/></svg></button></div>
-<video id="tz" src="assets/teaser.mp4" playsinline preload="auto"></video>
+<div id="tzWrap"><canvas id="tzCv"></canvas></div>
+<video id="tz" src="assets/teaser.mp4" playsinline autoplay muted preload="auto"></video>
 <button id="skip">Skip intro <span>→</span></button>
 
 <div id="view">
@@ -42,6 +42,7 @@
 
 <div id="cursor"></div>
 <button id="sound" hidden aria-label="Sound"></button>
+<button id="tapSound" hidden>Sound on</button>
 
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
 <script src="js/data.js"></script>

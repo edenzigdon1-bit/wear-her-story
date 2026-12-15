@@ -8,15 +8,14 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .t-big{font-family:var(--serif);font-style:italic;font-weight:600;display:block;line-height:.92;letter-spacing:-.01em}
 
 /* ---------- 0. start + teaser ---------- */
-#intro{position:fixed;inset:0;z-index:80;background:var(--plum);display:grid;place-items:center;transition:opacity .6s}
-#intro.gone{opacity:0;pointer-events:none}
-#play{width:13vh;height:13vh;border-radius:50%;border:2px solid var(--yellow);display:grid;place-items:center;transition:transform .4s cubic-bezier(.3,1.6,.4,1),background .3s}
-#play:hover{transform:scale(1.08);background:rgba(226,179,60,.12)}
-#play svg{width:36%;fill:var(--yellow);margin-left:8%}
-/* the teaser: the Friends opening, then the green screen slides away to reveal the site */
-#tz{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:70;background:#000;pointer-events:none;opacity:0;transition:opacity .4s}
-#tz.on{opacity:1}
-#tz.done{visibility:hidden}
+/* the teaser plays on a canvas that drops every green pixel, so the site shows through and no green is ever seen */
+#tzWrap{position:fixed;inset:0;z-index:70;background:#000;pointer-events:none}
+#tzWrap.keyed{background:transparent}
+#tzWrap.done{display:none}
+#tzCv{position:absolute;inset:0;width:100%;height:100%}
+#tz{position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
+#tapSound{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);z-index:75;color:var(--plum);background:var(--yellow);font-weight:700;font-size:1.8vh;letter-spacing:.04em;padding:1.3vh 2.8vh;border-radius:99px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 1.2vh rgba(226,179,60,.25)}}
 #skip{position:fixed;right:4vw;bottom:6vh;z-index:75;color:var(--cream);font-weight:700;font-size:1.8vh;letter-spacing:.04em;padding:1.3vh 2.6vh;border-radius:99px;
   box-shadow:inset 0 0 0 1.5px rgba(246,240,228,.8);background:rgba(42,34,54,.35);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s,background .25s}
 #skip span{font-family:var(--serif);font-style:italic;margin-left:.4em}
