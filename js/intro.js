@@ -37,7 +37,7 @@ function fit(){ // fill the screen like object-fit: cover
 fit(); addEventListener('resize',fit);
 
 let finished=false;
-function finish(){ if(finished) return; finished=true; wrap.classList.add('done'); skipB.classList.remove('on'); document.body.classList.remove('locked'); }
+function finish(){ if(finished) return; finished=true; wrap.classList.add('done'); tz.classList.add('done'); skipB.classList.remove('on'); document.body.classList.remove('locked'); }
 function tzFrame(){
   if(finished) return;
   const t=tz.currentTime;
@@ -45,7 +45,7 @@ function tzFrame(){
     gl.bindTexture(gl.TEXTURE_2D,tex); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,tz);
     gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   }
-  wrap.classList.toggle('keyed',t>=GREEN_IN-.05);
+  const k=t>=GREEN_IN-.05; wrap.classList.toggle('keyed',k); tz.classList.toggle('keyed',k);
   skipB.classList.toggle('on',t<SKIP_TO-.3 && !tz.paused);
   if(t>=ALL_GREEN || !gl && t>=GREEN_IN) finish();
   requestAnimationFrame(tzFrame);
@@ -66,6 +66,7 @@ async function start(){
   requestAnimationFrame(tzFrame);
 }
 start();
+setTimeout(()=>{ if(tz.currentTime<.2) finish(); },5000);
 function skip(){ if(finished) return; if(tz.currentTime<SKIP_TO) tz.currentTime=SKIP_TO; skipB.classList.remove('on'); }
 skipB.onclick=e=>{ e.stopPropagation(); skip(); };
 // trying to scroll during the teaser skips straight to the reveal, and the page never stays locked
