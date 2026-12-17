@@ -67,7 +67,9 @@ async function start(){
 }
 start();
 setTimeout(()=>{ if(tz.currentTime<.2) finish(); },5000);
-function skip(){ if(finished) return; if(tz.currentTime<SKIP_TO) tz.currentTime=SKIP_TO; skipB.classList.remove('on'); }
+function skip(){ if(finished) return; if(tz.currentTime<SKIP_TO) tz.currentTime=SKIP_TO; skipB.classList.remove('on');
+  setTimeout(finish,2800); }   // never wait on the video: some browsers stall after a jump
+setTimeout(finish,32000);      // and the site always opens, whatever the video does
 skipB.onclick=e=>{ e.stopPropagation(); skip(); };
 // trying to scroll during the teaser skips straight to the reveal, and the page never stays locked
 addEventListener('wheel',skip,{passive:true}); addEventListener('touchmove',skip,{passive:true});

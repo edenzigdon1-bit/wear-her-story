@@ -1,5 +1,5 @@
 /* where each kind of picture lives */
-const VER='1797541734';
+const VER='1797542458';
 const look=k=>`assets/looks/${k}.webp?v=${VER}`;
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;

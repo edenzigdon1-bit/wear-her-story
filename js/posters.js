@@ -85,13 +85,34 @@ const add=(k,html)=>{ const d=P(k); if(d) d.insertAdjacentHTML('beforeend',html)
 // era 1: steam from the cup, the waitress pad turns a page
 add('e1a','<div class="steam" style="left:64%;top:33%"><i></i><i></i><i></i></div>');
 const pad=add('e1b','<div class="page"></div>');
-if(pad) pad.addEventListener('pointerenter',()=>{ const pg=pad.querySelector('.page'); pg.classList.remove('turn'); void pg.offsetWidth; pg.classList.add('turn'); });
-// era 2: a job ad gets circled
+// all of these play by themselves, quietly in the background
+const visible=el=>{ const r=el.getBoundingClientRect(); return r.right>0 && r.left<innerWidth; };
+if(pad) setInterval(()=>{ if(!visible(pad)) return; const pg=pad.querySelector('.page'); pg.classList.remove('turn'); void pg.offsetWidth; pg.classList.add('turn'); },4800);
+// era 2: a job ad gets circled, again and again
 const paper=add('e2a',`<svg class="circle" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" vector-effect="non-scaling-stroke" d="M40.5 58.5 C 39 52, 30 51, 25.5 54.5 C 21 58, 22.5 65.5, 29 67.5 C 35.5 69.5, 42 66.5, 41.5 60.5 C 41.2 57.5, 38 55, 34 55.2"/></svg>`);
-if(paper) paper.addEventListener('pointerenter',()=>paper.classList.add('circled'));
-// era 3: the sketches fan out
+if(paper) setInterval(()=>{ if(!visible(paper)) return; paper.classList.remove('circled','fade'); void paper.offsetWidth; paper.classList.add('circled');
+  setTimeout(()=>paper.classList.add('fade'),4600); },6200);
+// era 3: the sketches fan out and close (CSS loop)
 const sk=P('e3a');
 if(sk){ const src=sk.querySelector('img').src; sk.insertAdjacentHTML('afterbegin',`<img class="fan f1" src="${src}" alt=""><img class="fan f2" src="${src}" alt="">`); }
 // era 4: the mobile keeps turning (CSS); era 5: the answering machine light blinks
 add('e5b','<i class="led" style="left:67.4%;top:49.5%"></i>');
+
+/* ---------- Rachel's outfit: hover to see where it is from ---------- */
+const HERLOOK=['21','08','62','27','07'];   // the rail look Rachel wears on each era poster
+document.querySelectorAll('.poster').forEach((p,ei)=>{
+  const her=p.querySelector('.her'), L=LOOKS.find(l=>l[0]===HERLOOK[ei]); if(!her||!L) return;
+  const box=document.createElement('div'); box.className='htags'; p.appendChild(box);
+  const place=()=>{ box.style.left=her.style.left; box.style.top=her.style.top; box.style.height=her.style.height; box.style.width=(her.offsetWidth||her.getBoundingClientRect().width)+'px'; };
+  her.complete?place():her.addEventListener('load',place); addEventListener('resize',place);
+  L[2].forEach(([it,br,q,y],k)=>{
+    const t=document.createElement('div'); t.className='tag l'+(WORKED.has(br)?' worked':''); t.style.top=((.17+y*.78)*100)+'%';
+    const href=PROD[L[0]+':'+k]||URL[br](encodeURIComponent(q));
+    const note=WORKED.has(br)?`<span class="w">${br===LV?'Her Paris job offer':'Rachel worked here'}</span>`:'';
+    t.innerHTML=`<span class="str"></span><span class="tk"><img class="lg${TALL.has(br)?' tall':''}" src="${logo(br)}" alt="${br}"><span class="more"><span class="it">${q}</span>${note}<a class="go" href="${href}" target="_blank" rel="noopener">${PROD[L[0]+':'+k]?'Shop it':'Find it'} at ${br} →</a></span></span>`;
+    t.onclick=ev=>{ if(ev.target.closest('a')) return; const o=!t.classList.contains('open'); box.querySelectorAll('.tag.open').forEach(x=>x.classList.remove('open')); t.classList.toggle('open',o); };
+    box.appendChild(t); });
+  let hideT=0; const show=()=>{ clearTimeout(hideT); place(); box.classList.add('on'); }, hide=()=>{ hideT=setTimeout(()=>{ box.classList.remove('on'); box.querySelectorAll('.tag.open').forEach(x=>x.classList.remove('open')); },350); };
+  [her,box].forEach(el=>{ el.addEventListener('pointerenter',show); el.addEventListener('pointerleave',hide); });
+});
 })();
