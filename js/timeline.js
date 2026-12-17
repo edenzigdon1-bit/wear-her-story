@@ -10,8 +10,8 @@ ERAS.forEach((e,ei)=>{
   track.appendChild(p); posters.push(p);
   SLOTS.filter(s=>s.era===ei).forEach(s=>{
     const i=slots.length, d=document.createElement('div'); d.className='slot'; d.dataset.i=i; d.setAttribute('data-dwell','');
-    const [cx,t,sw]=FIT[s.look[0]]||[.5,0,.6];
-    d.innerHTML=`<div class="g"><div class="fig" data-cx="${cx}" data-t="${t}" data-sw="${sw}"><img class="hgr" src="assets/hanger-body.png" alt="" draggable="false"><svg class="hook" aria-hidden="true"><path class="h1"/><path class="h2"/></svg><img class="look" src="${look(s.look[0])}" alt="" draggable="false"></div></div>`;
+    const [cx,t,sw,hy=0.005,hw=0.86]=FIT[s.look[0]]||[.5,0,.6];
+    d.innerHTML=`<div class="g"><div class="fig" data-cx="${cx}" data-t="${t}" data-sw="${sw}" data-hy="${hy}" data-hw="${hw}"><img class="hgr" src="assets/hanger-body.png" alt="" draggable="false"><svg class="hook" aria-hidden="true"><path class="h1"/><path class="h2"/></svg><img class="look" src="${look(s.look[0])}" alt="" draggable="false"></div></div>`;
     track.appendChild(d); slots.push(d);
     const im=d.querySelector('.look'); if(im.complete) hang(d); else im.onload=()=>hang(d);
   });
@@ -22,18 +22,23 @@ HZ.forEach(([k,l,t,w,r],n)=>{ const d=document.createElement('div'); d.className
 
 /* ---------- the hanger: a black wooden hanger hidden behind the garment, and its silver hook
    rising from the collar and curling over the rod, so every look really hangs on the rail ---------- */
-const NECK=0.496, DROP=3.4, ROD_C=0.25, ROD_TOP=-0.4, R=0.5;   // vh: collar below rod centre, rod centre and rod top in .g, curl radius
+const NECK=0.496, DROP=3.4, ROD_C=0.25, ROD_H=1.3;   // vh: collar below rod centre, rod centre and thickness in .g
 function hang(d){
   const fig=d.querySelector('.fig'), im=fig.querySelector('.look'), body=fig.querySelector('.hgr'), hook=fig.querySelector('.hook'); if(!im.offsetWidth) return;
-  const vh=innerHeight/100, cx=+fig.dataset.cx, t=+fig.dataset.t, sw=+fig.dataset.sw;
-  const W=im.offsetWidth, Wh=sw*0.94*W, gTop=t*im.offsetHeight, x=cx*W;
-  const mt=ROD_C*vh+DROP*vh-gTop; fig.style.marginTop=mt+'px';
-  const woodTop=gTop+0.5*vh; body.style.width=Wh+'px'; body.style.left=(x-NECK*Wh)+'px'; body.style.top=woodTop+'px';
-  // the hook: the wire comes up in front of the rod, curls over its top and disappears behind it
-  const yt=ROD_TOP*vh-mt, r=R*vh, top=yt-r-0.3*vh, hgt=woodTop+0.6*vh-top, left=x-2*r-0.3*vh, wid=2*r+0.6*vh;
+  const vh=innerHeight/100, cx=+fig.dataset.cx, t=+fig.dataset.t, sw=+fig.dataset.sw, hy=+fig.dataset.hy, hw=+fig.dataset.hw;
+  const W=im.offsetWidth, H=im.offsetHeight, Wh=hw*sw*W, gTop=t*H, x=cx*W;
+  // the hanger sits inside the garment: its arms hide in the shoulders, its neck shows at the collar
+  const woodTop=gTop+hy*H;
+  const mt=ROD_C*vh+DROP*vh-woodTop; fig.style.marginTop=mt+'px';
+  body.style.width=Wh+'px'; body.style.left=(x-NECK*Wh)+'px'; body.style.top=woodTop+'px';
+  // the hook: a wire that rises from the hanger neck and wraps round the rod
+  const rc=ROD_C*vh-mt, r=ROD_H/2*vh+0.16*vh, pad=0.4*vh;
+  const top=rc-r-pad, left=x-2*r-pad, wid=2*r+2*pad, hgt=woodTop+0.5*vh-top;
   hook.style.left=left+'px'; hook.style.top=top+'px'; hook.setAttribute('width',wid); hook.setAttribute('height',hgt); hook.setAttribute('viewBox',`0 0 ${wid} ${hgt}`);
-  const X=x-left, Yt=yt-top;
-  const p=`M${X} ${hgt} L${X} ${Yt} A${r} ${r} 0 0 0 ${X-2*r} ${Yt+0.15*vh}`;
+  const X=x-left, C=rc-top;
+  // up in front of the rod, over its top, then down behind it (the back leg is hidden by the rod)
+  const ry=ROD_H/2*vh, dx=Math.sqrt(Math.max(r*r-ry*ry,0));
+  const p=`M${X} ${hgt} L${X} ${C} A${r} ${r} 0 0 0 ${X-r-dx} ${C-ry}`;
   hook.querySelectorAll('path').forEach(e=>e.setAttribute('d',p));
 }
 addEventListener('resize',()=>slots.forEach(hang));
