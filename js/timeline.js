@@ -4,9 +4,10 @@ const track=$('track'), posters=[], slots=[];
 ERAS.forEach((e,ei)=>{
   const p=document.createElement('div'); p.className='poster';
   const [a,...rest]=e.nm.split(' '); const tail=e.nm.replace(/^The One\s*/,'');
-  p.innerHTML=`<div class="nm"><span class="the">The One</span>${tail}</div>`+
-    EAR[ei].map(([k,l,t,w,r])=>`<div class="pz" style="left:${l}vw;top:${t}vh;width:${w}vh;transform:rotate(${r}deg)"><img src="${prop(k)}" alt="" draggable="false"></div>`).join('')+
-    (HER[ei]?`<img class="her" src="assets/rachel/${HER[ei]}.webp" alt="Rachel" style="left:60vw">`:'');
+  const [sm,bg,tl,tt]=PT[ei], H=HER[ei];
+  p.innerHTML=`<div class="nm" style="left:${tl}vw;top:${tt}vh"><span class="the">${sm}</span>${bg}</div>`+
+    EAR[ei].map(([k,l,t,w,r])=>`<div class="pz" style="left:${l}vw;top:${t}vh;width:${w}vh;transform:rotate(${r}deg)"><img src="${prop(k)}?v=${VER}" alt="" draggable="false"></div>`).join('')+
+    (H?`<img class="her" src="assets/rachel/${H[0]}.webp?v=${VER}" alt="Rachel" style="left:${H[1]}vw;top:${H[2]}vh;height:${H[3]}vh">`:'');
   track.appendChild(p); posters.push(p);
   SLOTS.filter(s=>s.era===ei).forEach(s=>{
     const i=slots.length, d=document.createElement('div'); d.className='slot'; d.dataset.i=i; d.setAttribute('data-dwell','');
@@ -18,7 +19,7 @@ ERAS.forEach((e,ei)=>{
 });
 // general poster: the real objects of all five eras around the title
 HZ.forEach(([k,l,t,w,r],n)=>{ const d=document.createElement('div'); d.className='pz'; d.dataset.d=(n%3)+1;
-  d.style.cssText=`left:${l}vw;top:${t}vh;width:${w}vh;transform:rotate(${r}deg)`; d.innerHTML=`<img src="${prop(k)}" alt="" draggable="false">`; $('hero').appendChild(d); });
+  d.style.cssText=`left:${l}vw;top:${t}vh;width:${w}vh;transform:rotate(${r}deg)`; d.innerHTML=`<img src="${prop(k)}?v=${VER}" alt="" draggable="false">`; $('hero').appendChild(d); });
 
 /* ---------- the hanger: a black wooden hanger hidden behind the garment, and its silver hook
    rising from the collar and curling over the rod, so every look really hangs on the rail ---------- */
@@ -47,7 +48,7 @@ addEventListener('resize',()=>slots.forEach(hang));
 /* ---------- layout along the timeline ---------- */
 let VW,VH,range,G=[],ERA_AT=[];
 function layout(){
-  VW=innerWidth; VH=innerHeight; const PW=VW*.86, SW=Math.max(VH*.36,VW*.22), GAP=VW*.42;
+  VW=innerWidth; VH=innerHeight; const PW=VW*1.04, SW=Math.max(VH*.36,VW*.22), GAP=VW*.42;
   let x=0; G=[]; ERA_AT=[];
   ERAS.forEach((e,ei)=>{
     const p=posters[ei]; p.style.left=x+'px'; p.style.width=VW+'px';
