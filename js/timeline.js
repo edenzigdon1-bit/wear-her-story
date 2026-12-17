@@ -11,13 +11,25 @@ ERAS.forEach((e,ei)=>{
   SLOTS.filter(s=>s.era===ei).forEach(s=>{
     const i=slots.length, d=document.createElement('div'); d.className='slot'; d.dataset.i=i; d.setAttribute('data-dwell','');
     const [cx,t,sw]=FIT[s.look[0]]||[.5,0,.6];
-    d.innerHTML=`<div class="g"><div class="fig" style="--cx:${cx};--t:${t};--sw:${sw};margin-top:calc(3vh - ${t} * 62vh)"><div class="hk"></div>${HBODY}<img class="look" src="${look(s.look[0])}" alt="" draggable="false"></div></div>`;
+    d.innerHTML=`<div class="g"><div class="fig" data-cx="${cx}" data-t="${t}" data-sw="${sw}"><img class="hgr" src="assets/hanger.png" alt="" draggable="false"><img class="look" src="${look(s.look[0])}" alt="" draggable="false"></div></div>`;
     track.appendChild(d); slots.push(d);
+    const im=d.querySelector('.look'); if(im.complete) hang(d); else im.onload=()=>hang(d);
   });
 });
 // general poster: the real objects of all five eras around the title
 HZ.forEach(([k,l,t,w,r],n)=>{ const d=document.createElement('div'); d.className='pz'; d.dataset.d=(n%3)+1;
   d.style.cssText=`left:${l}vw;top:${t}vh;width:${w}vh;transform:rotate(${r}deg)`; d.innerHTML=`<img src="${prop(k)}" alt="" draggable="false">`; $('hero').appendChild(d); });
+
+/* ---------- the hanger: the real hanger sits behind the garment; only its metal hook shows above, curled over the rod ---------- */
+const HOOK=0.1865, NECK=0.496;          // measured on assets/hanger.png: hook height and hook position, as parts of its width
+function hang(d){
+  const fig=d.querySelector('.fig'), im=fig.querySelector('.look'), h=fig.querySelector('.hgr'); if(!im.offsetWidth) return;
+  const vh=innerHeight/100, cx=+fig.dataset.cx, t=+fig.dataset.t, sw=+fig.dataset.sw;
+  const W=im.offsetWidth, Wh=sw*0.94*W, gTop=t*im.offsetHeight, top=gTop+0.5*vh-HOOK*Wh;
+  h.style.width=Wh+'px'; h.style.left=(cx*W-NECK*Wh)+'px'; h.style.top=top+'px';
+  fig.style.marginTop=(-0.55*vh-top)+'px';
+}
+addEventListener('resize',()=>slots.forEach(hang));
 
 /* ---------- layout along the timeline ---------- */
 let VW,VH,range,G=[],ERA_AT=[];

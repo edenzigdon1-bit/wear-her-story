@@ -55,10 +55,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .slot{position:absolute;top:20.4vh;height:79vh;cursor:pointer}
 .slot .g{position:absolute;top:0;left:50%;transform-origin:50% 0;will-change:transform,filter}
 .slot .fig{position:relative;isolation:isolate}
-.slot .hk{position:absolute;left:calc(var(--cx) * 100%);top:calc(var(--t) * 62vh - 3.9vh);width:.55vh;height:5.3vh;transform:translateX(-50%);z-index:0;
-  border-radius:.6vh .6vh 0 0;background:linear-gradient(90deg,#7f796f,#f2efe8 45%,#9a948a);box-shadow:0 0 0 .5px rgba(0,0,0,.25)}
-.slot .hk:before{content:"";position:absolute;left:50%;top:-.05vh;width:1.5vh;height:1.3vh;transform:translateX(-12%);border:.55vh solid #c9c4ba;border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;rotate:-45deg}
-.slot .hb{position:absolute;left:calc(var(--cx) * 100%);top:calc(var(--t) * 62vh + 2.6vh);width:calc(var(--sw) * 50%);transform:translateX(-50%);z-index:0}
+.slot .hgr{position:absolute;z-index:0;pointer-events:none;user-select:none;filter:drop-shadow(0 .3vh .4vh rgba(0,0,0,.25))}
 .slot .look{position:relative;z-index:1;display:block;height:62vh;pointer-events:none;user-select:none}
 .slot.taken .g{opacity:0;transition:opacity .4s}
 
