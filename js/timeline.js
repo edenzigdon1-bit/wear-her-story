@@ -11,7 +11,7 @@ ERAS.forEach((e,ei)=>{
   SLOTS.filter(s=>s.era===ei).forEach(s=>{
     const i=slots.length, d=document.createElement('div'); d.className='slot'; d.dataset.i=i; d.setAttribute('data-dwell','');
     const [cx,t,sw]=FIT[s.look[0]]||[.5,0,.6];
-    d.innerHTML=`<div class="g"><div class="fig" data-cx="${cx}" data-t="${t}" data-sw="${sw}"><img class="hgr" src="assets/hanger.png" alt="" draggable="false"><img class="look" src="${look(s.look[0])}" alt="" draggable="false"></div></div>`;
+    d.innerHTML=`<div class="g"><div class="fig" data-cx="${cx}" data-t="${t}" data-sw="${sw}"><img class="hgr" src="assets/hanger-body.png" alt="" draggable="false"><svg class="hook" aria-hidden="true"><path class="h1"/><path class="h2"/></svg><img class="look" src="${look(s.look[0])}" alt="" draggable="false"></div></div>`;
     track.appendChild(d); slots.push(d);
     const im=d.querySelector('.look'); if(im.complete) hang(d); else im.onload=()=>hang(d);
   });
@@ -20,14 +20,21 @@ ERAS.forEach((e,ei)=>{
 HZ.forEach(([k,l,t,w,r],n)=>{ const d=document.createElement('div'); d.className='pz'; d.dataset.d=(n%3)+1;
   d.style.cssText=`left:${l}vw;top:${t}vh;width:${w}vh;transform:rotate(${r}deg)`; d.innerHTML=`<img src="${prop(k)}" alt="" draggable="false">`; $('hero').appendChild(d); });
 
-/* ---------- the hanger: the real hanger sits behind the garment; only its metal hook shows above, curled over the rod ---------- */
-const HOOK=0.1865, NECK=0.496;          // measured on assets/hanger.png: hook height and hook position, as parts of its width
+/* ---------- the hanger: a black wooden hanger hidden behind the garment, and its silver hook
+   rising from the collar and curling over the rod, so every look really hangs on the rail ---------- */
+const NECK=0.496, DROP=4.2, ROD_C=0.25, R=0.85;   // hook position on the body; vh: collar below rod centre, rod centre in .g, curl radius
 function hang(d){
-  const fig=d.querySelector('.fig'), im=fig.querySelector('.look'), h=fig.querySelector('.hgr'); if(!im.offsetWidth) return;
+  const fig=d.querySelector('.fig'), im=fig.querySelector('.look'), body=fig.querySelector('.hgr'), hook=fig.querySelector('.hook'); if(!im.offsetWidth) return;
   const vh=innerHeight/100, cx=+fig.dataset.cx, t=+fig.dataset.t, sw=+fig.dataset.sw;
-  const W=im.offsetWidth, Wh=sw*0.94*W, gTop=t*im.offsetHeight, top=gTop+0.5*vh-HOOK*Wh;
-  h.style.width=Wh+'px'; h.style.left=(cx*W-NECK*Wh)+'px'; h.style.top=top+'px';
-  fig.style.marginTop=(-0.55*vh-top)+'px';
+  const W=im.offsetWidth, Wh=sw*0.94*W, gTop=t*im.offsetHeight, x=cx*W;
+  const mt=ROD_C*vh+DROP*vh-gTop; fig.style.marginTop=mt+'px';
+  const woodTop=gTop+0.5*vh; body.style.width=Wh+'px'; body.style.left=(x-NECK*Wh)+'px'; body.style.top=woodTop+'px';
+  // the hook, in the figure's own coordinates
+  const yc=ROD_C*vh-mt, r=R*vh, top=yc-r-0.4*vh, hgt=woodTop+0.6*vh-top, left=x-2*r-0.4*vh, wid=2*r+0.8*vh;
+  hook.style.left=left+'px'; hook.style.top=top+'px'; hook.setAttribute('width',wid); hook.setAttribute('height',hgt); hook.setAttribute('viewBox',`0 0 ${wid} ${hgt}`);
+  const X=x-left, Y0=hgt, Yc=yc-top, sx=X, cxl=X-r;
+  const p=`M${X} ${Y0} L${X} ${Yc} A${r} ${r} 0 0 0 ${X-2*r} ${Yc} L${X-2*r} ${Yc+0.55*vh}`;
+  hook.querySelectorAll('path').forEach(e=>e.setAttribute('d',p));
 }
 addEventListener('resize',()=>slots.forEach(hang));
 
