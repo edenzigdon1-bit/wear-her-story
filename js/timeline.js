@@ -14,7 +14,11 @@ ERAS.forEach((e,ei)=>{
     const [cx,t,sw,hy=0.005,hw=0.86]=FIT[s.look[0]]||[.5,0,.6];
     d.innerHTML=`<div class="g"><div class="fig" data-cx="${cx}" data-t="${t}" data-sw="${sw}" data-hy="${hy}" data-hw="${hw}"><img class="hgr" src="assets/hanger-body.png?v=${VER}" alt="" draggable="false"><svg class="hook" aria-hidden="true"><path class="h1"/><path class="h2"/></svg><img class="look" src="${look(s.look[0])}" alt="" draggable="false">${HF.has(s.look[0])?`<img class="hgf" src="assets/looks/hf/${s.look[0]}.png?v=${VER}" alt="" draggable="false">`:''}</div></div>`;
     track.appendChild(d); slots.push(d);
-    const im=d.querySelector('.look'); if(im.complete) hang(d); else im.onload=()=>hang(d);
+    // draw the hanger only once the outfit has really loaded; if a picture fails, fetch it again
+    const im=d.querySelector('.look'); let tries=0;
+    im.addEventListener('load',()=>{ d.classList.add('ready'); hang(d); });
+    im.addEventListener('error',()=>{ if(tries++<4) setTimeout(()=>{ im.src=look(s.look[0])+'&r='+tries; },600*tries); });
+    if(im.complete && im.naturalWidth){ d.classList.add('ready'); hang(d); }
   });
 });
 // general poster: the real objects of all five eras around the title
@@ -25,7 +29,7 @@ HZ.forEach(([k,l,t,w,r],n)=>{ const d=document.createElement('div'); d.className
    rising from the collar and curling over the rod, so every look really hangs on the rail ---------- */
 const NECK=0.496, DROP=2.3, ROD_C=0.25, ROD_H=1.3;   // vh: collar below rod centre, rod centre and thickness in .g
 function hang(d){
-  const fig=d.querySelector('.fig'), im=fig.querySelector('.look'), body=fig.querySelector('.hgr'), hook=fig.querySelector('.hook'); if(!im.offsetWidth) return;
+  const fig=d.querySelector('.fig'), im=fig.querySelector('.look'), body=fig.querySelector('.hgr'), hook=fig.querySelector('.hook'); if(!im.naturalWidth||!im.offsetWidth) return;
   const vh=innerHeight/100, cx=+fig.dataset.cx, t=+fig.dataset.t, sw=+fig.dataset.sw, hy=+fig.dataset.hy, hw=+fig.dataset.hw;
   const W=im.offsetWidth, H=im.offsetHeight, Wh=hw*sw*W, gTop=t*H, x=cx*W;
   // the hanger sits inside the garment: its arms hide in the shoulders, its neck shows at the collar
@@ -92,7 +96,7 @@ function frame(){
   const c=x+VW/2, [rgb,ei]=eraColor(c);
   stage.style.background=`rgb(${rgb.map(Math.round).join(',')})`;
   document.documentElement.style.setProperty('--era',`rgb(${rgb.map(Math.round).join(',')})`);
-  if(ei!==lastEra){ lastEra=ei; $('lSS').textContent=ERAS[ei].ss; $('lNM').textContent=ERAS[ei].nm; }
+  if(ei!==lastEra){ lastEra=ei; $('lSS').textContent=ERAS[ei].ss; }
   $('label').style.opacity=cur>VH*.6?1:0;
   // spotlight: the look in the middle steps forward
   const SW=slots[0].offsetWidth; let best=1e9; centerI=-1;
