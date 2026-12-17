@@ -6,7 +6,7 @@ ERAS.forEach((e,ei)=>{
   const [a,...rest]=e.nm.split(' '); const tail=e.nm.replace(/^The One\s*/,'');
   const [sm,bg,tl,tt]=PT[ei], H=HER[ei];
   p.innerHTML=`<div class="nm" style="left:${tl}vw;top:${tt}vh"><span class="the">${sm}</span>${bg}</div>`+
-    EAR[ei].map(([k,l,t,w,r])=>`<div class="pz" style="left:${l}vw;top:${t}vh;width:${w}vh;transform:rotate(${r}deg)"><img src="${prop(k)}?v=${VER}" alt="" draggable="false"></div>`).join('')+
+    EAR[ei].map(([k,l,t,w,r])=>`<div class="pz" data-k="${k}" style="left:${l}vw;top:${t}vh;width:${w}vh;transform:rotate(${r}deg)"><img src="${prop(k)}?v=${VER}" alt="" draggable="false"></div>`).join('')+
     (H?`<img class="her" src="assets/rachel/${H[0]}.webp?v=${VER}" alt="Rachel" style="left:${H[1]}vw;top:${H[2]}vh;height:${H[3]}vh">`:'');
   track.appendChild(p); posters.push(p);
   SLOTS.filter(s=>s.era===ei).forEach(s=>{
@@ -18,7 +18,7 @@ ERAS.forEach((e,ei)=>{
   });
 });
 // general poster: the real objects of all five eras around the title
-HZ.forEach(([k,l,t,w,r],n)=>{ const d=document.createElement('div'); d.className='pz'; d.dataset.d=(n%3)+1;
+HZ.forEach(([k,l,t,w,r],n)=>{ const d=document.createElement('div'); d.className='pz'; d.dataset.d=(n%3)+1; d.dataset.k=k;
   d.style.cssText=`left:${l}vw;top:${t}vh;width:${w}vh;transform:rotate(${r}deg)`; d.innerHTML=`<img src="${prop(k)}?v=${VER}" alt="" draggable="false">`; $('hero').appendChild(d); });
 
 /* ---------- the hanger: a black wooden hanger hidden behind the garment, and its silver hook

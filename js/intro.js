@@ -37,7 +37,7 @@ function fit(){ // fill the screen like object-fit: cover
 fit(); addEventListener('resize',fit);
 
 let finished=false;
-function finish(){ if(finished) return; finished=true; wrap.classList.add('done'); tz.classList.add('done'); skipB.classList.remove('on'); document.body.classList.remove('locked'); }
+function finish(){ if(finished) return; finished=true; wrap.classList.add('done'); tz.classList.add('done'); skipB.classList.remove('on'); document.body.classList.remove('locked'); dispatchEvent(new Event('introdone')); }
 function tzFrame(){
   if(finished) return;
   const t=tz.currentTime;
