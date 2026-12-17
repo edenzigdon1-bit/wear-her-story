@@ -1,5 +1,5 @@
 /* where each kind of picture lives */
-const VER='1797539679';
+const VER='1797541124';
 const look=k=>`assets/looks/${k}.webp?v=${VER}`;
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;
@@ -117,7 +117,7 @@ const EAR=[ // poster objects per era, placed as in the Figma posters: [image, l
 const CLOSED=new Set(['02','06','09','16','18','22','25','34','37','39','48','49','53','58']);
 const HF=new Set(['01','03','04','05','07','08','10','11','12','13','14','15','17','19','20','21','23','24','26','28','29','30','31','33','35','36','38','40','41','43','44','45','46','47','50','52','54','55','56','57','59','61','62']);   // looks whose neckline shows the hanger inside (assets/looks/hf)
 // Rachel in her best-known look of each era: [image, left vw, top vh, height vh]
-const HER=[['rachel-era1',71.25,1.22,97.44],['rachel-era2',62.01,0,97.44],['rachel-era3',63.4,1.22,97.44],['rachel-era4',65.76,0,97.44],['rachel-era5',62.36,2.56,97.44]];
+const HER=[['rachel-era1',67.99,1.22,97.44],['rachel-era2',59.03,0,97.44],['rachel-era3',60.42,1.22,97.44],['rachel-era4',60.83,0,97.44],['rachel-era5',57.64,2.56,97.44]];
 // poster titles: [small line, big line, left vw, top vh]
 const PT=[['The One Where','She’s On Her Own',5.07,68.56],['The One Where','Rachel Quits',5.9,68.56],['The One At','Ralph Lauren',5.49,68.56],['The One Where','She Has It All',5.07,68.67],['The One Where','She Got<br>Off The Plane',4.17,55.33]];
 
