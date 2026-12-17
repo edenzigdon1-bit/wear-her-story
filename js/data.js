@@ -85,7 +85,6 @@ const LOOKS=[
  ['36',3,[['קרדיגן חלודה',BL,'cardigan',.15,'l'],['שמלת סריג בפסים',BL,'striped knit dress',.6,'r'],['סנדלים',ZA,'block heel sandals',.97,'l']]],
  ['37',4,[['מעיל עור שחור',LV,'leather coat',.3,'l'],['שמלת גולף בורדו',BL,'ribbed turtleneck dress',.15,'r'],['נעלי עקב',ZA,'pointed pumps',.97,'l']]],
  ['46',1,[['שמלת סליפ שחורה',BL,'slip dress',.45,'r'],['חולצת רשת חומה',ZA,'mesh top',.15,'l'],['מגפוני עקב',ZA,'ankle boots',.97,'l']]],
- ['51',1,[['פולו פסים',HM,'striped polo sweater',.15,'l'],['ג׳ינס ישר',LE,'straight jeans',.6,'r'],['תיק כתף',BL,'shoulder bag',.35,'r']]],
  ['57',1,[['חולצה ורודה',BL,'pink shirt',.15,'l'],['מכנסיים אפורים',MA,'grey trousers',.6,'r'],['נעלי עקב',ZA,'pumps',.97,'l']]],
  ['58',1,[['סריג חשוף כתפיים',ZA,'off shoulder sweater',.12,'l'],['חצאית בת ים',BL,'mermaid skirt',.6,'r'],['תיק כחול',BL,'blue shoulder bag',.45,'l']]],
  ['59',1,[['חולצה תפוחה',ZA,'puff sleeve blouse',.12,'l'],['ג׳ינס',LE,'straight jeans',.6,'r'],['נעליים חומות',ZA,'loafers',.97,'l']]],
