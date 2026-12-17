@@ -122,7 +122,10 @@ track.addEventListener('click',ev=>{
   if(Math.abs(slots[i]._c-c)>8){ closeAsk(); scrollTo({top:yFor(i),behavior:'smooth'}); setTimeout(()=>openAsk(i),700); return; }
   openAsk(i);
 });
-function openAsk(i){ sel=i; const a=$('ask'); a.style.top='78vh'; a.classList.add('on'); }
+function openAsk(i){ sel=i; const a=$('ask');
+  // the question sits just under the look, never on it
+  const r=slots[i].querySelector('.look').getBoundingClientRect(), half=a.offsetHeight/2||28;
+  a.style.top=Math.min(r.bottom+half+0.025*innerHeight, innerHeight-half-0.02*innerHeight)+'px'; a.classList.add('on'); }
 function closeAsk(){ sel=-1; $('ask').classList.remove('on'); }
 $('no').onclick=closeAsk;
 $('yes').onclick=async()=>{ const i=sel; closeAsk(); startCam(); openMirror(i); };
