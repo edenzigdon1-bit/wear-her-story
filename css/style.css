@@ -56,10 +56,10 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .slot .g{position:absolute;top:0;left:50%;transform-origin:50% .25vh;will-change:transform,filter}
 .slot .fig{position:relative;isolation:isolate}
 .slot .hgr{position:absolute;z-index:0;pointer-events:none;user-select:none}
-.slot .hook{position:absolute;z-index:0;overflow:visible;pointer-events:none}
+.slot .hook{position:absolute;z-index:0;overflow:visible;pointer-events:none;filter:drop-shadow(.12vh .15vh .1vh rgba(40,25,10,.35))}
 .slot .hook path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.slot .hook .h1{stroke:#6f747c;stroke-width:.42vh}
-.slot .hook .h2{stroke:#eef0f3;stroke-width:.16vh;transform:translate(-.06vh,-.04vh)}
+.slot .hook .h1{stroke:#80858d;stroke-width:.26vh}
+.slot .hook .h2{stroke:#f4f5f7;stroke-width:.09vh;transform:translate(-.04vh,-.03vh)}
 .slot .look{position:relative;z-index:1;display:block;height:62vh;pointer-events:none;user-select:none}
 .slot.taken .g{opacity:0;transition:opacity .4s}
 

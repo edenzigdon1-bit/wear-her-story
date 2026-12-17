@@ -22,18 +22,18 @@ HZ.forEach(([k,l,t,w,r],n)=>{ const d=document.createElement('div'); d.className
 
 /* ---------- the hanger: a black wooden hanger hidden behind the garment, and its silver hook
    rising from the collar and curling over the rod, so every look really hangs on the rail ---------- */
-const NECK=0.496, DROP=4.2, ROD_C=0.25, R=0.85;   // hook position on the body; vh: collar below rod centre, rod centre in .g, curl radius
+const NECK=0.496, DROP=3.4, ROD_C=0.25, ROD_TOP=-0.4, R=0.5;   // vh: collar below rod centre, rod centre and rod top in .g, curl radius
 function hang(d){
   const fig=d.querySelector('.fig'), im=fig.querySelector('.look'), body=fig.querySelector('.hgr'), hook=fig.querySelector('.hook'); if(!im.offsetWidth) return;
   const vh=innerHeight/100, cx=+fig.dataset.cx, t=+fig.dataset.t, sw=+fig.dataset.sw;
   const W=im.offsetWidth, Wh=sw*0.94*W, gTop=t*im.offsetHeight, x=cx*W;
   const mt=ROD_C*vh+DROP*vh-gTop; fig.style.marginTop=mt+'px';
   const woodTop=gTop+0.5*vh; body.style.width=Wh+'px'; body.style.left=(x-NECK*Wh)+'px'; body.style.top=woodTop+'px';
-  // the hook, in the figure's own coordinates
-  const yc=ROD_C*vh-mt, r=R*vh, top=yc-r-0.4*vh, hgt=woodTop+0.6*vh-top, left=x-2*r-0.4*vh, wid=2*r+0.8*vh;
+  // the hook: the wire comes up in front of the rod, curls over its top and disappears behind it
+  const yt=ROD_TOP*vh-mt, r=R*vh, top=yt-r-0.3*vh, hgt=woodTop+0.6*vh-top, left=x-2*r-0.3*vh, wid=2*r+0.6*vh;
   hook.style.left=left+'px'; hook.style.top=top+'px'; hook.setAttribute('width',wid); hook.setAttribute('height',hgt); hook.setAttribute('viewBox',`0 0 ${wid} ${hgt}`);
-  const X=x-left, Y0=hgt, Yc=yc-top, sx=X, cxl=X-r;
-  const p=`M${X} ${Y0} L${X} ${Yc} A${r} ${r} 0 0 0 ${X-2*r} ${Yc} L${X-2*r} ${Yc+0.55*vh}`;
+  const X=x-left, Yt=yt-top;
+  const p=`M${X} ${hgt} L${X} ${Yt} A${r} ${r} 0 0 0 ${X-2*r} ${Yt+0.15*vh}`;
   hook.querySelectorAll('path').forEach(e=>e.setAttribute('d',p));
 }
 addEventListener('resize',()=>slots.forEach(hang));
