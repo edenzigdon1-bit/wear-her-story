@@ -1,5 +1,5 @@
 /* where each kind of picture lives */
-const VER='1797538242';
+const VER='1797538776';
 const look=k=>`assets/looks/${k}.webp?v=${VER}`;
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;
@@ -115,7 +115,7 @@ const EAR=[ // poster objects per era: [image, left vw, top vh, width vh, rotate
  [['e5a',40,30,30,-5],['e5b',64,36,22,5]]];
 // high or closed necklines: the hanger stays hidden inside, only the hook shows
 const CLOSED=new Set(['02','06','09','16','18','22','25','34','37','39','48','49','53','58']);
-const HF=new Set(['01','04','05','07','08','10','11','12','13','14','15','17','19','21','23','24','26','28','29','31','33','35','36','38','40','41','43','45','46','47','50','54','55','56','57','59','61','62']);   // looks whose neckline shows the hanger inside (assets/looks/hf)
+const HF=new Set(['01','03','04','05','07','08','10','11','12','13','14','15','17','19','20','21','23','24','26','28','29','30','31','33','35','36','38','40','41','43','44','45','46','47','50','52','54','55','56','57','59','61','62']);   // looks whose neckline shows the hanger inside (assets/looks/hf)
 const HER=['rachel-era1',null,null,null,null];     // Rachel in her best-known look of each era (more to come)
 
 

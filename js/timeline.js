@@ -11,7 +11,7 @@ ERAS.forEach((e,ei)=>{
   SLOTS.filter(s=>s.era===ei).forEach(s=>{
     const i=slots.length, d=document.createElement('div'); d.className='slot'; d.dataset.i=i; d.setAttribute('data-dwell','');
     const [cx,t,sw,hy=0.005,hw=0.86]=FIT[s.look[0]]||[.5,0,.6];
-    d.innerHTML=`<div class="g"><div class="fig" data-cx="${cx}" data-t="${t}" data-sw="${sw}" data-hy="${hy}" data-hw="${hw}"><img class="hgr" src="assets/hanger-body.png" alt="" draggable="false"><svg class="hook" aria-hidden="true"><path class="h1"/><path class="h2"/></svg><img class="look" src="${look(s.look[0])}" alt="" draggable="false">${HF.has(s.look[0])?`<img class="hgf" src="assets/looks/hf/${s.look[0]}.png?v=${VER}" alt="" draggable="false">`:''}</div></div>`;
+    d.innerHTML=`<div class="g"><div class="fig" data-cx="${cx}" data-t="${t}" data-sw="${sw}" data-hy="${hy}" data-hw="${hw}"><img class="hgr" src="assets/hanger-body.png?v=${VER}" alt="" draggable="false"><svg class="hook" aria-hidden="true"><path class="h1"/><path class="h2"/></svg><img class="look" src="${look(s.look[0])}" alt="" draggable="false">${HF.has(s.look[0])?`<img class="hgf" src="assets/looks/hf/${s.look[0]}.png?v=${VER}" alt="" draggable="false">`:''}</div></div>`;
     track.appendChild(d); slots.push(d);
     const im=d.querySelector('.look'); if(im.complete) hang(d); else im.onload=()=>hang(d);
   });
