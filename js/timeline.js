@@ -1,3 +1,4 @@
+const NECK=0.496, DROP=2.3, ROD_C=0.25, ROD_H=1.3;   // vh: collar below rod centre, rod centre and thickness in .g
 /* ---------- build ---------- */
 const SLOTS=[]; ERAS.forEach((e,ei)=>LOOKS.filter(l=>l[1]===ei).forEach(l=>SLOTS.push({era:ei,look:l})));
 const track=$('track'), posters=[], slots=[];
@@ -27,7 +28,6 @@ HZ.forEach(([k,l,t,w,r],n)=>{ const d=document.createElement('div'); d.className
 
 /* ---------- the hanger: a black wooden hanger hidden behind the garment, and its silver hook
    rising from the collar and curling over the rod, so every look really hangs on the rail ---------- */
-const NECK=0.496, DROP=2.3, ROD_C=0.25, ROD_H=1.3;   // vh: collar below rod centre, rod centre and thickness in .g
 function hang(d){
   const fig=d.querySelector('.fig'), im=fig.querySelector('.look'), body=fig.querySelector('.hgr'), hook=fig.querySelector('.hook'); if(!im.naturalWidth||!im.offsetWidth) return;
   // a real hanger photo: the top of its hook rests on the rod
