@@ -37,7 +37,7 @@ function fit(){ // fill the screen like object-fit: cover
 fit(); addEventListener('resize',fit);
 
 let finished=false;
-function finish(){ if(finished) return; finished=true; wrap.classList.add('done'); tz.classList.add('done'); skipB.classList.remove('on'); document.body.classList.remove('locked'); dispatchEvent(new Event('introdone')); }
+function finish(){ if(finished) return; finished=true; wrap.classList.add('done'); tz.classList.add('done'); setTimeout(()=>wrap.classList.add('gone'),700); skipB.classList.remove('on'); document.body.classList.remove('locked'); dispatchEvent(new Event('introdone')); }
 function tzFrame(){
   if(finished) return;
   const t=tz.currentTime;
@@ -67,8 +67,9 @@ async function start(){
 }
 start();
 setTimeout(()=>{ if(tz.currentTime<.2) finish(); },5000);
-function skip(){ if(finished) return; if(tz.currentTime<SKIP_TO) tz.currentTime=SKIP_TO; skipB.classList.remove('on');
-  setTimeout(finish,2800); }   // never wait on the video: some browsers stall after a jump
+// skip: no jump inside the video (a jump waits on the network and freezes the picture).
+// The teaser fades out at once, the site opens, and the song keeps playing underneath.
+function skip(){ if(finished) return; skipB.classList.remove('on'); finish(); }
 setTimeout(finish,32000);      // and the site always opens, whatever the video does
 skipB.onclick=e=>{ e.stopPropagation(); skip(); };
 // trying to scroll during the teaser skips straight to the reveal, and the page never stays locked

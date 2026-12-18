@@ -11,11 +11,13 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 /* the teaser plays on a canvas that drops every green pixel, so the site shows through and no green is ever seen */
 #tzWrap{position:fixed;inset:0;z-index:70;background:transparent;pointer-events:none}
 #tzWrap.keyed{background:transparent}
-#tzWrap.done{display:none}
+#tzWrap{transition:opacity .55s ease}
+#tzWrap.done{opacity:0}
+#tzWrap.gone{display:none}
 #tzCv{position:absolute;inset:0;width:100%;height:100%}
 #tz{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:69;pointer-events:none;background:#000}
 #tz.keyed{opacity:.003}
-#tz.done{visibility:hidden}
+#tz.done{opacity:0;pointer-events:none}
 #tapSound{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);z-index:75;color:var(--plum);background:var(--yellow);font-weight:700;font-size:1.8vh;letter-spacing:.04em;padding:1.3vh 2.8vh;border-radius:99px;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 1.2vh rgba(226,179,60,.25)}}
 #skip{position:fixed;right:4vw;bottom:6vh;z-index:75;color:var(--cream);font-weight:700;font-size:1.8vh;letter-spacing:.04em;padding:1.3vh 2.6vh;border-radius:99px;
