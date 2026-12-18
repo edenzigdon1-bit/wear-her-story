@@ -201,3 +201,11 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #tryon.on .mframe{transform:translate(-50%,-50%)}
 .mframe .cord{display:none}
 .win{left:11.55%;top:21.61%;width:76.90%;height:57.18%}
+
+/* the mirror, as big as the screen allows: the frame is drawn as a 9-slice so its corners keep their shape */
+.mframe{top:calc(50% + 3.5vh);width:96vw;height:86vh;aspect-ratio:auto}
+.mframe>img.fr{display:none}
+.mframe::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-style:solid;border-width:11vh 10.6vh 10.8vh 10.6vh;
+  border-image:url(../assets/frame-wide.webp) 161 156 158 155 stretch}
+.win{left:10.1vh;top:10.5vh;right:10.1vh;bottom:10.3vh;width:auto;height:auto}
+#back{top:1.6vh;left:2vw;padding:.9vh 2vh;font-size:1.6vh;background:rgba(42,34,54,.35)}
