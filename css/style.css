@@ -191,3 +191,11 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
 /* nothing of a slot shows until its outfit has loaded */
 .slot:not(.ready) .fig{visibility:hidden}
+
+/* real hanger photos: nothing drawn on top */
+.slot.hung .hgr,.slot.hung .hook,.slot.hung .hgf{display:none}
+/* the wide Friends frame for trying on */
+.mframe{top:50%;height:auto;width:min(92vw,158vh);aspect-ratio:1342/745;transform:translate(-50%,-160vh)}
+#tryon.on .mframe{transform:translate(-50%,-50%)}
+.mframe .cord{display:none}
+.win{left:11.55%;top:21.61%;width:76.90%;height:57.18%}

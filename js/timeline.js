@@ -10,14 +10,14 @@ ERAS.forEach((e,ei)=>{
     (H?`<img class="her" src="assets/rachel/${H[0]}.webp?v=${VER}" alt="Rachel" style="left:${H[1]}vw;top:${H[2]}vh;height:${H[3]}vh">`:'');
   track.appendChild(p); posters.push(p);
   SLOTS.filter(s=>s.era===ei).forEach(s=>{
-    const i=slots.length, d=document.createElement('div'); d.className='slot'; d.dataset.i=i; d.setAttribute('data-dwell','');
+    const i=slots.length, d=document.createElement('div'); d.className='slot'+(HG[s.look[0]]!=null?' hung':''); d.dataset.i=i; d.setAttribute('data-dwell','');
     const [cx,t,sw,hy=0.005,hw=0.86]=FIT[s.look[0]]||[.5,0,.6];
-    d.innerHTML=`<div class="g"><div class="fig" data-cx="${cx}" data-t="${t}" data-sw="${sw}" data-hy="${hy}" data-hw="${hw}"><img class="hgr" src="assets/hanger-body.png?v=${VER}" alt="" draggable="false"><svg class="hook" aria-hidden="true"><path class="h1"/><path class="h2"/></svg><img class="look" src="${look(s.look[0])}" alt="" draggable="false">${HF.has(s.look[0])?`<img class="hgf" src="assets/looks/hf/${s.look[0]}.png?v=${VER}" alt="" draggable="false">`:''}</div></div>`;
+    d.innerHTML=`<div class="g"><div class="fig" data-cx="${cx}" data-t="${t}" data-sw="${sw}" data-hy="${hy}" data-hw="${hw}"><img class="hgr" src="assets/hanger-body.png?v=${VER}" alt="" draggable="false"><svg class="hook" aria-hidden="true"><path class="h1"/><path class="h2"/></svg><img class="look" src="${onRail(s.look[0])}"${HG[s.look[0]]!=null?` style="height:${(62/(1-HG[s.look[0]])).toFixed(2)}vh"`:''} alt="" draggable="false">${HF.has(s.look[0])?`<img class="hgf" src="assets/looks/hf/${s.look[0]}.png?v=${VER}" alt="" draggable="false">`:''}</div></div>`;
     track.appendChild(d); slots.push(d);
     // draw the hanger only once the outfit has really loaded; if a picture fails, fetch it again
     const im=d.querySelector('.look'); let tries=0;
     im.addEventListener('load',()=>{ d.classList.add('ready'); hang(d); });
-    im.addEventListener('error',()=>{ if(tries++<4) setTimeout(()=>{ im.src=look(s.look[0])+'&r='+tries; },600*tries); });
+    im.addEventListener('error',()=>{ if(tries++<4) setTimeout(()=>{ im.src=onRail(s.look[0])+'&r='+tries; },600*tries); });
     if(im.complete && im.naturalWidth){ d.classList.add('ready'); hang(d); }
   });
 });
@@ -30,6 +30,8 @@ HZ.forEach(([k,l,t,w,r],n)=>{ const d=document.createElement('div'); d.className
 const NECK=0.496, DROP=2.3, ROD_C=0.25, ROD_H=1.3;   // vh: collar below rod centre, rod centre and thickness in .g
 function hang(d){
   const fig=d.querySelector('.fig'), im=fig.querySelector('.look'), body=fig.querySelector('.hgr'), hook=fig.querySelector('.hook'); if(!im.naturalWidth||!im.offsetWidth) return;
+  // a real hanger photo: the top of its hook rests on the rod
+  if(d.classList.contains('hung')){ fig.style.marginTop=((ROD_C-ROD_H/2-0.1)*innerHeight/100)+'px'; return; }
   const vh=innerHeight/100, cx=+fig.dataset.cx, t=+fig.dataset.t, sw=+fig.dataset.sw, hy=+fig.dataset.hy, hw=+fig.dataset.hw;
   const W=im.offsetWidth, H=im.offsetHeight, Wh=hw*sw*W, gTop=t*H, x=cx*W;
   // the hanger sits inside the garment: its arms hide in the shoulders, its neck shows at the collar
