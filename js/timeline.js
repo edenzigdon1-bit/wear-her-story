@@ -31,7 +31,7 @@ const NECK=0.496, DROP=2.3, ROD_C=0.25, ROD_H=1.3;   // vh: collar below rod cen
 function hang(d){
   const fig=d.querySelector('.fig'), im=fig.querySelector('.look'), body=fig.querySelector('.hgr'), hook=fig.querySelector('.hook'); if(!im.naturalWidth||!im.offsetWidth) return;
   // a real hanger photo: the top of its hook rests on the rod
-  if(d.classList.contains('hung')){ fig.style.marginTop=((ROD_C-ROD_H/2-0.1)*innerHeight/100)+'px'; return; }
+  if(d.classList.contains('hung')){ fig.style.marginTop=((ROD_C-ROD_H/2+0.35)*innerHeight/100)+'px'; return; }
   const vh=innerHeight/100, cx=+fig.dataset.cx, t=+fig.dataset.t, sw=+fig.dataset.sw, hy=+fig.dataset.hy, hw=+fig.dataset.hw;
   const W=im.offsetWidth, H=im.offsetHeight, Wh=hw*sw*W, gTop=t*H, x=cx*W;
   // the hanger sits inside the garment: its arms hide in the shoulders, its neck shows at the collar
