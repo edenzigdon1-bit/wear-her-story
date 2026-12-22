@@ -120,7 +120,10 @@ async function takeShot(){
   x.textBaseline='alphabetic'; x.fillStyle=[1,3,4].includes(s.era)?'#F2C84B':tok('--plum'); x.font='58px FriendsF'; x.fillText('The One Where I',78,1078);
   x.fillStyle='#FBF8F1'; x.font='italic 700 138px Newsreader'; x.fillText('Wear Her Story',72,1208);
   x.font='800 23px Assistant'; x.letterSpacing='6px'; x.fillText(era.ss,78,1288); x.letterSpacing='0px'; x.textAlign='right'; x.font='600 25px Assistant'; x.fillText('edenzigdon.com',W-78,1288); x.textAlign='left';
-  $('save').href=c.toDataURL('image/jpeg',.93); const mine=end.querySelector('.pic'); mine.src=$('save').href; mine.hidden=false;   // it waits for you on the last hanger $('shot').classList.add('on'); $('save').focus({preventScroll:true});
+  $('save').href=c.toDataURL('image/jpeg',.93); 
+  // the picture also waits for you on the last hanger
+  const mine=end.querySelector('.pic'); mine.src=$('save').href; mine.hidden=false;
+  $('shot').classList.add('on'); $('save').focus({preventScroll:true});
 }
 function nine(x,im,X,Y,W,H,[t,r,b,l],k){ const w=im.width,h=im.height, sx=[0,l,w-r],sw=[l,w-l-r,r],sy=[0,t,h-b],sh=[t,h-t-b,b],dx=[X,X+k,X+W-k],dw=[k,W-2*k,k],dy=[Y,Y+k,Y+H-k],dh=[k,H-2*k,k];
   for(let i=0;i<3;i++) for(let j=0;j<3;j++) if(i!==1||j!==1) x.drawImage(im,sx[i],sy[j],sw[i],sh[j],dx[i],dy[j],dw[i],dh[j]); }

@@ -1,5 +1,5 @@
 /* where each kind of picture lives */
-const VER='1797979439';
+const VER='1797979741';
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;
 const $=id=>document.getElementById(id);
