@@ -1,11 +1,12 @@
 /* ============ the story page and the system page ============ */
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--cream);color:var(--plum);font-family:var(--sans);font-size:19px;line-height:1.55}
+body{overflow:visible;background:var(--cream);color:var(--plum);font-family:var(--sans);font-size:19px;line-height:1.55}
 a{color:inherit}
 .page{max-width:1080px;margin:0 auto;padding:12vh 6vw 16vh}
 .page>header{margin-bottom:12vh}
-.t-small{font-family:var(--friends);letter-spacing:.04em;display:block;line-height:1;font-size:30px}
-.t-big{font-family:var(--serif);font-style:italic;font-weight:500;display:block;line-height:.92;font-size:clamp(56px,9vw,120px);letter-spacing:-.01em}
+.page>header .t-small{font-size:clamp(26px,3.6vw,46px);line-height:1.5;margin-bottom:.1em}
+.t-small{font-family:var(--friends);letter-spacing:.04em;display:block;line-height:1.2;font-size:30px}
+.t-big{font-family:var(--serif);font-style:italic;font-weight:700;display:block;line-height:1;font-size:clamp(56px,9vw,120px);letter-spacing:-.01em}
 .nav{display:flex;gap:28px;margin-top:36px;font-weight:700;font-size:16px}
 section{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:56px 0;border-top:1.5px solid var(--plum)}
 section h2{font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:800;padding-top:8px}
@@ -29,5 +30,15 @@ section h2{font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-wei
 .cell>small{font-size:13px;opacity:.7}
 .dark{background:var(--era-1);padding:28px;border-radius:12px}
 .mock{position:relative}
-.links{display:flex;flex-direction:column;gap:10px;font-size:22px}
+.links{grid-column:2;display:flex;flex-direction:column;gap:10px;font-size:22px}
 @media (max-width:760px){section{grid-template-columns:1fr;gap:16px}}
+
+blockquote{font-family:var(--serif);font-style:italic;font-size:40px;line-height:1.15;margin-top:34px}
+blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:16px;margin-top:12px}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:16px;margin-top:10px}
+.shots{display:flex;flex-direction:column;gap:44px;margin-bottom:36px}
+.world{display:grid;grid-template-columns:1fr 1.2fr;gap:36px 28px;align-items:end}
+.world .full{grid-column:1/-1}
+@media (max-width:760px){.links{grid-column:1}.letter{padding:32px 24px}.world{grid-template-columns:1fr}.lead,blockquote{font-size:32px}.lines p{font-size:24px}}
+@media (max-width:760px){.board{gap:22px}.cell{max-width:100%;overflow:hidden}}

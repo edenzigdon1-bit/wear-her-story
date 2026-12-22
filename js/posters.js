@@ -78,6 +78,10 @@ function loop(){
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
+// nobody moved yet? the poster lifts for a moment and shows the rail underneath
+let moved=false; addEventListener('scroll',()=>{ if(scrollY>8) moved=true; },{passive:true});
+function invite(){ if(moved||wearing!==null) return; const t0=performance.now(); (function up(n){ const t=clamp((n-t0)/1500,0,1); peek=moved?0:.2*Math.sin(Math.PI*t)*(1-t*.35); if(t<1&&!moved) requestAnimationFrame(up); else { peek=0; setTimeout(invite,5200); } })(t0); }
+addEventListener('introdone',()=>setTimeout(invite,4200));
 
 /* ---------- era posters ---------- */
 document.querySelectorAll('.poster .nm .the').forEach(prepType);
@@ -99,17 +103,12 @@ if(sk){ const src=sk.querySelector('img').src; sk.insertAdjacentHTML('afterbegin
 add('e5b','<i class="led" style="left:67.4%;top:49.5%"></i>');
 
 /* ---------- Rachel's outfit: hover to see where it is from ---------- */
-const HERLOOK=['21','08','62','27','07'];   // the rail look Rachel wears on each era poster
-document.querySelectorAll('.poster').forEach((p,ei)=>{
-  const her=p.querySelector('.her'), L=LOOKS.find(l=>l[0]===HERLOOK[ei]); if(!her||!L) return;
+posters.forEach((p,ei)=>{
+  const her=p.querySelector('.her'), [id,at]=HERLOOK[ei], L=LOOKS.find(l=>l[0]===id); if(!her||!L) return;
   const box=document.createElement('div'); box.className='htags'; p.appendChild(box);
   const place=()=>{ box.style.left=her.style.left; box.style.top=her.style.top; box.style.height=her.style.height; box.style.width=(her.offsetWidth||her.getBoundingClientRect().width)+'px'; };
   her.complete?place():her.addEventListener('load',place); addEventListener('resize',place);
-  L[2].forEach(([it,br,q,y],k)=>{
-    const t=document.createElement('div'); t.className='tag l'+(WORKED.has(br)?' worked':''); t.style.top=((.17+y*.78)*100)+'%';
-    const href=PROD[L[0]+':'+k]||URL[br](encodeURIComponent(q));
-    const note=WORKED.has(br)?`<span class="w">${br===LV?'Her Paris job offer':'Rachel worked here'}</span>`:'';
-    t.innerHTML=`<span class="str"></span><span class="tk"><img class="lg${TALL.has(br)?' tall':''}" src="${logo(br)}" alt="${br}"><span class="more"><span class="it">${q}</span>${note}<a class="go" href="${href}" target="_blank" rel="noopener">${PROD[L[0]+':'+k]?'Shop it':'Find it'} at ${br} →</a></span></span>`;
+  L[2].forEach((it,k)=>{ const [x,y,side]=at[k], t=makeTag(id,it,k,side); t.style.top=y*100+'%'; t.style[side==='l'?'right':'left']=(side==='l'?1-x:x)*100+'%';
     t.onclick=ev=>{ if(ev.target.closest('a')) return; const o=!t.classList.contains('open'); box.querySelectorAll('.tag.open').forEach(x=>x.classList.remove('open')); t.classList.toggle('open',o); };
     box.appendChild(t); });
   let hideT=0; const show=()=>{ clearTimeout(hideT); place(); box.classList.add('on'); }, hide=()=>{ hideT=setTimeout(()=>{ box.classList.remove('on'); box.querySelectorAll('.tag.open').forEach(x=>x.classList.remove('open')); },350); };

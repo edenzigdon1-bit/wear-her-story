@@ -37,7 +37,7 @@ function fit(){ // fill the screen like object-fit: cover
 fit(); addEventListener('resize',fit);
 
 let finished=false;
-function finish(){ if(finished) return; finished=true; wrap.classList.add('done'); tz.classList.add('done'); setTimeout(()=>wrap.classList.add('gone'),700); skipB.classList.remove('on'); document.body.classList.remove('locked'); dispatchEvent(new Event('introdone')); }
+function finish(){ if(finished) return; finished=true; wrap.classList.add('done'); tz.classList.add('done'); setTimeout(()=>wrap.classList.add('gone'),700); skipB.classList.remove('on'); skipB.hidden=true; skipB.blur(); document.body.classList.remove('locked'); dispatchEvent(new Event('introdone')); }
 function tzFrame(){
   if(finished) return;
   const t=tz.currentTime;

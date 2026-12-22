@@ -4,10 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The One Where You Wear Her Story</title>
+<meta name="description" content="Walk along Rachel Green's rail, five eras of outfits, and try them on in the yellow mirror.">
+<meta property="og:title" content="The One Where You Wear Her Story">
+<meta property="og:description" content="Five eras of Rachel Green on one long rail, and a mirror that puts them on you.">
+<meta property="og:image" content="https://edenzigdon.com/assets/world/share.jpg">
+<meta property="og:url" content="https://edenzigdon.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#9F8AC8">
+<link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Assistant:wght@300..800&display=swap">
-<link rel="stylesheet" href="css/tokens.css?v=1797600901">
-<link rel="stylesheet" href="css/style.css?v=1797600901">
+<link rel="stylesheet" href="css/tokens.css?v=1797979439">
+<link rel="stylesheet" href="css/style.css?v=1797979439">
 </head>
 <body class="locked">
 
@@ -28,27 +36,32 @@
 </div>
 <div id="spacer"></div>
 
-<div id="label"><div class="ss" id="lSS"></div></div>
+<nav id="label" aria-label="Seasons"></nav>
 <div id="ask"><b>Try it on?</b><button class="btn" id="yes" data-dwell>Yes</button><button class="btn ghost" id="no" data-dwell>Not now</button></div>
 
-<section id="tryon">
+<section id="tryon" inert aria-label="Mirror">
   <div class="dim"></div>
-  <div class="mframe" id="mframe"><span class="cord"></span>
-    <div class="win" id="win"><div class="clip"><canvas id="mirCv"></canvas><div class="wear" id="wear"><img id="wearImg" alt=""></div><div class="glass"></div></div><div class="tagbox" id="tagbox"></div></div>
-    <img class="fr" src="assets/frame-wide.webp" alt="">
+  <div class="mframe" id="mframe">
+    <div class="win" id="win"><div class="clip"><canvas id="mirCv"></canvas><div class="glass"></div><div id="count" aria-live="assertive"></div><div id="flash"></div></div>
+      <img id="whole" alt="">
+      <div class="tagbox" id="tagbox"></div>
+      <div id="nocam" role="status"><b>The camera is off</b><button class="btn" id="retry" data-dwell>Turn it on</button></div></div>
+    <div class="bar"><button id="prev" data-dwell aria-label="Previous look">←</button><button id="snap" data-dwell aria-label="Take a picture"><i></i></button><button id="next" data-dwell aria-label="Next look">→</button></div>
   </div>
   <button id="back" data-dwell>← Back to the rail</button>
+  <div id="shot"><canvas id="shotCv"></canvas><div class="acts"><a class="btn" id="save" data-dwell download="wear-her-story.jpg">Save</a><button class="btn ghost" id="again" data-dwell>Again</button></div></div>
 </section>
 
 <div id="cursor"></div>
 <button id="sound" hidden aria-label="Sound"></button>
 <button id="tapSound" hidden>Sound on</button>
 
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
-<script src="js/data.js?v=1797600901"></script>
-<script src="js/timeline.js?v=1797600901"></script>
-<script src="js/mirror.js?v=1797600901"></script>
-<script src="js/intro.js?v=1797600901"></script>
-<script src="js/posters.js?v=1797600901"></script>
+<script src="js/data.js?v=1797979439"></script>
+<script src="js/fitdata.js?v=1797979439"></script>
+<script src="js/fit.js?v=1797979439"></script>
+<script src="js/timeline.js?v=1797979439"></script>
+<script src="js/mirror.js?v=1797979439"></script>
+<script src="js/intro.js?v=1797979439"></script>
+<script src="js/posters.js?v=1797979439"></script>
 </body>
 </html>
