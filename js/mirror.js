@@ -118,7 +118,7 @@ async function takeShot(){
   const fr=new Image(); fr.src='assets/frame-wide.webp'; await fr.decode(); nine(x,fr,fx,fy,fw,fh,[161,156,158,155],b);
   await Promise.all([document.fonts.load('60px FriendsF'),document.fonts.load('italic 700 140px Newsreader')]).catch(()=>{});
   x.textBaseline='alphabetic'; x.fillStyle=[1,3,4].includes(s.era)?'#F2C84B':tok('--plum'); x.font='58px FriendsF'; x.fillText('The One Where I',78,1078);
-  x.fillStyle='#FBF8F1'; x.font='italic 700 138px Newsreader'; x.fillText('Wear Her Story',72,1208);
+  x.fillStyle='#FBF8F1'; x.font='italic 700 138px Newsreader'; x.font=`italic 700 ${Math.floor(138*Math.min(1,(W-160)/x.measureText('Wear Her Story').width))}px Newsreader`; x.fillText('Wear Her Story',74,1204);
   x.font='800 23px Assistant'; x.letterSpacing='6px'; x.fillText(era.ss,78,1288); x.letterSpacing='0px'; x.textAlign='right'; x.font='600 25px Assistant'; x.fillText('edenzigdon.com',W-78,1288); x.textAlign='left';
   $('save').href=c.toDataURL('image/jpeg',.93); 
   // the picture also waits for you on the last hanger
