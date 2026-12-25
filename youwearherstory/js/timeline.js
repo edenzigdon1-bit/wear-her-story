@@ -19,6 +19,9 @@ ERAS.forEach((e,ei)=>{
     if(im.complete && im.naturalWidth) d.classList.add('ready');
   });
 });
+// the things of each era, hanging or standing between the looks
+const things=THINGS.map(([k,era,after,h,room,o={}])=>{ const d=document.createElement('div'); d.className=(o.hang?'hang':'stand')+' th-'+k; d.innerHTML=`<img src="${prop(k)}?v=${VER}" alt="" decoding="async" draggable="false" style="height:${h}vh">`; track.appendChild(d);
+  return Object.assign(d,{_t:{k,era,after,h,room,o}}); });
 // the rail ends with an empty hanger: the next look is yours
 const end=document.createElement('div'); end.className='poster end';
 end.innerHTML=`<div class="nm"><span class="the">The One Where You</span>Take It<br>From Here</div>
@@ -40,7 +43,9 @@ function layout(){
     const ps=x; x+=PW+SW*.5;
     const mine=slots.filter((d,i)=>SLOTS[i].era===ei);
     let first=null,last=null;
-    mine.forEach(d=>{ d.style.left=(x-SW/2)+'px'; d.style.width=SW+'px'; d._c=x; if(first===null) first=x; last=x; x+=SW; });
+    // looks and things share the rod: every one gets its own room
+    let half=SW/2; x-=half; const put=(d,w)=>{ x+=w/2; d.style.left=(x-w/2)+'px'; d.style.width=w+'px'; d._c=x; if(first===null) first=x; last=x; x+=w/2; }, extra=n=>things.forEach(d=>{ if(d._t.era===ei&&d._t.after===n){ x+=SW*(d._t.o.pad||0); put(d,SW*d._t.room); } });
+    extra(-1); mine.forEach((d,n)=>{ put(d,SW); extra(n); });
     ERA_AT.push({ps,first,last});
     x=last+(ei<ERAS.length-1?GAP:0);
   });

@@ -31,6 +31,7 @@ const SFX=(()=>{
     mirror(){ burst({f:500,to:180,q:.6,len:.7,rise:.35,v:.10}); burst({type:'lowpass',f:170,q:1,len:.22,v:.75,at:.62}); burst({f:1300,q:1.5,len:.07,v:.07,at:.63}); },
     away(){ burst({f:260,to:900,q:.6,len:.5,rise:.2,v:.09}); },
     swap(){ burst({f:3800,to:1300,q:.7,len:.28,rise:.07,v:.10}); },
+    snip(){ burst({f:3600,to:2100,q:1.6,len:.07,v:.16}); burst({f:4300,to:2500,q:1.8,len:.06,v:.26,at:.13}); },
     lamp(){ burst({f:2300,q:2.4,len:.02,v:.4}); burst({f:1250,q:2,len:.045,v:.28,at:.012}); }
   };
 })();

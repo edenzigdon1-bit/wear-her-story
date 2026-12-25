@@ -51,13 +51,14 @@ const RAIL=(()=>{
 
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const fabric=L=>{ const s=L[2].slice(0,2).map(x=>x[2]).join(' '); return /leather|suede/.test(s)?'leather':/denim|jeans|overalls|corduroy/.test(s)?'denim':/satin|slip|silk|velvet|lace/.test(s)?'silk':/knit|sweater|cardigan|turtleneck|wool/.test(s)?'knit':'cotton'; };
-  const N=slots.map((d,i)=>({d,i,im:d.querySelector('.look'),tex:null,a:[0,0,0],w:[0,0,0],lag:0,lw:0,h:0,mx:.5,my:.4,dx:0,dy:0,k:.88+((i*37)%25)/100,al:1,mat:fabric(SLOTS[i].look)}));
+  const mk=(d,i,o)=>Object.assign({d,i,im:d.querySelector('img'),tex:null,a:[0,0,0],w:[0,0,0],lag:0,lw:0,h:0,mx:.5,my:.4,dx:0,dy:0,k:.88+((i*37)%25)/100,al:1,flex:1,soft:1,flutter:1,lazy:0},o);
+  const N=slots.map((d,i)=>{ const L=SLOTS[i].look; return mk(d,i,{mat:fabric(L),hv:62/(1-HG[L[0]])}); }); things.filter(d=>d._t.o.hang).forEach(d=>N.push(mk(d,N.length,{mat:d._t.k==='veil'?'silk':d._t.k==='sweater'||d._t.k==='body'?'knit':'cotton',hv:d._t.h,...d._t.o})));
   function load(n){ const t=g.createTexture(); g.bindTexture(g.TEXTURE_2D,t); g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,n.im); g.generateMipmap(g.TEXTURE_2D);
     g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR); [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(w=>g.texParameteri(g.TEXTURE_2D,w,g.CLAMP_TO_EDGE)); n.tex=t; n.d.classList.add('gl'); }
 
   /* the mouse */
   let px=-1,py=-1,vx=0,vy=0,on=-1,over=false;
-  addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return; if(px>=0){ vx+=e.clientX-px; vy+=e.clientY-py; } px=e.clientX; py=e.clientY; over=!!e.target.closest&&!!e.target.closest('.slot'); },{passive:true});
+  addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return; if(px>=0){ vx+=e.clientX-px; vy+=e.clientY-py; } px=e.clientX; py=e.clientY; over=!!e.target.closest&&!!e.target.closest('.slot,.hang'); },{passive:true});
   document.addEventListener('pointerleave',()=>{ over=false; });
 
   let lx=null,sp=0,blur=0,dead=true,quiet=true;
@@ -79,12 +80,12 @@ const RAIL=(()=>{
       near.push(n); n.dd=dd;
       const drag=clamp(sp*.042,-.17,.17)*n.k, tl=clamp(-sp*.02,-.045,.045)*dd;
       if(!calm) for(let j=0;j<st;j++){ const w=n.w,q=n.a;
-        w[0]+=(62*(drag*.55-q[0])-4.6*w[0])*h; q[0]+=w[0]*h;
-        w[1]+=(46*(q[0]+drag*.75-q[1])-4.2*w[1])*h; q[1]+=w[1]*h;
-        w[2]+=(34*(q[1]+drag*.7-q[2])-3.9*w[2])*h; q[2]+=w[2]*h;
+        const S=n.soft, R=n.ring?.32:Math.sqrt(S); w[0]+=(62*S*(drag*.55-q[0])-4.6*R*w[0])*h; q[0]+=w[0]*h;
+        w[1]+=(46*S*(q[0]+drag*.75-q[1])-4.2*R*w[1])*h; q[1]+=w[1]*h;
+        w[2]+=(34*S*(q[1]+drag*.7-q[2])-3.9*R*w[2])*h; q[2]+=w[2]*h;
         n.lw+=(70*(tl-n.lag)-11*n.lw)*h; n.lag+=n.lw*h; }
       for(let j=0;j<3;j++) n.a[j]=clamp(n.a[j],-.42,.42);
-      const k=Math.max(0,1-ad); n.lit=k; n.s=.84+.2*k; n.ih=62/(1-HG[SLOTS[n.i].look[0]])/100*VH*n.s; n.iw=n.ih*n.im.naturalWidth/n.im.naturalHeight;
+      const k=Math.max(0,1-ad); n.lit=k; n.s=.84+.2*k; n.ih=n.hv/100*VH*n.s; n.iw=n.ih*n.im.naturalWidth/n.im.naturalHeight;
       n.X=n.d._c-x+n.lag*VH; n.Y=VH*.204+VH*.0025*(1-n.s);
       const u=(px-n.X-n.a[1]*(my-n.Y)*.8)/n.iw+.5, v=(my-n.Y)/n.ih; n.u=u; n.v=v;
       if(over&&seen&&u>-.04&&u<1.04&&v>.03&&v<1.01) hit=n.i; });
@@ -98,8 +99,8 @@ const RAIL=(()=>{
     SFX.cloth(hit>=0?N[hit].mat:'cotton',hit>=0?ms*.5:0); on=hit; vx=vy=0;
     // far ones first, the look in the middle on top
     near.sort((p,q)=>Math.abs(q.dd)-Math.abs(p.dd)).forEach(n=>{
-      const kx=over?clamp((n.X-px)/VW,-.5,.5):0, idle=calm?0:Math.sin(now/1700+n.i*1.9)*.0035, fl=calm?0:clamp(a*.09+Math.abs(n.w[2])*.10,0,.35);
-      g.bindTexture(g.TEXTURE_2D,n.tex); g.uniform2f(U.C,n.X,n.Y); g.uniform2f(U.S,n.iw,n.ih); g.uniform2f(U.M,n.mx,n.my); g.uniform2f(U.D,n.dx,n.dy); g.uniform3f(U.A,n.a[0]+idle*.5,n.a[1]+idle,n.a[2]+idle*1.6);
+      const kx=over?clamp((n.X-px)/VW,-.5,.5):0, idle=calm?0:Math.sin(now/1700+n.i*1.9)*.0035, fl=calm?0:clamp(a*.09+Math.abs(n.w[2])*.10,0,.35)*n.flutter+(n.flutter>1&&!calm?.12:0), A0=n.a[0], A1=A0+(n.a[1]-A0)*n.flex, A2=A1+(n.a[2]-n.a[1])*n.flex;
+      g.bindTexture(g.TEXTURE_2D,n.tex); g.uniform2f(U.C,n.X,n.Y); g.uniform2f(U.S,n.iw,n.ih); g.uniform2f(U.M,n.mx,n.my); g.uniform2f(U.D,n.dx,n.dy); g.uniform3f(U.A,A0+idle*.5,A1+idle*(.5+.5*n.flex),A2+idle*(.5+1.1*n.flex));
       g.uniform1f(U.F,fl); g.uniform1f(U.B,blur); g.uniform1f(U.H,n.h); g.uniform1f(U.K,n.al); g.uniform1f(U.L,.58+.42*n.lit); g.uniform1f(U.Z,.75+.25*n.lit);
       // its shadow on the wall leans away from the cursor
       g.uniform1f(U.W,(.20+.16*n.lit+.10*n.h)); g.uniform2f(U.O,VH*(.012+kx*.09),VH*(.016+.012*n.h)); g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0);

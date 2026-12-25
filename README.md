@@ -17,6 +17,7 @@ css/style.css     all styles
 js/data.js        eras, looks, brands, product links, poster layout
 js/timeline.js    the scroll world: posters, rail, spotlight, colour between eras, the last hanger
 js/rail.js        the clothes as soft cloth: swing, motion blur, the cursor's shadow and folds (WebGL2)
+js/things.js     the objects of each era that move by themselves
 js/sfx.js         the small sounds, made in the browser
 js/marker.js      the yellow marker on the story page
 js/fitdata.js     the cut of every look: shoulders, sleeves, neck, bag, measured from its photo
