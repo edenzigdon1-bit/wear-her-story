@@ -1,7 +1,7 @@
 /* a photograph for the place behind you in the mirror, one per era: 'assets/scenes/1.webp' … ; empty = your own room */
 const SCENES=[1,2,3,4,5].map(n=>`assets/scenes/${n}.webp`);   // the coffee house, the styling room, the office, Ross’s place, the purple apartment
 /* where each kind of picture lives */
-const VER='1798205872';
+const VER='1798208178';
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;
 const $=id=>document.getElementById(id);
@@ -107,29 +107,22 @@ const LOOKS=[
  ['56',4,[['קרדיגן כחול',ZA,'blue cardigan',.15,'l'],['מיני שחורה',HM,'mini skirt',.45,'r'],['מגפי קרוקו',BL,'croc boots',.9,'l']]]
 ];
 
-const EAR=[ // poster objects per era, placed as in the Figma posters: [image, left vw, top vh, width vh, rotate]
- [['e1a',38.89,35.22,51.78,0],['e1b',14.76,11.11,16,24]],
- [['e2a',13.02,26.39,34,-4],['e2b',44.69,30,17,5],['resume',35.4,25,14.5,7],['tape',26,56.5,33,3]],
- [['e3a',13.92,24.94,36,-3],['e3b',48.82,33.94,14,7],['plate',32.6,57.5,22,-3]],
- [['e4a',41.56,41,32,12],['e4b',18.06,24.72,18,0]],
- [['e5a',12.95,35.06,30,-5],['e5b',49.44,50.67,22,11],['plane',35,25.5,25,0]]];
-/* things that belong to each era and live between the looks:
-   [picture, era, after which look (-1 = before the first), height in vh, room it takes (1 = as a look), settings]
-   hang: on the rod, with the same swing as the clothes (flex = how much it bends, soft = how lazily, flutter); otherwise it stands on the floor */
+/* what is in the opening of every era: [image, left vw, top vh, width vh, rotate, on a phone: [left vw, top vh, width vw]] */
+const EAR=[
+ [['e1a',41,37,48,0],['e1b',20.5,29,12,24],['tray',55.5,2.5,17,0,[2,55,31]],['guitar',90.5,45,16,7,[75,47,18]]],
+ [['e2a',4.5,27,31,-4,[2,27,30]],['resume',36,25,14,7],['e2b',51,37,16,5],['tape',31,57,29,3,[2,57,31]],['box',86,64,22,0,[68,52,30]]],
+ [['e3a',4.5,26,32,-3,[2,27,29]],['plate',41,3.5,19,-3],['phone',27.5,44,24,0,[1,53,31]],['e3b',49.5,29,13.5,7,[74,24,20]],['trifle',86.5,54,21,0,[70,49,28]]],
+ [['e4b',4.5,21.5,19,0],['e4a',30,49,26,8,[2,55,29]],['pram',49,29,30,0,[65,46,34]]],
+ [['e5a',5,33,28,-5,[2,27,30]],['plane',26,22.5,25,0,[68,25,26]],['e5b',44,40,22,8,[2,54,29]],['case',83.5,47,25,0,[71,43,27]]]];
+/* what hangs on the rod, with the same swing as the clothes: [picture, era, height vh, settings, on a phone: [centre vw, height vh]]
+   at: its place in the opening, in vw; after: on the rail itself, after that look. flex = how much it bends, soft = how lazily, flutter */
 const THINGS=[
- ['veil',0,-1,70,.8,{hang:1,flex:1.5,soft:.42,flutter:3.2}],
- ['apron',0,2,46,.95,{hang:1,flex:.9}],
- ['guitar',0,5,55,.85],
- ['tray',0,7,21,.95],
- ['tag',1,3,37,.7,{hang:1,flex:.12,soft:.8}],
- ['box',1,8,33,1.05],
- ['phone',2,3,20,.9],
- ['trifle',2,7,31,.85],
- ['sweater',3,2,38,.95,{hang:1,flex:.9}],
- ['pram',3,6,46,1.15],
- ['body',3,9,22,.7,{hang:1,flex:.7,soft:1.6}],
- ['case',4,4,38,1.15],
- ...[18.5,23.5,15.5,26,20.5,17].map((h,i)=>['key'+(i+1),4,10,h,.17,{hang:1,pad:i?0:.45,flex:0,soft:1.25+i*.12,ring:1}])
+ ['apron',0,36,{at:11,flex:.9},[15,24]],
+ ['veil',0,47,{at:36,flex:1.5,soft:.42,flutter:3.2},[86,23]],
+ ['tag',1,33,{at:27.5,flex:.12,soft:.8},[85,24]],
+ ['sweater',3,33,{at:24,flex:.9},[16,24]],
+ ['body',3,20,{at:40,flex:.7,soft:1.6},[85,15]],
+ ...[18.5,23.5,15.5,26,20.5,17].map((h,i)=>['key'+(i+1),4,h,{after:10,room:.17,pad:i?0:.45,flex:0,soft:1.25+i*.12,ring:1}])
 ];
 // where the hanger body starts under its hook, as a share of the picture height
 const HG={"01": 0.051, "02": 0.0516, "03": 0.0516, "04": 0.0573, "05": 0.0499, "06": 0.0423, "07": 0.0529, "08": 0.0536, "09": 0.0463, "10": 0.0496, "11": 0.052, "12": 0.0498, "13": 0.0481, "14": 0.0473, "15": 0.0486, "16": 0.0497, "17": 0.0451, "18": 0.0434, "19": 0.0514, "20": 0.0481, "21": 0.0551, "22": 0.0524, "23": 0.0501, "24": 0.0513, "25": 0.0491, "26": 0.0484, "27": 0.0488, "28": 0.048, "29": 0.0491, "30": 0.0514, "31": 0.0497, "32": 0.052, "33": 0.0479, "34": 0.0508, "35": 0.0506, "36": 0.0551, "37": 0.0515, "38": 0.0479, "39": 0.0518, "40": 0.053, "41": 0.0539, "43": 0.0492, "44": 0.0517, "45": 0.0518, "46": 0.0497, "47": 0.0437, "48": 0.0435, "49": 0.0475, "50": 0.0534, "52": 0.0515, "53": 0.0481, "54": 0.0492, "55": 0.0499, "56": 0.0543, "57": 0.0532, "58": 0.054, "59": 0.0505, "61": 0.0478, "62": 0.0535};

@@ -1,0 +1,21 @@
+{
+ "name": "The One Where You Wear Her Story",
+ "short_name": "Wear Her Story",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#2A2236",
+ "theme_color": "#9F8AC8",
+ "icons": [
+  {
+   "src": "assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

@@ -51,7 +51,7 @@ function loop(){
   mx+=(tx-mx)*.06; my+=(ty-my)*.06;
   DEP.forEach(([el,ax,ay])=>{ el.style.transform=`translate(${mx*ax}px,${my*ay}px)`; });
   const p=clamp(cur/VH,0,1);
-  if(p<=.002||p>=.999||!e1a){ fly.style.opacity=0; sofa.style.visibility=''; if(e1a) e1a.style.opacity=''; }
+  if(p<=.002||p>=.999||!e1a||tall){ fly.style.opacity=0; sofa.style.visibility=''; if(e1a) e1a.style.opacity=''; }
   else{
     if(!r0) measure();
     const t=e1a.getBoundingClientRect(), h=clamp(cur,0,VH);

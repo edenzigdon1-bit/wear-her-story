@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The One Where You Wear Her Story</title>
 <meta name="description" content="Walk along Rachel Green's rail, five eras of outfits, and try them on in the yellow mirror.">
 <meta property="og:title" content="The One Where You Wear Her Story">
@@ -13,10 +13,15 @@
 <meta name="theme-color" content="#9F8AC8">
 <link rel="canonical" href="https://edenzigdon.com/youwearherstory/">
 <link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Wear Her Story">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Assistant:wght@300..800&display=swap">
-<link rel="stylesheet" href="css/tokens.css?v=1798205872">
-<link rel="stylesheet" href="css/style.css?v=1798205872">
+<link rel="stylesheet" href="css/tokens.css?v=1798208178">
+<link rel="stylesheet" href="css/style.css?v=1798208178">
 </head>
 <body class="locked">
 
@@ -43,7 +48,7 @@
   <div class="dim"></div>
   <div class="mframe" id="mframe">
     <div class="win" id="win"><div class="clip"><canvas id="mirCv"></canvas><div class="glass"></div></div>
-      <img id="whole" alt="">
+      <svg id="stepback" viewBox="0 0 60 150" aria-hidden="true"><path d="M30 5c6 0 9 5 9 10.500s-3.500 10.500-9 10.500-9-5-9-10.500S24 5 30 5zM30 30c10 0 16 3 18 12l5 34c.8 5-6 6-7 1.500L41 52l-1 27 3 58c.2 6-8 6-8.600.500L30.500 88h-1L25.600 137.500c-.600 5.500-8.800 5.500-8.600-.500l3-58-1-27-5 25.500c-1 4.500-7.800 3.500-7-1.500l5-34C14 33 20 30 30 30z"/></svg>
       <div class="tagbox" id="tagbox"></div>
       <div id="nocam" role="status"><b>The camera is off</b><button class="btn" id="retry">Turn it on</button></div></div>
   </div>
@@ -52,15 +57,15 @@
 
 <button id="sound" hidden aria-label="Sound"></button>
 
-<script src="js/data.js?v=1798205872"></script>
-<script src="js/fitdata.js?v=1798205872"></script>
-<script src="js/fit.js?v=1798205872"></script>
-<script src="js/sfx.js?v=1798205872"></script>
-<script src="js/timeline.js?v=1798205872"></script>
-<script src="js/rail.js?v=1798205872"></script>
-<script src="js/mirror.js?v=1798205872"></script>
-<script src="js/intro.js?v=1798205872"></script>
-<script src="js/posters.js?v=1798205872"></script>
-<script src="js/things.js?v=1798205872"></script>
+<script src="js/data.js?v=1798208178"></script>
+<script src="js/fitdata.js?v=1798208178"></script>
+<script src="js/fit.js?v=1798208178"></script>
+<script src="js/sfx.js?v=1798208178"></script>
+<script src="js/timeline.js?v=1798208178"></script>
+<script src="js/rail.js?v=1798208178"></script>
+<script src="js/mirror.js?v=1798208178"></script>
+<script src="js/intro.js?v=1798208178"></script>
+<script src="js/posters.js?v=1798208178"></script>
+<script src="js/things.js?v=1798208178"></script>
 </body>
 </html>

@@ -1,15 +1,13 @@
 /* ---------- the mirror ---------- */
 const win=$('win'), glass=$('mirCv'), gx=glass.getContext('2d');
-let tags=[], worn=0, side=0, tint=[1,1,1];
+let tags=[], worn=0, tint=[1,1,1];
+const PHONE=matchMedia('(pointer:coarse)').matches;      // a phone is put down and you walk away from it, so it works in its own way
 function openMirror(i){
   clearTimeout(shutT); const first=wearing===null; if(!first) slots[wearing].classList.remove('taken');
   wearing=i; const s=SLOTS[i]; slots[i].classList.add('taken'); document.body.classList.add('locked');
   const tb=$('tagbox'); tb.innerHTML=''; tb.classList.remove('on');
-  tags=s.look[2].map((it,k)=>{ const t=makeTag(s.look[0],it,k,it[4]); tb.appendChild(t);
-    t.onclick=ev=>{ if(ev.target.closest('a')) return; const op=!t.classList.contains('open'); tb.querySelectorAll('.tag.open').forEach(x=>x.classList.remove('open')); t.classList.toggle('open',op); };
-    return {el:t,y:it[3],side:it[4]==='r'?1:-1}; });
-  $('whole').src=onRail(s.look[0]); $('whole').style.height=(80/(1-HG[s.look[0]])*.94)+'%';
-  worn=0; side=0; if(!first) SFX.swap(); setScene(s.era); $('tryon').classList.add('on'); $('tryon').removeAttribute('inert');
+  tags=s.look[2].map((it,k)=>{ const t=makeTag(s.look[0],it,k,it[4]); t.classList.add('open'); tb.appendChild(t); return {el:t,q:it[2],y:it[3],side:it[4]==='r'?1:-1}; });
+  worn=0; still=null; frozen=false; far=0; if(!first) SFX.swap(); setScene(s.era); $('tryon').classList.add('on'); $('tryon').removeAttribute('inert');
   Fit.load(s.look[0]).then(()=>{ if(wearing===i) tb.classList.add('on'); });
   // keep the rail in step, so going back lands on the look you were wearing
   if(!first){ const y=yFor(i); scrollTo(0,y); cur=y; }
@@ -24,6 +22,36 @@ function closeMirror(){
 function wearNext(dir){ const era=SLOTS[wearing].era, same=SLOTS.map((s,i)=>i).filter(i=>SLOTS[i].era===era), k=same.indexOf(wearing); openMirror(same[(k+dir+same.length)%same.length]); }
 $('back').onclick=closeMirror;
 
+/* ---------- touch what you wear ----------
+   Nothing is written on the glass. Press the shirt and its ticket comes out, with the way to the shop; press beside it and it goes. */
+const shoes=/shoe|boot|heel|pump|sandal|loafer|sneaker|flat|mule|clog|converse/i, bags=/\bbag|purse|tote|clutch|backpack/i, coats=/coat|jacket|blazer|cardigan|trench/i;
+function touched(x,y){ const h=Fit.hit(x,y,frozen); if(!h) return null; const bag=tags.find(t=>bags.test(t.q)), T=tags.filter(t=>t!==bag).sort((a,b)=>a.y-b.y);
+  if((h.kind==='bag'||h.kind==='held')&&bag) return bag; if(h.kind==='arm') return T.find(t=>coats.test(t.q))||T[0];
+  for(let i=0;i<T.length;i++){ const n=T[i+1]; if(!n) return T[i]; if(h.gy<(shoes.test(n.q)?(/trouser|jean|pants|legging|maxi|overall|tights/i.test(T[i].q)?.93:/knee|riding/i.test(n.q)?.68:.85):(T[i].y+n.y)/2)) return T[i]; } return null; }
+const showTag=t=>tags.forEach(o=>o.el.classList.toggle('show',o===t));
+let sx0=null; const spot=e=>{ const r=win.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; };
+win.addEventListener('pointerdown',e=>{ if(e.target.closest('.tag,#nocam')) return; sx0=[e.clientX,e.clientY]; });
+win.addEventListener('pointerup',e=>{ if(!sx0||wearing===null) return; const dx=e.clientX-sx0[0], dy=e.clientY-sx0[1]; sx0=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.6){ wearNext(dx<0?1:-1); return; }          // a swipe changes the look
+  if(Math.hypot(dx,dy)>14) return; const t=touched(...spot(e)); if(t){ SFX.tick(); showTag(t.el.classList.contains('show')?null:t); } else if(tags.some(o=>o.el.classList.contains('show'))) showTag(null); else if(frozen) thaw(); });
+win.addEventListener('pointercancel',()=>{ sx0=null; });
+let hovT=0; win.addEventListener('pointermove',e=>{ if(e.pointerType==='touch'||wearing===null) return; const n=performance.now(); if(n-hovT<60) return; hovT=n; win.style.cursor=touched(...spot(e))?'pointer':''; });
+
+/* ---------- the phone: stand it up, step back, see all of you ----------
+   While your whole body is in the glass, the last moment you stood still is kept. When you come back to the phone
+   that picture waits for you, so you can press any item. Press beside it, or step back again, and the mirror is live. */
+let still=null, frozen=false, far=0, near=0, size=0, was=null, awake=null, seenFull=false; const shot=document.createElement('canvas');
+function thaw(){ frozen=false; still=null; far=0; showTag(null); }
+function keepStill(J,dt,at){
+  if(!PHONE) return; const full=!!(J&&J.legs), sw=J?Math.hypot(J.sa.x-J.sb.x,J.sa.y-J.sb.y):0;
+  if(full&&!seenFull){ seenFull=true; } $('stepback').classList.toggle('on',camOn&&!seenFull&&!noPose);
+  if(full&&!frozen){ const c=[(J.sa.x+J.sb.x)/2,(J.sa.y+J.sb.y)/2,sw], v=was?(Math.abs(c[0]-was[0])+Math.abs(c[1]-was[1])+3*Math.abs(sw-was[2]))/WH/dt:9; was=c; far+=dt; near=0;
+    if(far>1&&worn>=1&&(v<.12||!still)&&performance.now()-(still?still.t:0)>150){ shot.width=glass.width; shot.height=glass.height; shot.getContext('2d').drawImage(glass,0,0); Fit.keep(); still={t:performance.now(),at,sw}; } return; }
+  was=null;
+  if(!frozen){ near+=dt; if(still&&near>.45){ frozen=true; far=0; } else if(!still) far=0; return; }
+  far=full&&sw<still.sw*1.5?far+dt:0; if(far>1.2) thaw();
+}
+
 /* ---------- camera + body tracking ---------- */
 const vid=document.createElement('video'); vid.playsInline=true; vid.muted=true;
 const seen=document.createElement('canvas'), sx2=seen.getContext('2d');           // the exact frame the pose was read from: picture and cloth never drift apart
@@ -33,7 +61,7 @@ async function startCam(){
   if(camOn) return true; $('nocam').classList.remove('on');
   try{ stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},facingMode:'user'}}); vid.srcObject=stream; await vid.play(); }
   catch(e){ stream=null; $('nocam').classList.add('on'); return false; }
-  camOn=true;
+  camOn=true; if(PHONE&&navigator.wakeLock) navigator.wakeLock.request('screen').then(w=>{ awake=w; if(!camOn){ w.release(); awake=null; } }).catch(()=>{});
   if(wearing===null){ stopCam(); return false; }
   if(!pose){ try{ await poseLib(); pose=new Pose({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/${f}`});
     pose.setOptions({modelComplexity:1,smoothLandmarks:true,enableSegmentation:SCENES.some(Boolean),smoothSegmentation:true,minDetectionConfidence:.5,minTrackingConfidence:.5});
@@ -43,7 +71,7 @@ async function startCam(){
 $('retry').onclick=startCam;
 // the pose library is heavy, so it is only fetched when somebody says yes
 let libP=null; function poseLib(){ return libP||(libP=new Promise((ok,no)=>{ if(typeof Pose!=='undefined') return ok(); const s=document.createElement('script'); s.crossOrigin='anonymous'; s.src='https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js'; s.onload=ok; s.onerror=()=>{ libP=null; no(); }; document.head.appendChild(s); })); }
-function stopCam(){ if(stream) stream.getTracks().forEach(t=>t.stop()); stream=null; camOn=false; vid.srcObject=null; lm=null; raw=null; lastPose=0; hasMask=0; bg=0; flt={}; hold=null; $('nocam').classList.remove('on'); }
+function stopCam(){ if(stream) stream.getTracks().forEach(t=>t.stop()); stream=null; camOn=false; vid.srcObject=null; lm=null; raw=null; lastPose=0; hasMask=0; bg=0; flt={}; hold=null; if(awake){ awake.release(); awake=null; } still=null; frozen=false; was=null; $('stepback').classList.remove('on'); $('nocam').classList.remove('on'); }
 async function camLoop(){
   if(!camOn) return;
   if(pose && !busy && vid.readyState>=2){ busy=true; try{ await pose.send({image:vid}); }catch(e){ pose=null; noPose=true; } busy=false; }
@@ -87,6 +115,7 @@ function mirrorLoop(now){
     if(now-(readLight.t||0)>300){ readLight.t=now; let q=readLight(src); if(place){ const z=readLight(scene(w,h)); q=q.map((v,i)=>v*.6+z[i]*.4); }   // the clothes take some of the light of the place
       tint=tint.map((v,i)=>v+(q[i]-v)*.25); }
     if(lm&&Math.min(lm[11].visibility,lm[12].visibility)>.5) hold=J=points(lm,F); }
+  if(frozen){ keepStill(J,dt); if(frozen&&still){ if(shot.width!==w||shot.height!==h) thaw(); else { gx.drawImage(shot,0,0,WW,WH); placeTags(still.at); return; } } }
   const body=!!J; worn=clamp(worn+(body?dt/.55:-dt/.4),0,1); const e=worn*worn*(3-2*worn);
   const at=Fit.draw(J||hold,(J||hold)?e:0,src?tint:[1,1,1]);
   if(at){
@@ -97,10 +126,7 @@ function mirrorLoop(now){
         g2.beginPath(); g2.moveTo(a.x,a.y); [t,i,B2,A,p].forEach(k=>g2.lineTo(k.x,k.y)); g2.closePath(); g2.lineJoin='round'; g2.lineWidth=sw*.06; g2.filter=`blur(${Math.max(1,sw*.008)}px)`; g2.fill(); g2.stroke(); g2.filter='none'; });
       paint(g2.canvas);
     } else paint(Fit.cv);
-    // close to the camera only the top fits in the glass: the whole look hangs beside you, and the tickets move to it
-    side=clamp(side+((J&&!J.legs)?dt/.6:-dt/.4),0,1); const ws=$('whole'), k=side*side*(3-2*side); ws.style.opacity=k; ws.style.transform=`translate3d(${(1-k)*18}%,0,0)`;
-    const id=SLOTS[wearing].look[0], ih=ws.offsetHeight, iw=ws.offsetWidth, ox=ws.offsetLeft+iw*CUT[id].hx, oy=ws.offsetTop+ih*HG[id], u=ih*(1-HG[id]);
-    placeTags(side>.5?(gx,gy)=>({x:ox+gx*u,y:oy+gy*u}):at);
+    placeTags(at); keepStill(J,dt,at);
   }
 }
 /* ---------- the place behind you ----------

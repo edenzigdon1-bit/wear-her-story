@@ -23,7 +23,7 @@ const Fit=(()=>{
     const mk=(im,kind,box,nx,ny,flip)=>{ const tex=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,tex); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
       [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(w=>gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE)); [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(w=>gl.texParameteri(gl.TEXTURE_2D,w,gl.LINEAR));
       return {kind,tex,side:flip?1:-1,...grid(box,nx,ny,flip)}; };
-    parts=[]; if(b) parts.push(mk(b,'body',c.b,14,44)); if(s){ parts.push(mk(s,'arm',c.sl,8,30)); parts.push(mk(s,'arm',c.sl,8,30,true)); }
+    alpha={body:small(b),arm:small(s),bag:small(g)}; parts=[]; if(b) parts.push(mk(b,'body',c.b,14,44)); if(s){ parts.push(mk(s,'arm',c.sl,8,30)); parts.push(mk(s,'arm',c.sl,8,30,true)); }
     if(g) parts.push(mk(g,c.held?'held':'bag',c.bag,4,14)); cut=c; return !!b;
   }
   const V=(x,y)=>({x,y}), add=(a,b,k=1)=>V(a.x+b.x*k,a.y+b.y*k), sub=(a,b)=>V(a.x-b.x,a.y-b.y), len=a=>Math.hypot(a.x,a.y), mix=(a,b,k)=>V(a.x+(b.x-a.x)*k,a.y+(b.y-a.y)*k);
@@ -54,11 +54,26 @@ const Fit=(()=>{
     };
     return {map,kx,ax,r};
   }
+  /* a short sleeve is a patch with four corners: shoulder tip and armpit stay sewn to the shirt, the two corners of the cuff go with the arm */
+  function sleeve(B,J,s){
+    const c=cut, S=s<0?'a':'b', conf=J['c'+S], q=c.q, T0=V((c.hs-.004)*s,c.sy-.012), B0=V(q[0]*s,q[1]), T1=V(q[2]*s,q[3]), B1=V(q[4]*s,q[5]), O=V((c.hs-.03)*s,c.sy+.03), C=mix(T1,B1,.5), k=B.kx*1.08;
+    const Oz=B.map(O.x,O.y), u=unit(sub(J['e'+S],Oz)), g=Math.sign((C.x-O.x)*(B1.y-T1.y)-(C.y-O.y)*(B1.x-T1.x)), n=V(-u.y*g,u.x*g), at=add(Oz,u,len(sub(C,O))*k), hw=len(sub(T1,B1))/2*k;
+    const t0=B.map(T0.x,T0.y), b0=B.map(B0.x,B0.y), t1=add(at,n,-hw), b1=add(at,n,hw), quad=(a,b,p,q,x,y)=>mix(mix(a,p,x),mix(b,q,x),y);
+    // where every point sits inside the patch, worked out once for a garment
+    const off=(p,a,b)=>{ const e=unit(sub(b,a)); return ((p.x-a.x)*e.y-(p.y-a.y)*e.x)*g; };
+    const loose=(gx,gy)=>{ const p=V(gx,gy), l=off(p,T0,B0), r=-off(p,T1,B1), t=-off(p,T0,T1), d=off(p,B0,B1), x=clamp(l/Math.max(l+r,.02),-.2,1.15), y=clamp(t/Math.max(t+d,.02),-.5,1.12); return [x,y<0?y*.8:y]; };
+    const exact=(gx,gy)=>{ let x=.5,y=.5; for(let i=0;i<14;i++){ const e=sub(V(gx,gy),quad(T0,B0,T1,B1,x,y)), dx=mix(sub(T1,T0),sub(B1,B0),y), dy=mix(sub(B0,T0),sub(B1,T1),x), D=dx.x*dy.y-dx.y*dy.x; if(Math.abs(D)<1e-7) break; x=clamp(x+(e.x*dy.y-e.y*dy.x)/D*.8,-.4,1.25); y=clamp(y+(dx.x*e.y-dx.y*e.x)/D*.8,-.8,1.25); } return [x,y<0?y*.7:y]; };
+    const find=c.loose?loose:exact;
+    return (gx,gy,v)=>{
+      const base=B.map(gx,gy); if(conf<=0) return base; const [x,y]=v.ab||(v.ab=find(gx,gy));
+      return mix(base,quad(t0,b0,t1,b1,x,y),ease(-.05,.22,x)*conf);
+    };
+  }
   function arm(B,J,s){
-    const c=cut, S=s<0?'a':'b', conf=J['c'+S], g0=V((c.hs-.03)*s,c.sy+.03), g1=V(Math.abs(c.cx)*s,c.cuff), short=c.cuff<.28;
-    // a short sleeve lies between its own line and the arm it would have had
-    const gd=short?unit(add(unit(sub(g1,g0)),unit(sub(V(.147*s,.44),g0)))):unit(sub(g1,g0)), gp=V(-gd.y,gd.x), L=c.cuff>.38?len(sub(g1,g0)):.365, se=.53;
-    const O=B.map(g0.x,g0.y), E=J['e'+S], Wr=J['w'+S], u=unit(sub(E,O)), w=unit(sub(Wr,E)), lu=len(sub(E,O)), lw=len(sub(Wr,E)), k=B.kx*(short?1:1.22);
+    if(cut.q) return sleeve(B,J,s);
+    const c=cut, S=s<0?'a':'b', conf=J['c'+S], g0=V((c.hs-.03)*s,c.sy+.03), g1=V(Math.abs(c.cx)*s,c.cuff);
+    const gd=unit(sub(g1,g0)), gp=V(-gd.y,gd.x), L=c.cuff>.38?len(sub(g1,g0)):.365, se=.53;
+    const O=B.map(g0.x,g0.y), E=J['e'+S], Wr=J['w'+S], u=unit(sub(E,O)), w=unit(sub(Wr,E)), lu=len(sub(E,O)), lw=len(sub(Wr,E)), k=B.kx*1.22;
     const pu=V(-u.y,u.x), pw=V(-w.y,w.x);
     return (gx,gy)=>{
       const base=B.map(gx,gy); if(conf<=0) return base;
@@ -75,11 +90,22 @@ const Fit=(()=>{
       let f=B&&B.map;
       if(B&&p.kind==='arm') f=arm(B,J,p.side);
       if(B&&p.kind==='held'){ const c=cut, top=V(c.bag[0]+c.bag[2]/2,c.bag[1]+.012), h=J.gb, k=J.cb; f=(gx,gy)=>mix(B.map(gx,gy),add(h,V(gx-top.x,gy-top.y),B.kx),k); }
-      p.v.forEach((v,i)=>{ const r=rest(v[0],v[1]), q=f&&on>0?mix(r,f(v[0],v[1]),on):r; p.out[i*4]=q.x; p.out[i*4+1]=q.y; p.out[i*4+2]=v[2]; p.out[i*4+3]=v[3]; });
+      p.v.forEach((v,i)=>{ const r=rest(v[0],v[1]), q=f&&on>0?mix(r,f(v[0],v[1],v),on):r; p.out[i*4]=q.x; p.out[i*4+1]=q.y; p.out[i*4+2]=v[2]; p.out[i*4+3]=v[3]; });
       gl.bindTexture(gl.TEXTURE_2D,p.tex); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,p.out,gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,4,gl.FLOAT,false,0,0);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,idx); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,p.q,gl.DYNAMIC_DRAW); gl.drawElements(gl.TRIANGLES,p.q.length,gl.UNSIGNED_SHORT,0);
     });
     return at;
   }
-  return {cv,load,draw,size(w,h,d){ W=w; H=h; const x=Math.round(w*d),y=Math.round(h*d); if(cv.width!==x||cv.height!==y){ cv.width=x; cv.height=y; } }};
+  /* which piece is under this point of the glass, and where on the garment: used when a visitor touches what she wears */
+  let kept=null; const keep=()=>{ kept=parts.map(p=>({kind:p.kind,v:p.v,q:p.q,out:p.out.slice()})); };
+  function hit(x,y,old){ const L=old&&kept||parts;
+    for(let n=L.length-1;n>=0;n--){ const p=L[n], o=p.out, q=p.q;
+      for(let i=0;i<q.length;i+=3){ const a=q[i]*4,b=q[i+1]*4,c=q[i+2]*4, d=(o[b]-o[a])*(o[c+1]-o[a+1])-(o[c]-o[a])*(o[b+1]-o[a+1]); if(Math.abs(d)<1e-6) continue;
+        const u=((x-o[a])*(o[c+1]-o[a+1])-(o[c]-o[a])*(y-o[a+1]))/d, v=((o[b]-o[a])*(y-o[a+1])-(x-o[a])*(o[b+1]-o[a+1]))/d; if(u<0||v<0||u+v>1) continue;
+        const A=p.v[q[i]],B=p.v[q[i+1]],C=p.v[q[i+2]], tx=A[2]+(B[2]-A[2])*u+(C[2]-A[2])*v, ty=A[3]+(B[3]-A[3])*u+(C[3]-A[3])*v;
+        if(!solid(p.kind,tx,ty)) break; return {kind:p.kind,gy:A[1]+(B[1]-A[1])*u+(C[1]-A[1])*v}; } }
+    return null; }
+  let alpha={}; const solid=(k,u,v)=>{ const m=alpha[k==='held'?'bag':k]; return !m||m.d[(Math.min(m.h-1,v*m.h|0)*m.w+Math.min(m.w-1,u*m.w|0))*4+3]>60; };
+  const small=im=>{ if(!im) return null; const s=Math.min(1,200/im.width), c=Object.assign(document.createElement('canvas'),{width:Math.round(im.width*s),height:Math.round(im.height*s)}), x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(im,0,0,c.width,c.height); return {w:c.width,h:c.height,d:x.getImageData(0,0,c.width,c.height).data}; };
+  return {cv,load,draw,hit,keep,size(w,h,d){ W=w; H=h; const x=Math.round(w*d),y=Math.round(h*d); if(cv.width!==x||cv.height!==y){ cv.width=x; cv.height=y; } }};
 })();

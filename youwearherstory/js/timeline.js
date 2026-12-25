@@ -5,7 +5,7 @@ ERAS.forEach((e,ei)=>{
   const p=document.createElement('div'); p.className='poster'+([1,3,4].includes(ei)?' dark':'');
   const [sm,bg,tl,tt]=PT[ei], H=HER[ei];
   p.innerHTML=`<div class="nm" style="left:${tl}vw;top:${tt}vh"><span class="the">${sm}</span>${bg}</div>`+
-    EAR[ei].map(([k,l,t,w,r])=>`<div class="pz" data-k="${k}" style="left:${l}vw;top:${t}vh;width:${w}vh;transform:rotate(${r}deg)"><img src="${prop(k)}?v=${VER}" alt="" draggable="false"></div>`).join('')+
+    EAR[ei].map(([k,l,t,w,r,p])=>`<div class="pz${p?' p':''}" data-k="${k}" style="left:${l}vw;top:${t}vh;width:${w}vh;transform:rotate(${r}deg)${p?`;--l:${p[0]}vw;--t:${p[1]}vh;--w:${p[2]}vw`:''}"><img src="${prop(k)}?v=${VER}" alt="" draggable="false"></div>`).join('')+
     (H?`<img class="her" src="assets/rachel/${H[0]}.webp?v=${VER}" alt="Rachel" style="left:${H[1]}vw;top:${H[2]}vh;height:${H[3]}vh">`:'');
   track.appendChild(p); posters.push(p);
   SLOTS.filter(s=>s.era===ei).forEach(s=>{
@@ -19,9 +19,8 @@ ERAS.forEach((e,ei)=>{
     if(im.complete && im.naturalWidth) d.classList.add('ready');
   });
 });
-// the things of each era, hanging or standing between the looks
-const things=THINGS.map(([k,era,after,h,room,o={}])=>{ const d=document.createElement('div'); d.className=(o.hang?'hang':'stand')+' th-'+k; d.innerHTML=`<img src="${prop(k)}?v=${VER}" alt="" decoding="async" draggable="false" style="height:${h}vh">`; track.appendChild(d);
-  return Object.assign(d,{_t:{k,era,after,h,room,o}}); });
+// the things that hang on the rod
+const things=THINGS.map(([k,era,h,o,ph])=>{ const d=document.createElement('div'); d.className='hang th-'+k; d.innerHTML=`<img src="${prop(k)}?v=${VER}" alt="" decoding="async" draggable="false">`; track.appendChild(d); return Object.assign(d,{_t:{k,era,h,o,ph}}); });
 // the rail ends with an empty hanger: the next look is yours
 const end=document.createElement('div'); end.className='poster end';
 end.innerHTML=`<div class="nm"><span class="the">The One Where You</span>Take It<br>From Here</div>
@@ -34,17 +33,19 @@ HZ.forEach(([k,l,t,w,r],n)=>{ const d=document.createElement('div'); d.className
 
 /* ---------- layout along the timeline ---------- */
 const PACE=1.35;                       // how far the rail travels for every pixel of scrolling
+let tall=false;                         // a phone held upright
 let VW,VH,range,ERA_AT=[],endX=0;
 function layout(){
-  VW=innerWidth; VH=innerHeight; const PW=VW*1.04, SW=Math.max(VH*.36,VW*.22), GAP=VW*.42;
+  VW=innerWidth; VH=innerHeight; tall=VW<=VH; const PW=VW*1.04, SW=Math.max(VH*.36,VW*.22), GAP=VW*.42;
   let x=0; ERA_AT=[];
   ERAS.forEach((e,ei)=>{
     const p=posters[ei]; p.style.left=x+'px'; p.style.width=VW+'px';
     const ps=x; x+=PW+SW*.5;
+    things.forEach(d=>{ const {era,h,o,ph}=d._t; if(era!==ei) return; d._h=tall&&ph?ph[1]:h; d.firstChild.style.height=d._h+'vh'; if(o.at===undefined) return; d._c=ps+(tall&&ph?ph[0]:o.at)*VW/100; const w=VH*d._h/100*.7; d.style.left=(d._c-w/2)+'px'; d.style.width=w+'px'; });
     const mine=slots.filter((d,i)=>SLOTS[i].era===ei);
     let first=null,last=null;
-    // looks and things share the rod: every one gets its own room
-    let half=SW/2; x-=half; const put=(d,w)=>{ x+=w/2; d.style.left=(x-w/2)+'px'; d.style.width=w+'px'; d._c=x; if(first===null) first=x; last=x; x+=w/2; }, extra=n=>things.forEach(d=>{ if(d._t.era===ei&&d._t.after===n){ x+=SW*(d._t.o.pad||0); put(d,SW*d._t.room); } });
+    // looks share the rod, and the keys come after the last one
+    let half=SW/2; x-=half; const put=(d,w)=>{ x+=w/2; d.style.left=(x-w/2)+'px'; d.style.width=w+'px'; d._c=x; if(first===null) first=x; last=x; x+=w/2; }, extra=n=>things.forEach(d=>{ if(d._t.era===ei&&d._t.o.after===n){ x+=SW*(d._t.o.pad||0); put(d,SW*d._t.o.room); } });
     extra(-1); mine.forEach((d,n)=>{ put(d,SW); extra(n); });
     ERA_AT.push({ps,first,last});
     x=last+(ei<ERAS.length-1?GAP:0);

@@ -14,9 +14,10 @@ let prog=null, tex=null, uScale, uOff;
 if(gl){
   const vs=`attribute vec2 p;varying vec2 uv;uniform vec2 sc,of;void main(){gl_Position=vec4(p,0.,1.);uv=(vec2(p.x,-p.y)*.5+.5)*sc+of;}`;
   const fs=`precision mediump float;varying vec2 uv;uniform sampler2D t;void main(){
-    vec3 c=texture2D(t,uv).rgb; float k=c.g-max(c.r,c.b);
+    vec2 e=clamp(uv,vec2(.002),vec2(.998)); vec3 c=texture2D(t,e).rgb; float k=c.g-max(c.r,c.b);
     float a=1.-smoothstep(.12,.28,k);
     c.g=min(c.g,max(c.r,c.b)+.04);            // remove green spill on the edge
+    if(uv.y<0.||uv.y>1.) c=vec3(0.);           // on an upright phone the film keeps its own shape, on black that leaves together with it
     gl_FragColor=vec4(c*a,a);}`;
   const sh=(type,src)=>{ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; };
   prog=gl.createProgram(); gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(prog); gl.useProgram(prog);
@@ -28,10 +29,10 @@ if(gl){
   uScale=gl.getUniformLocation(prog,'sc'); uOff=gl.getUniformLocation(prog,'of');
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
 }
-function fit(){ // fill the screen like object-fit: cover
+function fit(){ // fill the screen like object-fit: cover; an upright phone shows the whole film
   const dpr=Math.min(devicePixelRatio||1,2), W=innerWidth, H=innerHeight;
   cv.width=W*dpr; cv.height=H*dpr; if(!gl) return; gl.viewport(0,0,cv.width,cv.height);
-  const va=16/9, sa=W/H; let sx=1, sy=1; if(sa>va) sy=va/sa; else sx=sa/va;
+  const va=16/9, sa=W/H; let sx=1, sy=1; if(sa>va||sa<=1) sy=va/sa; else sx=sa/va;
   gl.uniform2f(uScale,sx,sy); gl.uniform2f(uOff,(1-sx)/2,(1-sy)/2);
 }
 fit(); addEventListener('resize',fit);

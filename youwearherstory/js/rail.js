@@ -52,7 +52,7 @@ const RAIL=(()=>{
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const fabric=L=>{ const s=L[2].slice(0,2).map(x=>x[2]).join(' '); return /leather|suede/.test(s)?'leather':/denim|jeans|overalls|corduroy/.test(s)?'denim':/satin|slip|silk|velvet|lace/.test(s)?'silk':/knit|sweater|cardigan|turtleneck|wool/.test(s)?'knit':'cotton'; };
   const mk=(d,i,o)=>Object.assign({d,i,im:d.querySelector('img'),tex:null,a:[0,0,0],w:[0,0,0],lag:0,lw:0,h:0,mx:.5,my:.4,dx:0,dy:0,k:.88+((i*37)%25)/100,al:1,flex:1,soft:1,flutter:1,lazy:0},o);
-  const N=slots.map((d,i)=>{ const L=SLOTS[i].look; return mk(d,i,{mat:fabric(L),hv:62/(1-HG[L[0]])}); }); things.filter(d=>d._t.o.hang).forEach(d=>N.push(mk(d,N.length,{mat:d._t.k==='veil'?'silk':d._t.k==='sweater'||d._t.k==='body'?'knit':'cotton',hv:d._t.h,...d._t.o})));
+  const N=slots.map((d,i)=>{ const L=SLOTS[i].look; return mk(d,i,{mat:fabric(L),hv:62/(1-HG[L[0]])}); }); things.forEach(d=>N.push(mk(d,N.length,{mat:d._t.k==='veil'?'silk':d._t.k==='sweater'||d._t.k==='body'?'knit':'cotton',...d._t.o})));
   function load(n){ const t=g.createTexture(); g.bindTexture(g.TEXTURE_2D,t); g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,n.im); g.generateMipmap(g.TEXTURE_2D);
     g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR); [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(w=>g.texParameteri(g.TEXTURE_2D,w,g.CLAMP_TO_EDGE)); n.tex=t; n.d.classList.add('gl'); }
 
@@ -85,7 +85,7 @@ const RAIL=(()=>{
         w[2]+=(34*S*(q[1]+drag*.7-q[2])-3.9*R*w[2])*h; q[2]+=w[2]*h;
         n.lw+=(70*(tl-n.lag)-11*n.lw)*h; n.lag+=n.lw*h; }
       for(let j=0;j<3;j++) n.a[j]=clamp(n.a[j],-.42,.42);
-      const k=Math.max(0,1-ad); n.lit=k; n.s=.84+.2*k; n.ih=n.hv/100*VH*n.s; n.iw=n.ih*n.im.naturalWidth/n.im.naturalHeight;
+      const still=n.at!==undefined, k=still?1:Math.max(0,1-ad); n.lit=k; n.s=still?1:.84+.2*k; n.ih=(n.d._h||n.hv)/100*VH*n.s; n.iw=n.ih*n.im.naturalWidth/n.im.naturalHeight;
       n.X=n.d._c-x+n.lag*VH; n.Y=VH*.204+VH*.0025*(1-n.s);
       const u=(px-n.X-n.a[1]*(my-n.Y)*.8)/n.iw+.5, v=(my-n.Y)/n.ih; n.u=u; n.v=v;
       if(over&&seen&&u>-.04&&u<1.04&&v>.03&&v<1.01) hit=n.i; });

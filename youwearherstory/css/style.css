@@ -89,7 +89,14 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .clip .glass{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.09),transparent 40%,transparent 70%,rgba(255,255,255,.05));pointer-events:none}
 .tagbox{position:absolute;inset:0;z-index:4;pointer-events:none}
 .tagbox .tag{left:0!important;top:0;right:auto!important}
-.tagbox.on .tag{opacity:1;pointer-events:auto;transition-delay:.5s}
+.tagbox .tag{visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.tagbox .tag.show{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s}
+.win{touch-action:pan-y}
+/* on a phone: the shape to fill, gone as soon as the whole body is in the glass */
+#stepback{position:absolute;left:50%;top:9%;height:82%;translate:-50% 0;z-index:3;pointer-events:none;opacity:0;transition:opacity .5s}
+#stepback.on{opacity:.85;animation:breathe 2.6s ease-in-out infinite}
+#stepback path{fill:none;stroke:var(--cream);stroke-width:1.1;stroke-dasharray:3 2.4;stroke-linecap:round}
+@keyframes breathe{50%{scale:.94;opacity:.5}}
 #nocam{position:absolute;left:23%;top:44%;z-index:5;translate:-50% 0;display:none;align-items:center;gap:1.8vh;background:var(--cream);color:var(--plum);border-radius:99px;padding:1vh 1vh 1vh 2.6vh;white-space:nowrap}
 #nocam.on{display:flex}
 #nocam b{font-family:var(--serif);font-style:italic;font-size:2.6vh;font-weight:600}
@@ -113,7 +120,6 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #back{position:absolute;top:1.6vh;left:2vw;color:var(--cream);background:rgba(42,34,54,.35);box-shadow:inset 0 0 0 1.5px var(--cream);border-radius:99px;padding:.9vh 2vh;font-weight:700;font-size:1.7vh;opacity:0;transition:opacity .4s}
 #tryon.on #back{opacity:1;transition-delay:.6s}
 
-#whole{position:absolute;right:15vh;top:3.5%;width:auto;z-index:2;opacity:0;pointer-events:none;filter:drop-shadow(0 1vh 1.6vh rgba(15,8,20,.35))}
 
 #sound{position:fixed;right:2.4vw;top:4.4vh;z-index:90;background:rgba(42,34,54,.35);backdrop-filter:blur(6px);width:4.4vh;height:4.4vh;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--cream);color:var(--cream);display:grid;place-items:center}
 #sound svg{width:45%}
@@ -213,31 +219,30 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   #hero .pz[data-k="lamp"]{left:78vw!important;top:auto!important;bottom:8vh;width:15vw!important}
   .poster .nm{left:7vw!important;top:auto!important;bottom:5vh;right:5vw;z-index:4;text-shadow:0 0 5vw rgba(20,12,28,.4)}
   .poster .her{left:50%!important;top:9vh!important;height:66vh!important;transform:translateX(-50%)}
-  .poster .pz,.htags{display:none}
+  .htags,.poster .pz{display:none}
+  .poster .pz.p{display:block;left:var(--l)!important;top:var(--t)!important;width:var(--w)!important}
   .flysofa{display:none}
   .end .nm{bottom:17vh;top:auto!important}.end .links{top:auto;bottom:7vh;left:7vw}.end .yours{left:50vw;width:36vh;margin-left:-18vh}
-  .mframe{width:100vw;height:86vh}.mframe::after{border-width:16vw 15vw 15.6vw}.win{inset:15vw 14.4vw 14.8vw}
-  #whole{display:none}
+  .mframe{top:calc(50% + 2.6dvh);width:100vw;height:89dvh}.mframe::after{border-width:12.6vw 11.8vw 12.300vw}.win{inset:11.8vw 11.3vw 11.6vw}
+  #back{top:max(1.6vh,env(safe-area-inset-top));font-size:15px;padding:9px 16px}
+  .tag .tk .lg{height:17px;max-width:none}.tk .lg.tall{height:30px}.tag.open .tk .more{max-width:62vw}
+  #tz,#tzEnd{object-fit:contain}#tzWrap.end #tzEnd{background:#000}
 }
 
-/* ---------- things between the looks ---------- */
-.hang,.stand{position:absolute;pointer-events:none}
-.hang{top:20.4vh;pointer-events:auto}
+/* ---------- the things of each era ---------- */
+.hang{position:absolute;top:20.4vh;pointer-events:auto}
 .hang img{display:block;margin:0 auto}
 .hang.gl img{opacity:0}
-.stand{bottom:5vh;display:flex;justify-content:center}
-.stand img{display:block;position:relative;z-index:1;transform-origin:50% 100%}
-.stand::after{content:"";position:absolute;left:12%;right:12%;bottom:-1.6vh;height:3.4vh;background:radial-gradient(50% 50% at 50% 50%,rgba(20,12,28,.42),transparent)}
-.th-guitar::after,.th-trifle::after{left:26%;right:26%}
-.th-pram img{animation:rock 3.6s ease-in-out infinite}
+.pz[data-k="pram"] img{transform-origin:50% 100%;animation:rock 3.6s ease-in-out infinite}
 @keyframes rock{0%,100%{transform:rotate(-1.5deg) translateX(-.5vh)}50%{transform:rotate(1.5deg) translateX(.5vh)}}
-.th-phone.ring img{animation:ring .9s linear 2 .1s}
+.pz.ring[data-k="phone"] img{animation:ring .9s linear 2 .1s}
 @keyframes ring{0%,60%,100%{transform:none}8%,24%,40%{transform:rotate(-1.6deg) translateX(-.25vh)}16%,32%,48%{transform:rotate(1.6deg) translateX(.25vh)}}
-.th-tray .steam{left:43%;top:1vh;width:6vh;height:12vh;z-index:2}
-.card{left:12.5vw;top:43vh;width:30vh;aspect-ratio:1173/699;rotate:-6deg}
+.pz[data-k="case"] img{transform-origin:50% 100%}
+.pz[data-k="tray"] .steam{left:43%;top:3%;width:34%;height:70%;z-index:2}
+.card{left:17.5vw;top:53vh;width:23vh;aspect-ratio:1173/699;rotate:-6deg}
 .poster .card img{position:absolute;inset:0;width:100%;transition:transform .7s cubic-bezier(.2,1.2,.35,1)}
 .card .a{transform:translate(2.6%,.4%) rotate(5deg);transform-origin:45% 100%}
 .card .b{transform:translate(-2.6%,.4%) rotate(-5deg);transform-origin:55% 100%}
 .card.cut .a{transform:translate(-2%,0) rotate(-2deg)}
 .card.cut .b{transform:translate(2.5%,1%) rotate(3deg)}
-.poster .pz[data-k="plane"]{will-change:transform}
+.poster .pz[data-k="plane"]{will-change:transform;z-index:2}
