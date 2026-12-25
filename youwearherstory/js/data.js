@@ -1,7 +1,7 @@
 /* a photograph for the place behind you in the mirror, one per era: 'assets/scenes/1.webp' … ; empty = your own room */
 const SCENES=['','','','',''];
 /* where each kind of picture lives */
-const VER='1798203861';
+const VER='1798204115';
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;
 const $=id=>document.getElementById(id);
@@ -109,7 +109,7 @@ const LOOKS=[
 
 const EAR=[ // poster objects per era, placed as in the Figma posters: [image, left vw, top vh, width vh, rotate]
  [['e1a',38.89,35.22,51.78,0],['e1b',14.76,11.11,16,24]],
- [['e2a',13.02,26.39,34,-4],['e2b',44.69,30,17,5],['resume',35.4,25,14.5,7]],
+ [['e2a',13.02,26.39,34,-4],['e2b',44.69,30,17,5],['resume',35.4,25,14.5,7],['tape',26,56.5,33,3]],
  [['e3a',13.92,24.94,36,-3],['e3b',48.82,33.94,14,7],['plate',32.6,57.5,22,-3]],
  [['e4a',41.56,41,32,12],['e4b',18.06,24.72,18,0]],
  [['e5a',12.95,35.06,30,-5],['e5b',49.44,50.67,22,11],['plane',35,25.5,25,0]]];
