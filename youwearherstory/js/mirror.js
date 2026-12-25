@@ -27,7 +27,7 @@ $('back').onclick=closeMirror;
 /* ---------- camera + body tracking ---------- */
 const vid=document.createElement('video'); vid.playsInline=true; vid.muted=true;
 const seen=document.createElement('canvas'), sx2=seen.getContext('2d');           // the exact frame the pose was read from: picture and cloth never drift apart
-const mask=document.createElement('canvas'), mx2=mask.getContext('2d'); let hasMask=0, bg=0;   // where you are in the frame, for the scene behind you
+const mask=document.createElement('canvas'), mx2=mask.getContext('2d'); let hasMask=0, bg=0, noPose=false;   // where you are in the frame, for the scene behind you
 let stream=null, pose=null, lm=null, raw=null, busy=false, lastPose=0, camOn=false, cropY=.5;
 async function startCam(){
   if(camOn) return true; $('nocam').classList.remove('on');
@@ -37,7 +37,7 @@ async function startCam(){
   if(wearing===null){ stopCam(); return false; }
   if(!pose){ try{ await poseLib(); pose=new Pose({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/${f}`});
     pose.setOptions({modelComplexity:1,smoothLandmarks:true,enableSegmentation:SCENES.some(Boolean),smoothSegmentation:true,minDetectionConfidence:.5,minTrackingConfidence:.5});
-    pose.onResults(r=>{ if(!camOn) return; seen.width=r.image.width; seen.height=r.image.height; sx2.drawImage(r.image,0,0); if(r.segmentationMask){ mask.width=r.image.width>>1; mask.height=r.image.height>>1; mx2.drawImage(r.segmentationMask,0,0,mask.width,mask.height); hasMask=1; } else { mx2.clearRect(0,0,mask.width,mask.height); if(r.image) hasMask=1; } lastPose=performance.now(); raw=r.poseLandmarks||null; lm=raw?steady(raw,lastPose/1000):null; }); }catch(e){ pose=null; } }
+    pose.onResults(r=>{ if(!camOn) return; seen.width=r.image.width; seen.height=r.image.height; sx2.drawImage(r.image,0,0); if(r.segmentationMask){ mask.width=r.image.width>>1; mask.height=r.image.height>>1; mx2.drawImage(r.segmentationMask,0,0,mask.width,mask.height); hasMask=1; } else { mx2.clearRect(0,0,mask.width,mask.height); if(r.image) hasMask=1; } lastPose=performance.now(); raw=r.poseLandmarks||null; lm=raw?steady(raw,lastPose/1000):null; }); }catch(e){ pose=null; noPose=true; } }
   camLoop(); return true;
 }
 $('retry').onclick=startCam;
@@ -46,7 +46,7 @@ let libP=null; function poseLib(){ return libP||(libP=new Promise((ok,no)=>{ if(
 function stopCam(){ if(stream) stream.getTracks().forEach(t=>t.stop()); stream=null; camOn=false; vid.srcObject=null; lm=null; raw=null; lastPose=0; hasMask=0; bg=0; flt={}; hold=null; $('nocam').classList.remove('on'); }
 async function camLoop(){
   if(!camOn) return;
-  if(pose && !busy && vid.readyState>=2){ busy=true; try{ await pose.send({image:vid}); }catch(e){ pose=null; } busy=false; }
+  if(pose && !busy && vid.readyState>=2){ busy=true; try{ await pose.send({image:vid}); }catch(e){ pose=null; noPose=true; } busy=false; }
   requestAnimationFrame(camLoop);
 }
 // one-euro filter: still when you stand still, instant when you move
@@ -78,11 +78,14 @@ function mirrorLoop(now){
   const dt=Math.min(.1,(now-lastT)/1000||.016); lastT=now;
   const live=camOn&&vid.readyState>=2, src=live?(now-lastPose<(sceneOn&&hasMask?2500:400)&&seen.width>1?seen:vid):null; let J=null, F=null;
   gx.setTransform(DP,0,0,DP,0,0); gx.clearRect(0,0,WW,WH);
+  // the place is there from the first moment, so your own room never flashes; you walk in as soon as you are found
+  const place=sceneOn&&!noPose; if(place) gx.drawImage(scene(w,h),0,0,WW,WH);
   if(src){ const sw=src.videoWidth||src.width, sh=src.videoHeight||src.height;
     if(lm){ // keep the whole head in the glass
       const sc=Math.max(WW/sw,WH/sh), dh=sh*sc, over=dh-WH, eye=(lm[2].y+lm[5].y)/2, m=(lm[9].y+lm[10].y)/2, top=eye-(m-eye)*2.1, want=over>1?clamp((top*dh-WH*.05)/over,0,1):.5; cropY+=(want-cropY)*Math.min(1,dt*2.5); }
-    F=frameOf(sw,sh); gx.save(); gx.translate(WW,0); gx.scale(-1,1); gx.drawImage(src,WW-F.x-F.dw,F.y,F.dw,F.dh); gx.restore(); behind(src,F,w,h,dt);
-    if(now-(readLight.t||0)>300){ readLight.t=now; const q=readLight(src); tint=tint.map((v,i)=>v+(q[i]-v)*.25); }
+    F=frameOf(sw,sh); if(!place){ gx.save(); gx.translate(WW,0); gx.scale(-1,1); gx.drawImage(src,WW-F.x-F.dw,F.y,F.dw,F.dh); gx.restore(); } else behind(src,F,w,h,dt);
+    if(now-(readLight.t||0)>300){ readLight.t=now; let q=readLight(src); if(place){ const z=readLight(scene(w,h)); q=q.map((v,i)=>v*.6+z[i]*.4); }   // the clothes take some of the light of the place
+      tint=tint.map((v,i)=>v+(q[i]-v)*.25); }
     if(lm&&Math.min(lm[11].visibility,lm[12].visibility)>.5) hold=J=points(lm,F); }
   const body=!!J; worn=clamp(worn+(body?dt/.55:-dt/.4),0,1); const e=worn*worn*(3-2*worn);
   const at=Fit.draw(J||hold,(J||hold)?e:0,src?tint:[1,1,1]);
@@ -108,19 +111,20 @@ const pic=u=>scImg[u]||(scImg[u]=(()=>{ const i=new Image(); i.onload=()=>{ scCv
 function setScene(e){ if(scEra===e) return; scEra=e; scCv=null; sceneOn=!!SCENES[e]&&!!good(pic(SCENES[e])); }
 function scene(w,h){
   if(scCv&&scCv.width===w&&scCv.height===h) return scCv; const c=scCv=Object.assign(document.createElement('canvas'),{width:w,height:h}), i=SCENES[scEra]&&pic(SCENES[scEra]); if(!i||!good(i)) return c;
-  const s=Math.max(w/i.naturalWidth,h/i.naturalHeight); c.getContext('2d').drawImage(i,(w-i.naturalWidth*s)/2,(h-i.naturalHeight*s)/2,i.naturalWidth*s,i.naturalHeight*s); return c;
+  const s=Math.max(w/i.naturalWidth,h/i.naturalHeight); c.getContext('2d').drawImage(i,(w-i.naturalWidth*s)/2,(h-i.naturalHeight*s)*.6,i.naturalWidth*s,i.naturalHeight*s); return c;
 }
 let youCv=null, youX=null;
-function behind(src,F,w,h,dt){ // the room is already drawn; lay the scene over it and put you back on top
+function behind(src,F,w,h,dt){ // the place is already drawn; put you in it
   bg=clamp(bg+(sceneOn&&hasMask&&src===seen?dt/.5:-dt/.35),0,1); if(bg<=0||!hasMask) return;
   if(!youCv){ youCv=document.createElement('canvas'); youX=youCv.getContext('2d'); } if(youCv.width!==w||youCv.height!==h){ youCv.width=w; youCv.height=h; }
   const y=youX, X=WW-F.x-F.dw; y.setTransform(1,0,0,1,0,0); y.globalCompositeOperation='copy'; y.setTransform(-DP,0,0,DP,WW*DP,0); y.filter=`blur(${Math.max(1,WH*.0022*DP)}px)`; y.drawImage(mask,X,F.y,F.dw,F.dh); y.globalCompositeOperation='destination-in'; for(let i=0;i<3;i++) y.drawImage(mask,X,F.y,F.dw,F.dh); y.filter='none';   // each pass tightens the edge, so no halo of the real room stays
   y.globalCompositeOperation='source-in'; y.drawImage(src,X,F.y,F.dw,F.dh);
-  gx.save(); gx.globalAlpha=bg*bg*(3-2*bg); gx.drawImage(scene(w,h),0,0,WW,WH); gx.restore();
-  gx.save(); gx.shadowColor='rgba(15,8,20,.5)'; gx.shadowBlur=WH*.03*DP; gx.shadowOffsetX=WH*.012*DP; gx.drawImage(youCv,0,0,WW,WH); gx.restore(); }
+  gx.save(); gx.globalAlpha=bg*bg*(3-2*bg); gx.shadowColor='rgba(15,8,20,.5)'; gx.shadowBlur=WH*.03*DP; gx.shadowOffsetX=WH*.012*DP; gx.drawImage(youCv,0,0,WW,WH); gx.restore(); }
 function layer(w,h){ const c=layer.c||(layer.c=document.createElement('canvas')); if(c.width!==w||c.height!==h){ c.width=w; c.height=h; } return layer.x||(layer.x=c.getContext('2d')); }
 function paint(c){ gx.save(); gx.shadowColor='rgba(15,8,20,.42)'; gx.shadowBlur=WH*.022*DP; gx.shadowOffsetY=WH*.008*DP; gx.drawImage(c,0,0,WW,WH); gx.restore(); }
 // every ticket hangs from its own item; items out of the picture wait at the edge of the glass
 function placeTags(at){ const m=WH*.075, lo=WH-WH*.06; [1,-1].forEach(s=>{ let last=-1e9; const T=tags.filter(t=>t.side===s).map(t=>({t,p:at(s*.085,t.y)})).sort((a,b)=>a.p.y-b.p.y);
     T.forEach(o=>{ o.y=Math.max(clamp(o.p.y,m,lo),last+WH*.12); last=o.y; }); for(let i=T.length-1,c=lo;i>=0;i--){ T[i].y=Math.min(T[i].y,c); c=T[i].y-WH*.12; }
     T.forEach(({t,p,y})=>{ const w=t.el.offsetWidth, x=clamp(p.x,s<0?w+8:8,s<0?WW-8:WW-w-8); t.el.style.transform=`translate(${s<0?x-w:x}px,${y}px) translateY(-50%)`; }); }); }
+// have the place of this era ready before anybody asks for it
+setInterval(()=>{ if(cur>VH*.5&&lastEra>=0&&SCENES[lastEra]) pic(SCENES[lastEra]); },1200);
