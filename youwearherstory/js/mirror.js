@@ -40,11 +40,11 @@ let hovT=0; win.addEventListener('pointermove',e=>{ if(e.pointerType==='touch'||
 /* ---------- the phone: stand it up, step back, see all of you ----------
    While your whole body is in the glass, the last moment you stood still is kept. When you come back to the phone
    that picture waits for you, so you can press any item. Press beside it, or step back again, and the mirror is live. */
-let still=null, frozen=false, far=0, near=0, size=0, was=null, awake=null, seenFull=false; const shot=document.createElement('canvas');
+let still=null, frozen=false, far=0, near=0, size=0, was=null, awake=null, hinted=false, hintT=0; const shot=document.createElement('canvas');
 function thaw(){ frozen=false; still=null; far=0; showTag(null); }
 function keepStill(J,dt,at){
   if(!PHONE) return; const full=!!(J&&J.legs), sw=J?Math.hypot(J.sa.x-J.sb.x,J.sa.y-J.sb.y):0;
-  if(full&&!seenFull){ seenFull=true; } $('stepback').classList.toggle('on',camOn&&!seenFull&&!noPose);
+  if(camOn&&!hinted){ hintT+=dt; if(noPose||(hintT>2.5&&J)) hinted=true; } $('stepback').classList.toggle('on',camOn&&!hinted);   // the outline: a hello of two and a half seconds, then only you
   if(full&&!frozen){ const c=[(J.sa.x+J.sb.x)/2,(J.sa.y+J.sb.y)/2,sw], v=was?(Math.abs(c[0]-was[0])+Math.abs(c[1]-was[1])+3*Math.abs(sw-was[2]))/WH/dt:9; was=c; far+=dt; near=0;
     if(far>1&&worn>=1&&(v<.12||!still)&&performance.now()-(still?still.t:0)>150){ shot.width=glass.width; shot.height=glass.height; shot.getContext('2d').drawImage(glass,0,0); Fit.keep(); still={t:performance.now(),at,sw}; } return; }
   was=null;
@@ -71,7 +71,7 @@ async function startCam(){
 $('retry').onclick=startCam;
 // the pose library is heavy, so it is only fetched when somebody says yes
 let libP=null; function poseLib(){ return libP||(libP=new Promise((ok,no)=>{ if(typeof Pose!=='undefined') return ok(); const s=document.createElement('script'); s.crossOrigin='anonymous'; s.src='https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js'; s.onload=ok; s.onerror=()=>{ libP=null; no(); }; document.head.appendChild(s); })); }
-function stopCam(){ if(stream) stream.getTracks().forEach(t=>t.stop()); stream=null; camOn=false; vid.srcObject=null; lm=null; raw=null; lastPose=0; hasMask=0; bg=0; flt={}; hold=null; if(awake){ awake.release(); awake=null; } still=null; frozen=false; was=null; $('stepback').classList.remove('on'); $('nocam').classList.remove('on'); }
+function stopCam(){ if(stream) stream.getTracks().forEach(t=>t.stop()); stream=null; camOn=false; vid.srcObject=null; lm=null; raw=null; lastPose=0; hasMask=0; bg=0; flt={}; hold=null; if(awake){ awake.release(); awake=null; } still=null; frozen=false; was=null; $('stepback').classList.remove('on'); hinted=false; hintT=0; $('nocam').classList.remove('on'); }
 async function camLoop(){
   if(!camOn) return;
   if(pose && !busy && vid.readyState>=2){ busy=true; try{ await pose.send({image:vid}); }catch(e){ pose=null; noPose=true; } busy=false; }
