@@ -1,12 +1,12 @@
 /* ---------- teaser: the Friends opening, focused on Rachel ----------
-   It starts by itself when the site opens. At 19.6 s the frame is pushed right and a green
+   It starts by itself when the site opens. At 26.4 s the frame is pushed right and a green
    screen comes in from the left: the canvas drops every green pixel, so the poster behind
    shows through and the green itself is never seen. The song keeps playing under the site
    until the video ends. */
 /* ---------- sound on / off, in the site's own language ---------- */
 const S_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>', S_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 const tz=$('tz'), wrap=$('tzWrap'), cv=$('tzCv'), skipB=$('skip'), SB=$('sound');
-const SKIP_TO=19.6, GREEN_IN=20.3, ALL_GREEN=21.65;
+const SKIP_TO=26.4, GREEN_IN=26.43, ALL_GREEN=28.42;
 
 /* WebGL chroma key: transparent where the pixel is screen green, with a soft edge and no green fringe */
 const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true});
@@ -77,7 +77,7 @@ start();
 setTimeout(()=>{ if(tz.currentTime<.2) finish(); },5000);
 // skip: no jump inside the video (a jump waits on the network and freezes the picture).
 function skip(){ finish(true); }
-setTimeout(()=>finish(),32000);      // and the site always opens, whatever the video does
+setTimeout(()=>finish(),48000);      // and the site always opens, whatever the video does
 skipB.onclick=e=>{ e.stopPropagation(); skip(); };
 // trying to scroll during the teaser skips straight to the reveal, and the page never stays locked
 addEventListener('wheel',skip,{passive:true}); addEventListener('touchmove',skip,{passive:true});
