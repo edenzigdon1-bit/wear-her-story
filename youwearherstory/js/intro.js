@@ -36,8 +36,13 @@ function fit(){ // fill the screen like object-fit: cover
 }
 fit(); addEventListener('resize',fit);
 
-let finished=false;
-function finish(){ if(finished) return; finished=true; wrap.classList.add('done'); tz.classList.add('done'); setTimeout(()=>wrap.classList.add('gone'),700); quit(); skipB.classList.remove('on'); skipB.hidden=true; skipB.blur(); document.body.classList.remove('locked'); dispatchEvent(new Event('introdone')); }
+let finished=false, opened=false;
+function reveal(){ if(opened) return; opened=true; wrap.classList.add('gone'); tz.classList.add('done'); document.body.classList.remove('locked'); dispatchEvent(new Event('introdone')); }
+function finish(slide){ if(finished) return; finished=true; quit(); skipB.classList.remove('on'); skipB.hidden=true; skipB.blur();
+  if(slide!==true||!$('tzEnd').naturalWidth) return reveal();
+  // Skip: the same ending as the full teaser. The last picture of the sofa comes up and is pushed right.
+  // It is a still, so nothing waits for the video to load, and the song goes on underneath.
+  wrap.classList.add('end','slide'); setTimeout(()=>{ cv.style.visibility='hidden'; tz.classList.add('done'); },290); setTimeout(reveal,2060); }
 function tzFrame(){
   if(finished) return;
   const t=tz.currentTime;
@@ -51,7 +56,7 @@ function tzFrame(){
   requestAnimationFrame(tzFrame);
 }
 tz.addEventListener('ended',()=>{ SB.hidden=true; tz.heard=true; quit(); finish(); });
-tz.addEventListener('error',finish);
+tz.addEventListener('error',()=>finish());
 
 /* start by itself, with sound. Some browsers refuse sound until the visitor clicks or presses a key:
    then the teaser plays silently and the first click anywhere brings the song in. Once the teaser is over
@@ -71,14 +76,12 @@ async function start(){
 start();
 setTimeout(()=>{ if(tz.currentTime<.2) finish(); },5000);
 // skip: no jump inside the video (a jump waits on the network and freezes the picture).
-// The teaser fades out at once, the site opens, and the song keeps playing underneath.
-function skip(){ if(finished) return; skipB.classList.remove('on'); finish(); }
-setTimeout(finish,32000);      // and the site always opens, whatever the video does
+function skip(){ finish(true); }
+setTimeout(()=>finish(),32000);      // and the site always opens, whatever the video does
 skipB.onclick=e=>{ e.stopPropagation(); skip(); };
 // trying to scroll during the teaser skips straight to the reveal, and the page never stays locked
 addEventListener('wheel',skip,{passive:true}); addEventListener('touchmove',skip,{passive:true});
 addEventListener('keydown',e=>{ if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','PageDown','PageUp',' '].includes(e.key)) skip(); });
-setTimeout(finish,26000);
 
 // the icon is for the song: off, and on again from where the song is now, until it ends
 SB.onclick=e=>{ e.stopPropagation(); quit(); tz.muted=!tz.muted; tz.volume=1; face(); };

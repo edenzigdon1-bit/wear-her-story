@@ -60,7 +60,7 @@ const RAIL=(()=>{
   addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return; if(px>=0){ vx+=e.clientX-px; vy+=e.clientY-py; } px=e.clientX; py=e.clientY; over=!!e.target.closest&&!!e.target.closest('.slot'); },{passive:true});
   document.addEventListener('pointerleave',()=>{ over=false; });
 
-  let lx=null,sp=0,mid=-1,blur=0,dead=true,quiet=true;
+  let lx=null,sp=0,blur=0,dead=true,quiet=true;
   function draw(x,dt,now,up){
     if(!live) return false; dt=clamp(dt,.001,.04);
     if(lx===null) lx=x; let s=(x-lx)/VH/dt; lx=x; if(Math.abs(s)>14) s=0;              // a jump is not a swing
@@ -96,7 +96,6 @@ const RAIL=(()=>{
       const r=Math.exp(-dt*7), mxd=n.ih*.045; n.dx=clamp(n.dx*r,-mxd,mxd); n.dy=clamp(n.dy*r,-mxd,mxd);
       n.al+=((n.d.classList.contains('taken')?0:1)-n.al)*Math.min(1,dt*7); });
     SFX.cloth(hit>=0?N[hit].mat:'cotton',hit>=0?ms*.5:0); on=hit; vx=vy=0;
-    if(m!==mid){ if(mid>=0&&seen&&a>.12) SFX.hook(a); mid=m; }
     // far ones first, the look in the middle on top
     near.sort((p,q)=>Math.abs(q.dd)-Math.abs(p.dd)).forEach(n=>{
       const kx=over?clamp((n.X-px)/VW,-.5,.5):0, idle=calm?0:Math.sin(now/1700+n.i*1.9)*.0035, fl=calm?0:clamp(a*.09+Math.abs(n.w[2])*.10,0,.35);

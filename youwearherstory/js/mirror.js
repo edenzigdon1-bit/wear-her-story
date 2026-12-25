@@ -1,11 +1,11 @@
 /* ---------- the mirror ---------- */
 const win=$('win'), glass=$('mirCv'), gx=glass.getContext('2d');
-let tags=[], worn=0, side=0, tint=[1,1,1], shotT=0;
+let tags=[], worn=0, side=0, tint=[1,1,1];
 function openMirror(i){
   clearTimeout(shutT); const first=wearing===null; if(!first) slots[wearing].classList.remove('taken');
   wearing=i; const s=SLOTS[i]; slots[i].classList.add('taken'); document.body.classList.add('locked');
   const tb=$('tagbox'); tb.innerHTML=''; tb.classList.remove('on');
-  tags=s.look[2].map((it,k)=>{ const t=makeTag(s.look[0],it,k,it[4]); t.setAttribute('data-dwell',''); tb.appendChild(t);
+  tags=s.look[2].map((it,k)=>{ const t=makeTag(s.look[0],it,k,it[4]); tb.appendChild(t);
     t.onclick=ev=>{ if(ev.target.closest('a')) return; const op=!t.classList.contains('open'); tb.querySelectorAll('.tag.open').forEach(x=>x.classList.remove('open')); t.classList.toggle('open',op); };
     return {el:t,y:it[3],side:it[4]==='r'?1:-1}; });
   $('whole').src=onRail(s.look[0]); $('whole').style.height=(80/(1-HG[s.look[0]])*.94)+'%';
@@ -17,12 +17,12 @@ function openMirror(i){
 }
 let shutT=0;
 function closeMirror(){
-  if(wearing===null) return; const i=wearing; wearing=null; SFX.away(); clearTimeout(shotT); shotT=0; $('count').textContent=''; $('shot').classList.remove('on');
+  if(wearing===null) return; const i=wearing; wearing=null; SFX.away();
   $('tryon').classList.remove('on'); $('tryon').setAttribute('inert',''); stopCam();
   slots[i].classList.remove('taken'); shutT=setTimeout(()=>document.body.classList.remove('locked'),500);
 }
 function wearNext(dir){ const era=SLOTS[wearing].era, same=SLOTS.map((s,i)=>i).filter(i=>SLOTS[i].era===era), k=same.indexOf(wearing); openMirror(same[(k+dir+same.length)%same.length]); }
-$('back').onclick=closeMirror; $('prev').onclick=()=>wearNext(-1); $('next').onclick=()=>wearNext(1);
+$('back').onclick=closeMirror;
 
 /* ---------- camera + body tracking ---------- */
 const vid=document.createElement('video'); vid.playsInline=true; vid.muted=true;
@@ -36,14 +36,14 @@ async function startCam(){
   camOn=true;
   if(wearing===null){ stopCam(); return false; }
   if(!pose){ try{ await poseLib(); pose=new Pose({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/${f}`});
-    pose.setOptions({modelComplexity:1,smoothLandmarks:true,enableSegmentation:true,smoothSegmentation:true,minDetectionConfidence:.5,minTrackingConfidence:.5});
+    pose.setOptions({modelComplexity:1,smoothLandmarks:true,enableSegmentation:SCENES.some(Boolean),smoothSegmentation:true,minDetectionConfidence:.5,minTrackingConfidence:.5});
     pose.onResults(r=>{ if(!camOn) return; seen.width=r.image.width; seen.height=r.image.height; sx2.drawImage(r.image,0,0); if(r.segmentationMask){ mask.width=r.image.width>>1; mask.height=r.image.height>>1; mx2.drawImage(r.segmentationMask,0,0,mask.width,mask.height); hasMask=1; } else { mx2.clearRect(0,0,mask.width,mask.height); if(r.image) hasMask=1; } lastPose=performance.now(); raw=r.poseLandmarks||null; lm=raw?steady(raw,lastPose/1000):null; }); }catch(e){ pose=null; } }
   camLoop(); return true;
 }
 $('retry').onclick=startCam;
 // the pose library is heavy, so it is only fetched when somebody says yes
 let libP=null; function poseLib(){ return libP||(libP=new Promise((ok,no)=>{ if(typeof Pose!=='undefined') return ok(); const s=document.createElement('script'); s.crossOrigin='anonymous'; s.src='https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js'; s.onload=ok; s.onerror=()=>{ libP=null; no(); }; document.head.appendChild(s); })); }
-function stopCam(){ if(stream) stream.getTracks().forEach(t=>t.stop()); stream=null; camOn=false; vid.srcObject=null; lm=null; raw=null; lastPose=0; hasMask=0; bg=0; flt={}; hold=null; $('nocam').classList.remove('on'); cursor.classList.remove('on'); }
+function stopCam(){ if(stream) stream.getTracks().forEach(t=>t.stop()); stream=null; camOn=false; vid.srcObject=null; lm=null; raw=null; lastPose=0; hasMask=0; bg=0; flt={}; hold=null; $('nocam').classList.remove('on'); }
 async function camLoop(){
   if(!camOn) return;
   if(pose && !busy && vid.readyState>=2){ busy=true; try{ await pose.send({image:vid}); }catch(e){ pose=null; } busy=false; }
@@ -99,33 +99,16 @@ function mirrorLoop(now){
     const id=SLOTS[wearing].look[0], ih=ws.offsetHeight, iw=ws.offsetWidth, ox=ws.offsetLeft+iw*CUT[id].hx, oy=ws.offsetTop+ih*HG[id], u=ih*(1-HG[id]);
     placeTags(side>.5?(gx,gy)=>({x:ox+gx*u,y:oy+gy*u}):at);
   }
-  if(camOn&&lm) hands();
 }
 /* ---------- the place behind you ----------
    Like a video call background: you are cut out of your room and stand in the world of the era.
-   A photograph in assets/scenes is used when there is one (SCENES in data.js); until then the wardrobe of that era hangs behind you. */
-let sceneOn=true, scEra=-1, scCv=null; const scImg={};
-$('scene').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18l6-7 4 4 3-3 5 6z"/><rect x="3" y="5" width="18" height="14" rx="1"/></svg>';
-$('scene').onclick=()=>{ sceneOn=!sceneOn; $('scene').setAttribute('aria-pressed',sceneOn); SFX.lamp(); };
-const pic=u=>scImg[u]||(scImg[u]=(()=>{ const i=new Image(); i.onload=()=>{ scCv=null; }; i.src=u; return i; })()), good=i=>i.complete&&i.naturalWidth;
-function setScene(e){ if(scEra===e) return; scEra=e; scCv=null; if(SCENES[e]) pic(SCENES[e]); else { SLOTS.filter(s=>s.era===e).slice(0,9).forEach(s=>pic(onRail(s.look[0]))); pic(prop('sofa')+'?v='+VER); pic(prop('lamp')+'?v='+VER); } }
+   It is used only for an era that has a photograph (SCENES in data.js); without one you see your own room. */
+let sceneOn=false, scEra=-1, scCv=null; const scImg={};
+const pic=u=>scImg[u]||(scImg[u]=(()=>{ const i=new Image(); i.onload=()=>{ scCv=null; if(SCENES[scEra]===u) sceneOn=true; }; i.src=u; return i; })()), good=i=>i.complete&&i.naturalWidth;
+function setScene(e){ if(scEra===e) return; scEra=e; scCv=null; sceneOn=!!SCENES[e]&&!!good(pic(SCENES[e])); }
 function scene(w,h){
-  if(scCv&&scCv.width===w&&scCv.height===h) return scCv; const c=scCv=Object.assign(document.createElement('canvas'),{width:w,height:h}), x=c.getContext('2d');
-  if(SCENES[scEra]&&good(pic(SCENES[scEra]))){ const i=pic(SCENES[scEra]), s=Math.max(w/i.naturalWidth,h/i.naturalHeight); x.drawImage(i,(w-i.naturalWidth*s)/2,(h-i.naturalHeight*s)/2,i.naturalWidth*s,i.naturalHeight*s); return c; }
-  const col=hex(ERAS[scEra].c), mix=k=>`rgb(${col.map(v=>Math.round(k>0?v+(255-v)*k:v*(1+k))).join(',')})`, fl=h*.84;
-  let g=x.createLinearGradient(0,0,0,fl); g.addColorStop(0,mix(-.42)); g.addColorStop(.5,mix(-.08)); g.addColorStop(1,mix(-.25)); x.fillStyle=g; x.fillRect(0,0,w,fl);
-  g=x.createLinearGradient(0,fl,0,h); g.addColorStop(0,'#3a2618'); g.addColorStop(1,'#6b4a30'); x.fillStyle=g; x.fillRect(0,fl,w,h-fl); x.fillStyle=mix(-.5); x.fillRect(0,fl-h*.022,w,h*.022);
-  g=x.createRadialGradient(w*.5,h*.1,0,w*.5,h*.25,w*.5); g.addColorStop(0,'rgba(255,238,205,.42)'); g.addColorStop(1,'rgba(255,238,205,0)'); x.fillStyle=g; x.fillRect(0,0,w,h);
-  x.filter=`blur(${Math.max(1,h*.0055)}px)`;
-  g=x.createLinearGradient(0,h*.075,0,h*.09); g.addColorStop(0,'#f3d27a'); g.addColorStop(1,'#96701d'); x.fillStyle=g; x.fillRect(-9,h*.075,w+18,h*.014);
-  const I=SLOTS.filter(s=>s.era===scEra).slice(0,7).map(s=>pic(onRail(s.look[0]))), gap=w*.78/Math.max(1,I.length-1);
-  x.shadowColor='rgba(15,8,20,.55)'; x.shadowBlur=h*.03; x.shadowOffsetX=h*.014; x.shadowOffsetY=h*.012;
-  I.forEach((i,k)=>{ if(!good(i)) return; const ih=h*(.60+.02*(k%3)), iw=ih*i.naturalWidth/i.naturalHeight; x.save(); x.translate(gap*(k+.28),h*.077); x.rotate(((k*7)%5-2)*.007); x.drawImage(i,-iw/2,0,iw,ih); x.restore(); });
-  const L=pic(prop('lamp')+'?v='+VER), S=pic(prop('sofa')+'?v='+VER);
-  if(good(S)&&scEra===0){ const sw=h*.72; x.drawImage(S,-sw*.08,h*.95-sw*S.naturalHeight/S.naturalWidth,sw,sw*S.naturalHeight/S.naturalWidth); }
-  if(good(L)){ const lh=h*.74, lw=lh*L.naturalWidth/L.naturalHeight; x.drawImage(L,w*.955-lw/2,h*.96-lh,lw,lh); x.shadowColor='transparent'; x.filter='none'; g=x.createRadialGradient(w*.955,h*.31,0,w*.955,h*.31,h*.5); g.addColorStop(0,'rgba(255,190,105,.5)'); g.addColorStop(1,'rgba(255,170,90,0)'); x.globalCompositeOperation='screen'; x.fillStyle=g; x.fillRect(0,0,w,h); x.globalCompositeOperation='source-over'; }
-  x.filter='none'; x.shadowColor='transparent'; g=x.createRadialGradient(w/2,h*.45,h*.3,w/2,h*.5,w*.72); g.addColorStop(0,'rgba(20,12,28,.26)'); g.addColorStop(1,'rgba(20,12,28,.55)'); x.fillStyle=g; x.fillRect(0,0,w,h);
-  return c;
+  if(scCv&&scCv.width===w&&scCv.height===h) return scCv; const c=scCv=Object.assign(document.createElement('canvas'),{width:w,height:h}), i=SCENES[scEra]&&pic(SCENES[scEra]); if(!i||!good(i)) return c;
+  const s=Math.max(w/i.naturalWidth,h/i.naturalHeight); c.getContext('2d').drawImage(i,(w-i.naturalWidth*s)/2,(h-i.naturalHeight*s)/2,i.naturalWidth*s,i.naturalHeight*s); return c;
 }
 let youCv=null, youX=null;
 function behind(src,F,w,h,dt){ // the room is already drawn; lay the scene over it and put you back on top
@@ -141,44 +124,3 @@ function paint(c){ gx.save(); gx.shadowColor='rgba(15,8,20,.42)'; gx.shadowBlur=
 function placeTags(at){ const m=WH*.075, lo=WH-WH*.06; [1,-1].forEach(s=>{ let last=-1e9; const T=tags.filter(t=>t.side===s).map(t=>({t,p:at(s*.085,t.y)})).sort((a,b)=>a.p.y-b.p.y);
     T.forEach(o=>{ o.y=Math.max(clamp(o.p.y,m,lo),last+WH*.12); last=o.y; }); for(let i=T.length-1,c=lo;i>=0;i--){ T[i].y=Math.min(T[i].y,c); c=T[i].y-WH*.12; }
     T.forEach(({t,p,y})=>{ const w=t.el.offsetWidth, x=clamp(p.x,s<0?w+8:8,s<0?WW-8:WW-w-8); t.el.style.transform=`translate(${s<0?x-w:x}px,${y}px) translateY(-50%)`; }); }); }
-
-/* ---------- a picture to take home ---------- */
-$('snap').onclick=()=>{ if($('shot').classList.contains('on')||shotT) return; let n=3; const c=$('count'); const go=()=>{ if(wearing===null){ shotT=0; return; } if(n){ SFX.count(); c.textContent=n--; c.classList.remove('go'); void c.offsetWidth; c.classList.add('go'); shotT=setTimeout(go,900); } else { c.textContent=''; shotT=0; SFX.shutter(); takeShot(); } }; go(); };
-async function takeShot(){
-  const s=SLOTS[wearing], c=$('shotCv'), x=c.getContext('2d'), W=c.width=1080, H=c.height=1350, era=ERAS[s.era];
-  $('flash').classList.remove('go'); void $('flash').offsetWidth; $('flash').classList.add('go');
-  const fw=940, fh=900, fx=(W-fw)/2, fy=60, b=86, iw=fw-2*b+14, ih=fh-2*b+14, sc=Math.max(iw/glass.width,ih/glass.height), cx=hold&&lm?(hold.sa.x+hold.sb.x)/2*DP:glass.width/2, cw=iw/sc, ch=ih/sc;
-  x.fillStyle=era.c; x.fillRect(0,0,W,H); x.fillStyle='#1d1626'; x.fillRect(fx+b-7,fy+b-7,iw,ih);
-  x.drawImage(glass,clamp(cx-cw/2,0,glass.width-cw),(glass.height-ch)/2,cw,ch,fx+b-7,fy+b-7,iw,ih);
-  const fr=new Image(); fr.src='assets/frame-wide.webp'; await fr.decode(); nine(x,fr,fx,fy,fw,fh,[161,156,158,155],b);
-  await Promise.all([document.fonts.load('60px FriendsF'),document.fonts.load('italic 700 140px Newsreader')]).catch(()=>{});
-  x.textBaseline='alphabetic'; x.fillStyle=[1,3,4].includes(s.era)?'#F2C84B':tok('--plum'); x.font='58px FriendsF'; x.fillText('The One Where I',78,1078);
-  x.fillStyle='#FBF8F1'; x.font='italic 700 138px Newsreader'; x.font=`italic 700 ${Math.floor(138*Math.min(1,(W-160)/x.measureText('Wear Her Story').width))}px Newsreader`; x.fillText('Wear Her Story',74,1204);
-  x.font='800 23px Assistant'; x.letterSpacing='6px'; x.fillText(era.ss,78,1288); x.letterSpacing='0px'; x.textAlign='right'; x.font='600 25px Assistant'; x.fillText('edenzigdon.com/youwearherstory',W-78,1288); x.textAlign='left';
-  $('save').href=c.toDataURL('image/jpeg',.93); 
-  // the picture also waits for you on the last hanger
-  const mine=end.querySelector('.pic'); mine.src=$('save').href; mine.hidden=false;
-  $('shot').classList.add('on'); $('save').focus({preventScroll:true});
-}
-function nine(x,im,X,Y,W,H,[t,r,b,l],k){ const w=im.width,h=im.height, sx=[0,l,w-r],sw=[l,w-l-r,r],sy=[0,t,h-b],sh=[t,h-t-b,b],dx=[X,X+k,X+W-k],dw=[k,W-2*k,k],dy=[Y,Y+k,Y+H-k],dh=[k,H-2*k,k];
-  for(let i=0;i<3;i++) for(let j=0;j<3;j++) if(i!==1||j!==1) x.drawImage(im,sx[i],sy[j],sw[i],sh[j],dx[i],dy[j],dw[i],dh[j]); }
-$('again').onclick=()=>{ $('shot').classList.remove('on'); $('snap').focus({preventScroll:true}); };
-
-/* ---------- hands: index finger is the pointer, hold to click, swipe to move ---------- */
-const cursor=$('cursor'); let hx=-1, hy=-1, dwellEl=null, dwellT=0, hist=[], lastSwipe=0;
-function hands(){
-  if(!lm){ cursor.classList.remove('on'); return; }
-  const cand=[[lm[20],lm[16],lm[12]],[lm[19],lm[15],lm[11]]].filter(([f,wr,sh])=>f.visibility>.6 && wr.y<sh.y+0.08);
-  if(!cand.length){ cursor.classList.remove('on'); dwellEl=null; return; }
-  const f=cand.sort((a,b)=>a[0].y-b[0].y)[0][0];
-  const tx=clamp(((1-f.x)-.15)/.7,0,1)*innerWidth, ty=clamp((f.y-.1)/.6,0,1)*innerHeight;
-  hx=hx<0?tx:hx+(tx-hx)*.35; hy=hy<0?ty:hy+(ty-hy)*.35;
-  cursor.style.left=hx+'px'; cursor.style.top=hy+'px'; cursor.classList.add('on');
-  const now=performance.now(); hist.push([now,1-f.x]); hist=hist.filter(h=>now-h[0]<320);
-  if(hist.length>4 && now-lastSwipe>900){ const dx=hist[hist.length-1][1]-hist[0][1];
-    if(Math.abs(dx)>.22){ lastSwipe=now; hist=[]; dwellEl=null; onSwipe(dx<0?1:-1); return; } }
-  const el=document.elementFromPoint(hx,hy); const t=el&&el.closest('[data-dwell]');
-  if(t!==dwellEl){ dwellEl=t; dwellT=now; cursor.style.setProperty('--p','0%'); }
-  else if(t){ const p=Math.min(1,(now-dwellT)/1200); cursor.style.setProperty('--p',(p*100)+'%'); if(p>=1){ dwellT=now+600; t.click(); } }
-}
-function onSwipe(dir){ if(!$('shot').classList.contains('on')) wearNext(dir); }

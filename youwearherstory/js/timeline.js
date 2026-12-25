@@ -22,8 +22,8 @@ ERAS.forEach((e,ei)=>{
 // the rail ends with an empty hanger: the next look is yours
 const end=document.createElement('div'); end.className='poster end';
 end.innerHTML=`<div class="nm"><span class="the">The One Where You</span>Take It<br>From Here</div>
-  <div class="yours"><img src="assets/hanger-empty.webp?v=${VER}" alt="An empty hanger" draggable="false"><img class="pic" alt="You, wearing her story" hidden></div>
-  <div class="links"><button class="btn" id="over">Start again</button><a class="btn ghost" href="story.html">The story</a></div>`;
+  <div class="yours"><img src="assets/hanger-empty.webp?v=${VER}" alt="An empty hanger" draggable="false"></div>
+  <div class="links"><a class="btn" href="story.html">The story</a></div>`;
 track.appendChild(end);
 // general poster: the real objects of all five eras around the title
 HZ.forEach(([k,l,t,w,r],n)=>{ const d=document.createElement('div'); d.className='pz'; d.dataset.d=(n%3)+1; d.dataset.k=k;
@@ -109,7 +109,7 @@ function snap(){ if(document.body.classList.contains('locked')||cur<VH) return; 
   if(bi>=0 && bd<SW*.55 && bd>2) scrollTo({top:yFor(bi),behavior:'smooth'}); }
 // horizontal trackpad gestures move the rail too
 addEventListener('wheel',ev=>{ if(Math.abs(ev.deltaX)>Math.abs(ev.deltaY)&&!document.body.classList.contains('locked')) scrollBy(0,ev.deltaX); },{passive:true});
-addEventListener('keydown',ev=>{ if(document.body.classList.contains('locked')) { if(wearing!==null){ if(ev.key==='Escape') $('shot').classList.contains('on')?$('again').click():closeMirror(); if(ev.key==='ArrowRight') wearNext(1); if(ev.key==='ArrowLeft') wearNext(-1); } return; }
+addEventListener('keydown',ev=>{ if(document.body.classList.contains('locked')) { if(wearing!==null){ if(ev.key==='Escape') closeMirror(); if(ev.key==='ArrowRight') wearNext(1); if(ev.key==='ArrowLeft') wearNext(-1); } return; }
   if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ ev.preventDefault(); step(ev.key==='ArrowRight'?1:-1); }
   if(ev.key==='Enter'&&document.activeElement===document.body&&centerI>=0&&cur>VH&&Math.abs(slots[centerI]._c-railX(cur)-VW/2)<slots[0].offsetWidth*.3){ ev.preventDefault(); wear(centerI); }
   if(ev.key==='Escape') pend=-1; });
@@ -120,7 +120,6 @@ function step(dir){ pend=-1; if(scrollY<VH*.9){ if(dir>0) scrollTo({top:VH,behav
 
 /* ---------- the seasons: the label opens into all five, and takes you there ---------- */
 const labels=ERAS.map((e,i)=>{ const b=document.createElement('button'); b.textContent=e.ss; b.onclick=()=>{ pend=-1; b.blur(); scrollTo({top:yOf(ERA_AT[i].ps),behavior:'smooth'}); }; $('label').appendChild(b); return b; });
-$('over').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
 /* ---------- choose a look: it goes straight to the mirror ---------- */
 track.addEventListener('click',ev=>{

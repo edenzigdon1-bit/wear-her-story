@@ -21,7 +21,7 @@ js/sfx.js         the small sounds, made in the browser
 js/marker.js      the yellow marker on the story page
 js/fitdata.js     the cut of every look: shoulders, sleeves, neck, bag, measured from its photo
 js/fit.js         the fitting room: stretches body, sleeves and bag over the visitor (WebGL)
-js/mirror.js      the mirror: camera, body tracking (MediaPipe Pose), tickets, hand pointer, picture
+js/mirror.js      the mirror: camera, body tracking (MediaPipe Pose), tickets, and the place behind you
 js/posters.js     the small things that move on the posters
 js/intro.js       the teaser
 story.html        the presentation

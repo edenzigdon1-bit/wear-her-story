@@ -1,7 +1,7 @@
-/* a photograph for the place behind you in the mirror, one per era: 'assets/scenes/1.webp' … ; empty = the era's own wardrobe */
+/* a photograph for the place behind you in the mirror, one per era: 'assets/scenes/1.webp' … ; empty = your own room */
 const SCENES=['','','','',''];
 /* where each kind of picture lives */
-const VER='1798199960';
+const VER='1798200970';
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;
 const $=id=>document.getElementById(id);
@@ -129,7 +129,7 @@ const HZ=[['sofa',34.44,60.33,59.44,0],['lamp',72.5,42.89,13.11,0]];   // genera
 function makeTag(id,[it,br,q],k,side){
   const t=document.createElement('div'), href=PROD[id+':'+k]||URL[br](encodeURIComponent(q)); t.className='tag '+side+(WORKED.has(br)?' worked':'');
   const note=WORKED.has(br)?`<span class="w">${br===LV?'Her Paris job offer':'Rachel worked here'}</span>`:'';
-  t.innerHTML=`<span class="str"></span><span class="tk"><img class="lg${TALL.has(br)?' tall':''}" src="${logo(br)}" alt="${br}"><span class="more"><span class="it">${q}</span>${note}<a class="go" data-dwell href="${href}" target="_blank" rel="noopener">${PROD[id+':'+k]?'Shop it':'Find it'} at ${br} →</a></span></span>`;
+  t.innerHTML=`<span class="str"></span><span class="tk"><img class="lg${TALL.has(br)?' tall':''}" src="${logo(br)}" alt="${br}"><span class="more"><span class="it">${q}</span>${note}<a class="go" href="${href}" target="_blank" rel="noopener">${PROD[id+':'+k]?'Shop it':'Find it'} at ${br} →</a></span></span>`;
   return t;
 }
 

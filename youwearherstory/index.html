@@ -15,12 +15,12 @@
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Assistant:wght@300..800&display=swap">
-<link rel="stylesheet" href="css/tokens.css?v=1798199960">
-<link rel="stylesheet" href="css/style.css?v=1798199960">
+<link rel="stylesheet" href="css/tokens.css?v=1798200970">
+<link rel="stylesheet" href="css/style.css?v=1798200970">
 </head>
 <body class="locked">
 
-<div id="tzWrap"><canvas id="tzCv"></canvas></div>
+<div id="tzWrap"><canvas id="tzCv"></canvas><img id="tzEnd" src="assets/teaser-end.webp" alt=""></div>
 <video id="tz" src="assets/teaser.mp4?v=1797538242" playsinline preload="auto"></video>
 <button id="skip">Skip intro <span>→</span></button>
 
@@ -42,27 +42,24 @@
 <section id="tryon" inert aria-label="Mirror">
   <div class="dim"></div>
   <div class="mframe" id="mframe">
-    <div class="win" id="win"><div class="clip"><canvas id="mirCv"></canvas><div class="glass"></div><div id="count" aria-live="assertive"></div><div id="flash"></div></div>
+    <div class="win" id="win"><div class="clip"><canvas id="mirCv"></canvas><div class="glass"></div></div>
       <img id="whole" alt="">
       <div class="tagbox" id="tagbox"></div>
-      <div id="nocam" role="status"><b>The camera is off</b><button class="btn" id="retry" data-dwell>Turn it on</button></div></div>
-    <div class="bar"><button id="prev" data-dwell aria-label="Previous look">←</button><button id="snap" data-dwell aria-label="Take a picture"><i></i></button><button id="next" data-dwell aria-label="Next look">→</button><button id="scene" data-dwell aria-label="Change the background" aria-pressed="true"></button></div>
+      <div id="nocam" role="status"><b>The camera is off</b><button class="btn" id="retry">Turn it on</button></div></div>
   </div>
-  <button id="back" data-dwell>← Back to the rail</button>
-  <div id="shot"><canvas id="shotCv"></canvas><div class="acts"><a class="btn" id="save" data-dwell download="wear-her-story.jpg">Save</a><button class="btn ghost" id="again" data-dwell>Again</button></div></div>
+  <button id="back">← Back to the rail</button>
 </section>
 
-<div id="cursor"></div>
 <button id="sound" hidden aria-label="Sound"></button>
 
-<script src="js/data.js?v=1798199960"></script>
-<script src="js/fitdata.js?v=1798199960"></script>
-<script src="js/fit.js?v=1798199960"></script>
-<script src="js/sfx.js?v=1798199960"></script>
-<script src="js/timeline.js?v=1798199960"></script>
-<script src="js/rail.js?v=1798199960"></script>
-<script src="js/mirror.js?v=1798199960"></script>
-<script src="js/intro.js?v=1798199960"></script>
-<script src="js/posters.js?v=1798199960"></script>
+<script src="js/data.js?v=1798200970"></script>
+<script src="js/fitdata.js?v=1798200970"></script>
+<script src="js/fit.js?v=1798200970"></script>
+<script src="js/sfx.js?v=1798200970"></script>
+<script src="js/timeline.js?v=1798200970"></script>
+<script src="js/rail.js?v=1798200970"></script>
+<script src="js/mirror.js?v=1798200970"></script>
+<script src="js/intro.js?v=1798200970"></script>
+<script src="js/posters.js?v=1798200970"></script>
 </body>
 </html>
