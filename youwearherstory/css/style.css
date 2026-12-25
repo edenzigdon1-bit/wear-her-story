@@ -236,8 +236,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .th-tray .steam{left:43%;top:1vh;width:6vh;height:12vh;z-index:2}
 .card{left:12.5vw;top:43vh;width:30vh;aspect-ratio:1173/699;rotate:-6deg}
 .poster .card img{position:absolute;inset:0;width:100%;transition:transform .7s cubic-bezier(.2,1.2,.35,1)}
-.card .a{transform:translate(4.2%,.4%) rotate(5deg);transform-origin:45% 100%}
-.card .b{transform:translate(-4.2%,.4%) rotate(-5deg);transform-origin:55% 100%}
+.card .a{transform:translate(2.6%,.4%) rotate(5deg);transform-origin:45% 100%}
+.card .b{transform:translate(-2.6%,.4%) rotate(-5deg);transform-origin:55% 100%}
 .card.cut .a{transform:translate(-2%,0) rotate(-2deg)}
 .card.cut .b{transform:translate(2.5%,1%) rotate(3deg)}
 .poster .pz[data-k="plane"]{will-change:transform}
