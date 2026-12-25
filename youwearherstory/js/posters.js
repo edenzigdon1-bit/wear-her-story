@@ -7,18 +7,7 @@ const hero=$('hero'), H1=hero.querySelector('h1');
 const P=k=>document.querySelector(`.pz[data-k="${k}"]`);
 const sofa=hero.querySelector('.pz[data-k="sofa"]'), lamp=hero.querySelector('.pz[data-k="lamp"]');
 
-/* a very soft typewriter click, made in the browser (silent when the site is muted) */
-let AC=null;
-function tick(){
-  if(typeof tz!=='undefined' && tz.muted) return;
-  try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume();
-    const len=Math.floor(AC.sampleRate*.028), b=AC.createBuffer(1,len,AC.sampleRate), d=b.getChannelData(0);
-    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,7);
-    const n=AC.createBufferSource(); n.buffer=b;
-    const f=AC.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1900+Math.random()*900; f.Q.value=1.4;
-    const g=AC.createGain(); g.gain.value=.05;
-    n.connect(f); f.connect(g); g.connect(AC.destination); n.start(); }catch(e){}
-}
+const tick=SFX.tick;
 /* split a line into letters that wait to be typed (no jumping layout) */
 function prepType(el){ const s=el.textContent; el.innerHTML=[...s].map(c=>`<span class="ch">${c===' '?'&nbsp;':c}</span>`).join(''); el.classList.add('typing'); return el; }
 function typeOut(el,delay=0){ const cs=[...el.querySelectorAll('.ch')]; let i=0;
@@ -43,7 +32,7 @@ if(!document.body.classList.contains('locked')) setTimeout(intro,300);
 // click the lamp: night falls; click again: the light comes back
 // click the lamp: a click of the switch, the room falls into night and the lamp glows in the dark (like the end of the teaser); click again for day
 lamp.addEventListener('click',e=>{ e.stopPropagation(); const night=!hero.classList.contains('night');
-  lampOn(false); setTimeout(()=>{ hero.classList.toggle('night',night); lampOn(true); },180); });
+  SFX.lamp(); lampOn(false); setTimeout(()=>{ hero.classList.toggle('night',night); lampOn(true); },180); });
 addEventListener('resize',placeWarm);
 
 // depth that follows the mouse

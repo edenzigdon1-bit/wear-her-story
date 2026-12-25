@@ -1,10 +1,20 @@
 /* ============ the story page and the system page ============ */
 *{box-sizing:border-box;margin:0;padding:0}
-body{overflow:visible;background:var(--cream);color:var(--plum);font-family:var(--sans);font-size:19px;line-height:1.55}
+body{overflow-x:clip;overflow-y:visible;background:var(--cream);color:var(--plum);font-family:var(--sans);font-size:19px;line-height:1.55}
 a{color:inherit}
-.page{max-width:1080px;margin:0 auto;padding:12vh 6vw 16vh}
-.page>header{margin-bottom:12vh}
-.page>header .t-small{font-size:clamp(26px,3.6vw,46px);line-height:1.5;margin-bottom:.1em}
+.page{max-width:1080px;margin:0 auto;padding:0 6vw 16vh}
+/* the logo, in its own colours and with the same spacing as on the opening poster */
+.page>header{--b:clamp(42px,8.4vw,108px);background:var(--door);box-shadow:0 0 0 100vmax var(--door);clip-path:inset(0 -100vmax);color:#FBF8F1;padding:calc(var(--b)*.62) 0 calc(var(--b)*.5);margin-bottom:5vh}
+.page>header .t-small{font-size:calc(var(--b)*.469);line-height:calc(var(--b)*.93);letter-spacing:.04em;color:var(--plum)}
+.page>header .t-big{font-size:var(--b);line-height:calc(var(--b)*.93);letter-spacing:0;white-space:nowrap}
+.page>header .nav{margin-top:calc(var(--b)*.42);color:var(--plum)}
+/* the marker: the yellow of the frame, drawn by hand, a different stroke each time */
+section,.letter{isolation:isolate}
+.mk{position:relative;display:inline-block;white-space:nowrap}
+.mk svg{position:absolute;z-index:-1;overflow:visible;pointer-events:none}
+.mk path{fill:none;stroke:var(--yellow);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--l,1);stroke-dashoffset:var(--l,1);transition:stroke-dashoffset .9s cubic-bezier(.5,0,.2,1) .15s}
+.mk.on path{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.mk path{transition:none;stroke-dashoffset:0}}
 .t-small{font-family:var(--friends);letter-spacing:.04em;display:block;line-height:1.2;font-size:30px}
 .t-big{font-family:var(--serif);font-style:italic;font-weight:700;display:block;line-height:1;font-size:clamp(56px,9vw,120px);letter-spacing:-.01em}
 .nav{display:flex;gap:28px;margin-top:36px;font-weight:700;font-size:16px}
@@ -42,3 +52,7 @@ figcaption{font-size:16px;margin-top:10px}
 .world .full{grid-column:1/-1}
 @media (max-width:760px){.links{grid-column:1}.letter{padding:32px 24px}.world{grid-template-columns:1fr}.lead,blockquote{font-size:32px}.lines p{font-size:24px}}
 @media (max-width:760px){.board{gap:22px}.cell{max-width:100%;overflow:hidden}}
+.dom{font-size:clamp(22px,3.9vw,42px);white-space:nowrap}
+.dom a{text-decoration-thickness:1px;text-underline-offset:.18em}
+.idea{margin-top:22px}
+@media (max-width:760px){.mk{white-space:nowrap}.sys .hung,.sys .poster-mini,.sys .layers{max-width:100%}.sys .layers{flex-wrap:wrap}section>*{min-width:0}}

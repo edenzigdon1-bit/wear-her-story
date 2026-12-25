@@ -1,5 +1,7 @@
+/* a photograph for the place behind you in the mirror, one per era: 'assets/scenes/1.webp' … ; empty = the era's own wardrobe */
+const SCENES=['','','','',''];
 /* where each kind of picture lives */
-const VER='1797979888';
+const VER='1798199960';
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;
 const $=id=>document.getElementById(id);

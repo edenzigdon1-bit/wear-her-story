@@ -66,12 +66,13 @@ function eraColor(c){
 }
 
 /* ---------- smooth scroll loop ---------- */
-let cur=0, lastEra=-1, sel=-1, pend=-1, wearing=null, centerI=-1, peek=0;
+let cur=0, lastEra=-1, pend=-1, frT=0, wearing=null, centerI=-1, peek=0;
 const railX=y=>clamp((y-VH)*PACE,0,range), yOf=x=>VH+x/PACE;   // scroll position <-> place on the rail
 const hero=$('hero'), stage=$('stage'), cone=document.querySelector('#light .cone'), vig=document.querySelector('#light .vig');
 const hz=[...hero.querySelectorAll('.pz')];
-function frame(){
-  const target=scrollY; cur+=(target-cur)*.085; if(Math.abs(target-cur)<.1) cur=target;
+function frame(now){
+  const dt=Math.min(.1,(now-frT)/1000||.016); frT=now;
+  const target=scrollY; cur+=(target-cur)*(1-Math.exp(-dt*5.2)); if(Math.abs(target-cur)<.1) cur=target;
   const h=clamp(cur+peek*VH,0,VH);
   hero.style.transform=`translate3d(0,${-h}px,0)`;
   hz.forEach(d=>d.style.translate=`0 ${-(cur*.18*d.dataset.d)}px`);
@@ -84,16 +85,17 @@ function frame(){
   $('label').classList.toggle('on',cur>VH*.6&&out<.5&&wearing===null);
   // spotlight: the look in the middle steps forward
   const SW=slots[0].offsetWidth; let best=1e9; centerI=-1;
+  const cloth=typeof RAIL!=='undefined'&&RAIL&&RAIL.draw(x,dt,now,h/VH);
   slots.forEach((d,i)=>{ const dd=Math.abs(d._c-c)/SW; if(dd<best){best=dd;centerI=i;}
-    if(dd>2.6) return;
+    if(cloth||dd>2.6) return;
     const k=Math.max(0,1-dd), s=.84+.2*k, b=.58+.42*k;
     d.firstChild.style.transform=`translateX(-50%) scale(${s})`; d.firstChild.style.filter=`brightness(${b}) saturate(${.75+.25*k})`; });
   const lit=clamp(1.3-best,0,1); cone.style.opacity=lit; vig.style.opacity=.35+.65*lit;
-  if(pend>=0 && Math.abs(slots[pend]._c-c)<SW*.04){ const i=pend; pend=-1; openAsk(i); }
-  if(sel>=0 && Math.abs(slots[sel]._c-c)>SW*.4) closeAsk();
+  if(pend>=0 && Math.abs(slots[pend]._c-c)<SW*.04){ const i=pend; pend=-1; wear(i); }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+addEventListener('wheel',()=>{ pend=-1; },{passive:true});   // scrolling on changes your mind
 // a resize keeps you in front of the same look
 addEventListener('resize',()=>{ const i=wearing!==null?wearing:centerI, on=i>=0&&cur>VH&&Math.abs(slots[i]._c-railX(cur)-VW/2)<slots[0].offsetWidth*.5, part=range?railX(cur)/range:0, past=cur>VH; layout();
   if(past){ cur=on?yFor(i):yOf(part*range); scrollTo(0,cur); } });
@@ -109,28 +111,21 @@ function snap(){ if(document.body.classList.contains('locked')||cur<VH) return; 
 addEventListener('wheel',ev=>{ if(Math.abs(ev.deltaX)>Math.abs(ev.deltaY)&&!document.body.classList.contains('locked')) scrollBy(0,ev.deltaX); },{passive:true});
 addEventListener('keydown',ev=>{ if(document.body.classList.contains('locked')) { if(wearing!==null){ if(ev.key==='Escape') $('shot').classList.contains('on')?$('again').click():closeMirror(); if(ev.key==='ArrowRight') wearNext(1); if(ev.key==='ArrowLeft') wearNext(-1); } return; }
   if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ ev.preventDefault(); step(ev.key==='ArrowRight'?1:-1); }
-  if(ev.key==='Enter'&&document.activeElement===document.body&&centerI>=0&&cur>VH&&Math.abs(slots[centerI]._c-railX(cur)-VW/2)<slots[0].offsetWidth*.3){ ev.preventDefault(); openAsk(centerI); $('yes').focus({preventScroll:true}); }
-  if(ev.key==='Escape') closeAsk(); });
+  if(ev.key==='Enter'&&document.activeElement===document.body&&centerI>=0&&cur>VH&&Math.abs(slots[centerI]._c-railX(cur)-VW/2)<slots[0].offsetWidth*.3){ ev.preventDefault(); wear(centerI); }
+  if(ev.key==='Escape') pend=-1; });
 let aim=-1, aimT=0;                    // quick presses add up instead of getting lost
-function step(dir){ closeAsk(); if(scrollY<VH*.9){ if(dir>0) scrollTo({top:VH,behavior:'smooth'}); return; }
+function step(dir){ pend=-1; if(scrollY<VH*.9){ if(dir>0) scrollTo({top:VH,behavior:'smooth'}); return; }
   const now=performance.now(), c=railX(scrollY)+VW/2; let i=now-aimT<900&&aim>=0?aim+dir:(Math.abs(slots[centerI]._c-c)<4||dir*(slots[centerI]._c-c)<0?centerI+dir:centerI);
   aimT=now; if(i>=slots.length){ aim=-1; scrollTo({top:yOf(range),behavior:'smooth'}); return; } aim=Math.max(i,0); scrollTo({top:yFor(aim),behavior:'smooth'}); }
 
 /* ---------- the seasons: the label opens into all five, and takes you there ---------- */
-const labels=ERAS.map((e,i)=>{ const b=document.createElement('button'); b.textContent=e.ss; b.onclick=()=>{ closeAsk(); b.blur(); scrollTo({top:yOf(ERA_AT[i].ps),behavior:'smooth'}); }; $('label').appendChild(b); return b; });
+const labels=ERAS.map((e,i)=>{ const b=document.createElement('button'); b.textContent=e.ss; b.onclick=()=>{ pend=-1; b.blur(); scrollTo({top:yOf(ERA_AT[i].ps),behavior:'smooth'}); }; $('label').appendChild(b); return b; });
 $('over').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
-/* ---------- choose a look ---------- */
+/* ---------- choose a look: it goes straight to the mirror ---------- */
 track.addEventListener('click',ev=>{
-  const d=ev.target.closest('.slot'); if(!d) return; const i=+d.dataset.i;
-  const c=railX(scrollY)+VW/2;
-  if(Math.abs(slots[i]._c-c)>8){ closeAsk(); pend=i; scrollTo({top:yFor(i),behavior:'smooth'}); return; }
-  openAsk(i);
+  const d=ev.target.closest('.slot'); if(!d||document.body.classList.contains('locked')) return; const i=+d.dataset.i;
+  if(Math.abs(slots[i]._c-railX(cur)-VW/2)>slots[0].offsetWidth*.12){ pend=i; scrollTo({top:yFor(i),behavior:'smooth'}); return; }
+  wear(i);
 });
-function openAsk(i){ sel=i; const a=$('ask');
-  // the question sits just under the look, never on it
-  const r=slots[i].querySelector('.look').getBoundingClientRect(), half=a.offsetHeight/2||28;
-  a.style.top=Math.min(r.bottom+half+0.025*innerHeight, innerHeight-half-0.02*innerHeight)+'px'; a.classList.add('on'); }
-function closeAsk(){ sel=-1; pend=-1; $('ask').classList.remove('on'); }
-$('no').onclick=closeAsk;
-$('yes').onclick=()=>{ const i=sel; if(i<0) return; closeAsk(); openMirror(i); startCam(); };
+function wear(i){ pend=-1; SFX.lift(); setTimeout(SFX.mirror,120); openMirror(i); startCam(); }

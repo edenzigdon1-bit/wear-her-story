@@ -9,7 +9,7 @@ function openMirror(i){
     t.onclick=ev=>{ if(ev.target.closest('a')) return; const op=!t.classList.contains('open'); tb.querySelectorAll('.tag.open').forEach(x=>x.classList.remove('open')); t.classList.toggle('open',op); };
     return {el:t,y:it[3],side:it[4]==='r'?1:-1}; });
   $('whole').src=onRail(s.look[0]); $('whole').style.height=(80/(1-HG[s.look[0]])*.94)+'%';
-  worn=0; side=0; $('tryon').classList.add('on'); $('tryon').removeAttribute('inert');
+  worn=0; side=0; if(!first) SFX.swap(); setScene(s.era); $('tryon').classList.add('on'); $('tryon').removeAttribute('inert');
   Fit.load(s.look[0]).then(()=>{ if(wearing===i) tb.classList.add('on'); });
   // keep the rail in step, so going back lands on the look you were wearing
   if(!first){ const y=yFor(i); scrollTo(0,y); cur=y; }
@@ -17,7 +17,7 @@ function openMirror(i){
 }
 let shutT=0;
 function closeMirror(){
-  if(wearing===null) return; const i=wearing; wearing=null; clearTimeout(shotT); shotT=0; $('count').textContent=''; $('shot').classList.remove('on');
+  if(wearing===null) return; const i=wearing; wearing=null; SFX.away(); clearTimeout(shotT); shotT=0; $('count').textContent=''; $('shot').classList.remove('on');
   $('tryon').classList.remove('on'); $('tryon').setAttribute('inert',''); stopCam();
   slots[i].classList.remove('taken'); shutT=setTimeout(()=>document.body.classList.remove('locked'),500);
 }
@@ -27,6 +27,7 @@ $('back').onclick=closeMirror; $('prev').onclick=()=>wearNext(-1); $('next').onc
 /* ---------- camera + body tracking ---------- */
 const vid=document.createElement('video'); vid.playsInline=true; vid.muted=true;
 const seen=document.createElement('canvas'), sx2=seen.getContext('2d');           // the exact frame the pose was read from: picture and cloth never drift apart
+const mask=document.createElement('canvas'), mx2=mask.getContext('2d'); let hasMask=0, bg=0;   // where you are in the frame, for the scene behind you
 let stream=null, pose=null, lm=null, raw=null, busy=false, lastPose=0, camOn=false, cropY=.5;
 async function startCam(){
   if(camOn) return true; $('nocam').classList.remove('on');
@@ -35,14 +36,14 @@ async function startCam(){
   camOn=true;
   if(wearing===null){ stopCam(); return false; }
   if(!pose){ try{ await poseLib(); pose=new Pose({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/${f}`});
-    pose.setOptions({modelComplexity:1,smoothLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});
-    pose.onResults(r=>{ if(!camOn) return; seen.width=r.image.width; seen.height=r.image.height; sx2.drawImage(r.image,0,0); lastPose=performance.now(); raw=r.poseLandmarks||null; lm=raw?steady(raw,lastPose/1000):null; }); }catch(e){ pose=null; } }
+    pose.setOptions({modelComplexity:1,smoothLandmarks:true,enableSegmentation:true,smoothSegmentation:true,minDetectionConfidence:.5,minTrackingConfidence:.5});
+    pose.onResults(r=>{ if(!camOn) return; seen.width=r.image.width; seen.height=r.image.height; sx2.drawImage(r.image,0,0); if(r.segmentationMask){ mask.width=r.image.width>>1; mask.height=r.image.height>>1; mx2.drawImage(r.segmentationMask,0,0,mask.width,mask.height); hasMask=1; } else { mx2.clearRect(0,0,mask.width,mask.height); if(r.image) hasMask=1; } lastPose=performance.now(); raw=r.poseLandmarks||null; lm=raw?steady(raw,lastPose/1000):null; }); }catch(e){ pose=null; } }
   camLoop(); return true;
 }
 $('retry').onclick=startCam;
 // the pose library is heavy, so it is only fetched when somebody says yes
 let libP=null; function poseLib(){ return libP||(libP=new Promise((ok,no)=>{ if(typeof Pose!=='undefined') return ok(); const s=document.createElement('script'); s.crossOrigin='anonymous'; s.src='https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js'; s.onload=ok; s.onerror=()=>{ libP=null; no(); }; document.head.appendChild(s); })); }
-function stopCam(){ if(stream) stream.getTracks().forEach(t=>t.stop()); stream=null; camOn=false; vid.srcObject=null; lm=null; raw=null; lastPose=0; flt={}; hold=null; $('nocam').classList.remove('on'); cursor.classList.remove('on'); }
+function stopCam(){ if(stream) stream.getTracks().forEach(t=>t.stop()); stream=null; camOn=false; vid.srcObject=null; lm=null; raw=null; lastPose=0; hasMask=0; bg=0; flt={}; hold=null; $('nocam').classList.remove('on'); cursor.classList.remove('on'); }
 async function camLoop(){
   if(!camOn) return;
   if(pose && !busy && vid.readyState>=2){ busy=true; try{ await pose.send({image:vid}); }catch(e){ pose=null; } busy=false; }
@@ -75,12 +76,12 @@ function mirrorLoop(now){
   WW=win.clientWidth; WH=win.clientHeight; DP=Math.min(devicePixelRatio||1,1.5); const w=Math.round(WW*DP),h=Math.round(WH*DP);
   if(glass.width!==w||glass.height!==h){ glass.width=w; glass.height=h; } Fit.size(WW,WH,DP);
   const dt=Math.min(.1,(now-lastT)/1000||.016); lastT=now;
-  const live=camOn&&vid.readyState>=2, src=live?(now-lastPose<400&&seen.width>1?seen:vid):null; let J=null, F=null;
+  const live=camOn&&vid.readyState>=2, src=live?(now-lastPose<(sceneOn&&hasMask?2500:400)&&seen.width>1?seen:vid):null; let J=null, F=null;
   gx.setTransform(DP,0,0,DP,0,0); gx.clearRect(0,0,WW,WH);
   if(src){ const sw=src.videoWidth||src.width, sh=src.videoHeight||src.height;
     if(lm){ // keep the whole head in the glass
       const sc=Math.max(WW/sw,WH/sh), dh=sh*sc, over=dh-WH, eye=(lm[2].y+lm[5].y)/2, m=(lm[9].y+lm[10].y)/2, top=eye-(m-eye)*2.1, want=over>1?clamp((top*dh-WH*.05)/over,0,1):.5; cropY+=(want-cropY)*Math.min(1,dt*2.5); }
-    F=frameOf(sw,sh); gx.save(); gx.translate(WW,0); gx.scale(-1,1); gx.drawImage(src,WW-F.x-F.dw,F.y,F.dw,F.dh); gx.restore();
+    F=frameOf(sw,sh); gx.save(); gx.translate(WW,0); gx.scale(-1,1); gx.drawImage(src,WW-F.x-F.dw,F.y,F.dw,F.dh); gx.restore(); behind(src,F,w,h,dt);
     if(now-(readLight.t||0)>300){ readLight.t=now; const q=readLight(src); tint=tint.map((v,i)=>v+(q[i]-v)*.25); }
     if(lm&&Math.min(lm[11].visibility,lm[12].visibility)>.5) hold=J=points(lm,F); }
   const body=!!J; worn=clamp(worn+(body?dt/.55:-dt/.4),0,1); const e=worn*worn*(3-2*worn);
@@ -100,6 +101,40 @@ function mirrorLoop(now){
   }
   if(camOn&&lm) hands();
 }
+/* ---------- the place behind you ----------
+   Like a video call background: you are cut out of your room and stand in the world of the era.
+   A photograph in assets/scenes is used when there is one (SCENES in data.js); until then the wardrobe of that era hangs behind you. */
+let sceneOn=true, scEra=-1, scCv=null; const scImg={};
+$('scene').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18l6-7 4 4 3-3 5 6z"/><rect x="3" y="5" width="18" height="14" rx="1"/></svg>';
+$('scene').onclick=()=>{ sceneOn=!sceneOn; $('scene').setAttribute('aria-pressed',sceneOn); SFX.lamp(); };
+const pic=u=>scImg[u]||(scImg[u]=(()=>{ const i=new Image(); i.onload=()=>{ scCv=null; }; i.src=u; return i; })()), good=i=>i.complete&&i.naturalWidth;
+function setScene(e){ if(scEra===e) return; scEra=e; scCv=null; if(SCENES[e]) pic(SCENES[e]); else { SLOTS.filter(s=>s.era===e).slice(0,9).forEach(s=>pic(onRail(s.look[0]))); pic(prop('sofa')+'?v='+VER); pic(prop('lamp')+'?v='+VER); } }
+function scene(w,h){
+  if(scCv&&scCv.width===w&&scCv.height===h) return scCv; const c=scCv=Object.assign(document.createElement('canvas'),{width:w,height:h}), x=c.getContext('2d');
+  if(SCENES[scEra]&&good(pic(SCENES[scEra]))){ const i=pic(SCENES[scEra]), s=Math.max(w/i.naturalWidth,h/i.naturalHeight); x.drawImage(i,(w-i.naturalWidth*s)/2,(h-i.naturalHeight*s)/2,i.naturalWidth*s,i.naturalHeight*s); return c; }
+  const col=hex(ERAS[scEra].c), mix=k=>`rgb(${col.map(v=>Math.round(k>0?v+(255-v)*k:v*(1+k))).join(',')})`, fl=h*.84;
+  let g=x.createLinearGradient(0,0,0,fl); g.addColorStop(0,mix(-.42)); g.addColorStop(.5,mix(-.08)); g.addColorStop(1,mix(-.25)); x.fillStyle=g; x.fillRect(0,0,w,fl);
+  g=x.createLinearGradient(0,fl,0,h); g.addColorStop(0,'#3a2618'); g.addColorStop(1,'#6b4a30'); x.fillStyle=g; x.fillRect(0,fl,w,h-fl); x.fillStyle=mix(-.5); x.fillRect(0,fl-h*.022,w,h*.022);
+  g=x.createRadialGradient(w*.5,h*.1,0,w*.5,h*.25,w*.5); g.addColorStop(0,'rgba(255,238,205,.42)'); g.addColorStop(1,'rgba(255,238,205,0)'); x.fillStyle=g; x.fillRect(0,0,w,h);
+  x.filter=`blur(${Math.max(1,h*.0055)}px)`;
+  g=x.createLinearGradient(0,h*.075,0,h*.09); g.addColorStop(0,'#f3d27a'); g.addColorStop(1,'#96701d'); x.fillStyle=g; x.fillRect(-9,h*.075,w+18,h*.014);
+  const I=SLOTS.filter(s=>s.era===scEra).slice(0,7).map(s=>pic(onRail(s.look[0]))), gap=w*.78/Math.max(1,I.length-1);
+  x.shadowColor='rgba(15,8,20,.55)'; x.shadowBlur=h*.03; x.shadowOffsetX=h*.014; x.shadowOffsetY=h*.012;
+  I.forEach((i,k)=>{ if(!good(i)) return; const ih=h*(.60+.02*(k%3)), iw=ih*i.naturalWidth/i.naturalHeight; x.save(); x.translate(gap*(k+.28),h*.077); x.rotate(((k*7)%5-2)*.007); x.drawImage(i,-iw/2,0,iw,ih); x.restore(); });
+  const L=pic(prop('lamp')+'?v='+VER), S=pic(prop('sofa')+'?v='+VER);
+  if(good(S)&&scEra===0){ const sw=h*.72; x.drawImage(S,-sw*.08,h*.95-sw*S.naturalHeight/S.naturalWidth,sw,sw*S.naturalHeight/S.naturalWidth); }
+  if(good(L)){ const lh=h*.74, lw=lh*L.naturalWidth/L.naturalHeight; x.drawImage(L,w*.955-lw/2,h*.96-lh,lw,lh); x.shadowColor='transparent'; x.filter='none'; g=x.createRadialGradient(w*.955,h*.31,0,w*.955,h*.31,h*.5); g.addColorStop(0,'rgba(255,190,105,.5)'); g.addColorStop(1,'rgba(255,170,90,0)'); x.globalCompositeOperation='screen'; x.fillStyle=g; x.fillRect(0,0,w,h); x.globalCompositeOperation='source-over'; }
+  x.filter='none'; x.shadowColor='transparent'; g=x.createRadialGradient(w/2,h*.45,h*.3,w/2,h*.5,w*.72); g.addColorStop(0,'rgba(20,12,28,.26)'); g.addColorStop(1,'rgba(20,12,28,.55)'); x.fillStyle=g; x.fillRect(0,0,w,h);
+  return c;
+}
+let youCv=null, youX=null;
+function behind(src,F,w,h,dt){ // the room is already drawn; lay the scene over it and put you back on top
+  bg=clamp(bg+(sceneOn&&hasMask&&src===seen?dt/.5:-dt/.35),0,1); if(bg<=0||!hasMask) return;
+  if(!youCv){ youCv=document.createElement('canvas'); youX=youCv.getContext('2d'); } if(youCv.width!==w||youCv.height!==h){ youCv.width=w; youCv.height=h; }
+  const y=youX, X=WW-F.x-F.dw; y.setTransform(1,0,0,1,0,0); y.globalCompositeOperation='copy'; y.setTransform(-DP,0,0,DP,WW*DP,0); y.filter=`blur(${Math.max(1,WH*.0022*DP)}px)`; y.drawImage(mask,X,F.y,F.dw,F.dh); y.globalCompositeOperation='destination-in'; for(let i=0;i<3;i++) y.drawImage(mask,X,F.y,F.dw,F.dh); y.filter='none';   // each pass tightens the edge, so no halo of the real room stays
+  y.globalCompositeOperation='source-in'; y.drawImage(src,X,F.y,F.dw,F.dh);
+  gx.save(); gx.globalAlpha=bg*bg*(3-2*bg); gx.drawImage(scene(w,h),0,0,WW,WH); gx.restore();
+  gx.save(); gx.shadowColor='rgba(15,8,20,.5)'; gx.shadowBlur=WH*.03*DP; gx.shadowOffsetX=WH*.012*DP; gx.drawImage(youCv,0,0,WW,WH); gx.restore(); }
 function layer(w,h){ const c=layer.c||(layer.c=document.createElement('canvas')); if(c.width!==w||c.height!==h){ c.width=w; c.height=h; } return layer.x||(layer.x=c.getContext('2d')); }
 function paint(c){ gx.save(); gx.shadowColor='rgba(15,8,20,.42)'; gx.shadowBlur=WH*.022*DP; gx.shadowOffsetY=WH*.008*DP; gx.drawImage(c,0,0,WW,WH); gx.restore(); }
 // every ticket hangs from its own item; items out of the picture wait at the edge of the glass
@@ -108,7 +143,7 @@ function placeTags(at){ const m=WH*.075, lo=WH-WH*.06; [1,-1].forEach(s=>{ let l
     T.forEach(({t,p,y})=>{ const w=t.el.offsetWidth, x=clamp(p.x,s<0?w+8:8,s<0?WW-8:WW-w-8); t.el.style.transform=`translate(${s<0?x-w:x}px,${y}px) translateY(-50%)`; }); }); }
 
 /* ---------- a picture to take home ---------- */
-$('snap').onclick=()=>{ if($('shot').classList.contains('on')||shotT) return; let n=3; const c=$('count'); const go=()=>{ if(wearing===null){ shotT=0; return; } if(n){ c.textContent=n--; c.classList.remove('go'); void c.offsetWidth; c.classList.add('go'); shotT=setTimeout(go,900); } else { c.textContent=''; shotT=0; takeShot(); } }; go(); };
+$('snap').onclick=()=>{ if($('shot').classList.contains('on')||shotT) return; let n=3; const c=$('count'); const go=()=>{ if(wearing===null){ shotT=0; return; } if(n){ SFX.count(); c.textContent=n--; c.classList.remove('go'); void c.offsetWidth; c.classList.add('go'); shotT=setTimeout(go,900); } else { c.textContent=''; shotT=0; SFX.shutter(); takeShot(); } }; go(); };
 async function takeShot(){
   const s=SLOTS[wearing], c=$('shotCv'), x=c.getContext('2d'), W=c.width=1080, H=c.height=1350, era=ERAS[s.era];
   $('flash').classList.remove('go'); void $('flash').offsetWidth; $('flash').classList.add('go');
@@ -119,7 +154,7 @@ async function takeShot(){
   await Promise.all([document.fonts.load('60px FriendsF'),document.fonts.load('italic 700 140px Newsreader')]).catch(()=>{});
   x.textBaseline='alphabetic'; x.fillStyle=[1,3,4].includes(s.era)?'#F2C84B':tok('--plum'); x.font='58px FriendsF'; x.fillText('The One Where I',78,1078);
   x.fillStyle='#FBF8F1'; x.font='italic 700 138px Newsreader'; x.font=`italic 700 ${Math.floor(138*Math.min(1,(W-160)/x.measureText('Wear Her Story').width))}px Newsreader`; x.fillText('Wear Her Story',74,1204);
-  x.font='800 23px Assistant'; x.letterSpacing='6px'; x.fillText(era.ss,78,1288); x.letterSpacing='0px'; x.textAlign='right'; x.font='600 25px Assistant'; x.fillText('edenzigdon.com',W-78,1288); x.textAlign='left';
+  x.font='800 23px Assistant'; x.letterSpacing='6px'; x.fillText(era.ss,78,1288); x.letterSpacing='0px'; x.textAlign='right'; x.font='600 25px Assistant'; x.fillText('edenzigdon.com/youwearherstory',W-78,1288); x.textAlign='left';
   $('save').href=c.toDataURL('image/jpeg',.93); 
   // the picture also waits for you on the last hanger
   const mine=end.querySelector('.pic'); mine.src=$('save').href; mine.hidden=false;

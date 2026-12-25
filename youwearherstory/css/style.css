@@ -18,8 +18,6 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #tz{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:69;pointer-events:none;background:#000}
 #tz.keyed{opacity:.003}
 #tz.done{opacity:0;pointer-events:none}
-#tapSound{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);z-index:75;color:var(--plum);background:var(--yellow);font-weight:700;font-size:1.8vh;letter-spacing:.04em;padding:1.3vh 2.8vh;border-radius:99px;animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 1.2vh rgba(226,179,60,.25)}}
 #skip{position:fixed;right:4vw;bottom:6vh;z-index:75;color:var(--cream);font-weight:700;font-size:1.8vh;letter-spacing:.04em;padding:1.3vh 2.6vh;border-radius:99px;
   box-shadow:inset 0 0 0 1.5px rgba(246,240,228,.8);background:rgba(42,34,54,.35);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s,background .25s}
 #skip span{font-family:var(--serif);font-style:italic;margin-left:.4em}
@@ -71,11 +69,6 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #label:hover button,#label:focus-within button{height:2.7vh;opacity:.62}
 #label:hover button.now,#label:focus-within button.now,#label button:hover,#label button:focus-visible{opacity:1}
 
-/* try it on? */
-#ask{position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);background:var(--cream);color:var(--plum);border-radius:999px;padding:1vh 1vh 1vh 2.6vh;display:flex;align-items:center;gap:1.6vh;
-  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s,transform .35s cubic-bezier(.3,1.5,.4,1);box-shadow:0 1vh 3vh rgba(20,12,28,.25)}
-#ask.on{opacity:1;visibility:visible;transition-delay:0s;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
-#ask b{font-family:var(--serif);font-style:italic;font-size:2.8vh;font-weight:600}
 .btn{background:var(--yellow);color:var(--plum);padding:1.2vh 2.6vh;border-radius:99px;font-weight:700;font-size:1.8vh}
 .btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px var(--plum)}
 
@@ -107,6 +100,9 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .bar{position:absolute;left:50%;bottom:1.5vh;z-index:5;transform:translateX(-50%);display:flex;align-items:center;gap:1.8vh}
 .bar button{width:5.2vh;height:5.2vh;border-radius:50%;background:var(--plum);color:var(--cream);font-size:2.2vh;display:grid;place-items:center;transition:scale .2s}
 .bar button:hover{scale:1.08}
+#scene{position:absolute;left:calc(100% + 1.8vh)}
+#scene svg{width:46%}
+.bar #scene[aria-pressed=false]{background:rgba(42,34,54,.55)}
 #snap{width:7.4vh;height:7.4vh;background:#FBF8F1;box-shadow:0 0 0 .6vh var(--plum)}
 #snap i{width:5.4vh;height:5.4vh;border-radius:50%;background:var(--era);transition:background .4s}
 #shot{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;gap:4vh;background:rgba(29,22,38,.82);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
@@ -144,6 +140,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #cursor.on{opacity:1}
 #sound{position:fixed;right:2.4vw;top:4.4vh;z-index:90;background:rgba(42,34,54,.35);backdrop-filter:blur(6px);width:4.4vh;height:4.4vh;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--cream);color:var(--cream);display:grid;place-items:center}
 #sound svg{width:45%}
+#sound.off{opacity:.7}
+#sound:hover{background:var(--yellow);color:var(--plum);box-shadow:none;opacity:1}
 
 /* ---------- posters come alive ---------- */
 #hero #night{position:absolute;inset:0;background:#1b1424;opacity:0;transition:opacity .9s ease;z-index:1;pointer-events:none}
@@ -212,6 +210,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .htags.on .tag:nth-child(3){transition-delay:.16s}
 .htags.on .tag:nth-child(4){transition-delay:.24s}
 
+#cloth{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.slot.gl .look{opacity:0}
 /* nothing of a slot shows until its outfit has loaded */
 .slot:not(.ready) .look{visibility:hidden}
 

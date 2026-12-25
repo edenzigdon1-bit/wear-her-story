@@ -5,7 +5,7 @@
    until the video ends. */
 /* ---------- sound on / off, in the site's own language ---------- */
 const S_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>', S_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
-const tz=$('tz'), wrap=$('tzWrap'), cv=$('tzCv'), skipB=$('skip'), SB=$('sound'), tapB=$('tapSound');
+const tz=$('tz'), wrap=$('tzWrap'), cv=$('tzCv'), skipB=$('skip'), SB=$('sound');
 const SKIP_TO=19.6, GREEN_IN=20.3, ALL_GREEN=21.65;
 
 /* WebGL chroma key: transparent where the pixel is screen green, with a soft edge and no green fringe */
@@ -37,7 +37,7 @@ function fit(){ // fill the screen like object-fit: cover
 fit(); addEventListener('resize',fit);
 
 let finished=false;
-function finish(){ if(finished) return; finished=true; wrap.classList.add('done'); tz.classList.add('done'); setTimeout(()=>wrap.classList.add('gone'),700); skipB.classList.remove('on'); skipB.hidden=true; skipB.blur(); document.body.classList.remove('locked'); dispatchEvent(new Event('introdone')); }
+function finish(){ if(finished) return; finished=true; wrap.classList.add('done'); tz.classList.add('done'); setTimeout(()=>wrap.classList.add('gone'),700); quit(); skipB.classList.remove('on'); skipB.hidden=true; skipB.blur(); document.body.classList.remove('locked'); dispatchEvent(new Event('introdone')); }
 function tzFrame(){
   if(finished) return;
   const t=tz.currentTime;
@@ -50,17 +50,20 @@ function tzFrame(){
   if(t>=ALL_GREEN || !gl && t>=GREEN_IN) finish();
   requestAnimationFrame(tzFrame);
 }
-tz.addEventListener('ended',()=>{ SB.hidden=true; tapB.hidden=true; finish(); });
+tz.addEventListener('ended',()=>{ SB.hidden=true; tz.heard=true; quit(); finish(); });
 tz.addEventListener('error',finish);
 
-/* start by itself. Browsers allow sound only after the visitor touches the page,
-   so if they refuse, the teaser plays silently and the first touch turns the sound on. */
+/* start by itself, with sound. Some browsers refuse sound until the visitor clicks or presses a key:
+   then the teaser plays silently and the first click anywhere brings the song in. Once the teaser is over
+   only the icon can do that, so choosing a look never makes the song suddenly begin. */
 scrollTo(0,0);
-function soundOn(){ tz.muted=false; tapB.hidden=true; SB.hidden=false; SB.innerHTML=S_ON; removeEventListener('pointerdown',soundOn); removeEventListener('keydown',soundOn); }
+const face=()=>{ SB.hidden=tz.ended; SB.innerHTML=tz.muted?S_OFF:S_ON; SB.classList.toggle('off',tz.muted); SB.setAttribute('aria-label',tz.muted?'Turn the song on':'Turn the song off'); };
+function soundOn(e){ if(e.target&&e.target.closest&&e.target.closest('#sound')) return; quit(); tz.volume=0; tz.muted=false; face(); const t0=performance.now(); (function up(n){ const k=clamp((n-t0)/500,0,1); tz.volume=k; if(k<1) requestAnimationFrame(up); })(t0); }
+const EV=['pointerdown','keydown']; function quit(){ EV.forEach(k=>removeEventListener(k,soundOn,true)); }
 async function start(){
-  try{ tz.muted=false; await tz.play(); SB.hidden=false; SB.innerHTML=S_ON; }
+  try{ tz.muted=false; await tz.play(); face(); }
   catch(e){
-    try{ tz.muted=true; await tz.play(); tapB.hidden=false; addEventListener('pointerdown',soundOn); addEventListener('keydown',soundOn); }
+    try{ tz.muted=true; await tz.play(); face(); EV.forEach(k=>addEventListener(k,soundOn,true)); }
     catch(e2){ finish(); return; }
   }
   requestAnimationFrame(tzFrame);
@@ -76,7 +79,10 @@ skipB.onclick=e=>{ e.stopPropagation(); skip(); };
 addEventListener('wheel',skip,{passive:true}); addEventListener('touchmove',skip,{passive:true});
 addEventListener('keydown',e=>{ if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','PageDown','PageUp',' '].includes(e.key)) skip(); });
 setTimeout(finish,26000);
-tapB.onclick=e=>{ e.stopPropagation(); soundOn(); };
 
-SB.onclick=e=>{ e.stopPropagation(); tz.muted=!tz.muted; tapB.hidden=true; SB.innerHTML=tz.muted?S_OFF:S_ON; };
+// the icon is for the song: off, and on again from where the song is now, until it ends
+SB.onclick=e=>{ e.stopPropagation(); quit(); tz.muted=!tz.muted; tz.volume=1; face(); };
+// opening the camera can make a browser stop the song: carry on from the same second, never from the start
+let songAt=0; tz.addEventListener('timeupdate',()=>{ if(tz.currentTime>songAt) songAt=tz.currentTime; });
+tz.addEventListener('pause',()=>{ if(finished&&!tz.ended) setTimeout(()=>{ if(!tz.paused||tz.ended) return; if(tz.currentTime<songAt-1) tz.currentTime=songAt; tz.play().catch(()=>{}); },250); });
 history.scrollRestoration='manual';
