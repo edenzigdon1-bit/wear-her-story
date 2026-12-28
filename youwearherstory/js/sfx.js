@@ -24,9 +24,9 @@ const SFX=(()=>{
     tick(){ burst({f:1900+Math.random()*900,q:1.4,len:.03,v:.12}); },
     // hangers sliding along a metal rod: the faster the rail, the louder and brighter
     rail(speed){ if(!ok()) return; if(!scr) scr=[loop('bandpass',3400,1.6),loop('bandpass',760,2.2)]; const s=Math.min(1,speed/3.2), t=A.currentTime;
-      scr[0].g.gain.setTargetAtTime(s<.02?0:.004+s*.030,t,.09); scr[0].b.frequency.setTargetAtTime(1900+s*1700,t,.08); scr[1].g.gain.setTargetAtTime(s<.02?0:s*.022,t,.09); },
+      scr[0].g.gain.setTargetAtTime(s<.02?0:.0012+s*.011,t,.09); scr[0].b.frequency.setTargetAtTime(1500+s*1100,t,.08); scr[1].g.gain.setTargetAtTime(s<.02?0:s*.008,t,.12); },
     // the cursor in the fabric
-    cloth(mat,speed){ if(!ok()) return; if(!rub) rub=loop('bandpass',3000,.8); const [f,v]=FAB[mat]||FAB.cotton, s=Math.min(1,speed), t=A.currentTime; rub.b.frequency.setTargetAtTime(f*(.7+s*.25),t,.05); rub.g.gain.setTargetAtTime(s<.03?0:s*.034*v,t,.09); },
+    cloth(mat,speed){ if(!ok()) return; if(!rub) rub=loop('bandpass',3000,.8); const [f,v]=FAB[mat]||FAB.cotton, s=Math.min(1,speed), t=A.currentTime; rub.b.frequency.setTargetAtTime(f*(.55+s*.2),t,.05); rub.g.gain.setTargetAtTime(s<.03?0:s*.012*v,t,.12); },
     lift(){ burst({f:3000,q:2,len:.06,v:.09}); burst({f:2600,to:900,q:.7,len:.32,rise:.09,v:.09,at:.05}); },
     mirror(){ burst({f:500,to:180,q:.6,len:.7,rise:.35,v:.10}); burst({type:'lowpass',f:170,q:1,len:.22,v:.75,at:.62}); burst({f:1300,q:1.5,len:.07,v:.07,at:.63}); },
     away(){ burst({f:260,to:900,q:.6,len:.5,rise:.2,v:.09}); },
