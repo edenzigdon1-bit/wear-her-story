@@ -6,11 +6,10 @@ const RAIL=(()=>{
   const c=document.createElement('canvas'); c.id='cloth'; const g=c.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:true}); if(!g) return null;
   const NX=10,NY=30, MX=.24, MY=.04;
   const VS=`#version 300 es
-  in vec2 p; uniform vec2 C,S,R,M,D,O; uniform vec3 A; uniform float T,F,B,H; uniform vec2 G; out vec2 uv; out vec2 q;
+  in vec2 p; uniform vec2 C,S,R,M,D,O; uniform vec3 A; uniform float T,F,B,H; out vec2 uv; out vec2 q;
   float r(float d){ d=max(d,0.); return d*d/(d+.22); }
   void main(){ uv=vec2(mix(-${MX}-B,1.+${MX}+B,p.x),mix(-${MY},1.+${MY},p.y));
     float v=max(uv.y,0.), x=(uv.x-.5)*S.x, h=S.y;
-    float gd=v-G.y; x*=1.-G.x*(gd<0.?exp(-gd*gd/.006):exp(-gd*gd/.016));              // the fabric gathered in a band
     float bend=A.x*v+(A.y-A.x)*r(v-.10)+(A.z-A.y)*r(v-.46);
     float tilt=mix(A.x,A.y*.55,smoothstep(.1,.7,v));
     vec2 P=vec2(x+bend*h, uv.y*h-x*tilt);
@@ -21,7 +20,7 @@ const RAIL=(()=>{
     P+=D*n*(.45+.55*v);
     P+=O; P+=C; gl_Position=vec4(P.x/R.x*2.-1.,1.-P.y/R.y*2.,0.,1.); }`;
   const FS=`#version 300 es
-  precision highp float; in vec2 uv; in vec2 q; uniform sampler2D t; uniform vec2 S; uniform float B,H,L,Z,K,W; uniform vec4 J; uniform vec2 G; out vec4 o;
+  precision highp float; in vec2 uv; in vec2 q; uniform sampler2D t; uniform vec2 S; uniform float B,H,L,Z,K,W; uniform vec4 J; out vec4 o;
   vec4 at(vec2 u,float l){ vec2 e=step(vec2(0.),u)*step(u,vec2(1.)); return (l<0.?texture(t,u):textureLod(t,u,l))*e.x*e.y; }
   vec2 lum(vec2 u){ vec4 k=textureLod(t,u,1.2); return vec2(dot(k.rgb,vec3(.33))/max(k.a,.05),k.a); }
   void main(){
@@ -40,11 +39,10 @@ const RAIL=(()=>{
       float fold=clamp(dot(gr,-dir)*2.6,-.38,.38)*wide;                // folds catch light from where the cursor is
       float dent=dot(q,vec2(.62,.78))/.11*near;                        // the fabric gives way
       c.rgb*=1.+H*(fold*.55-dent*.09+wide*.06); c.rgb*=1.-H*sh*.07; c.rgb=min(c.rgb,vec3(c.a)); }
-    if(G.x>.01){ float gd=uv.y-G.y; c.rgb*=1.-G.x*.42*exp(-gd*gd/.007)*(.5+.5*sin(uv.x*70.+sin(uv.y*30.)*.6)); }
     o=c*K; }`;
   const sh=(ty,s)=>{ const x=g.createShader(ty); g.shaderSource(x,s); g.compileShader(x); if(!g.getShaderParameter(x,g.COMPILE_STATUS)) console.warn(g.getShaderInfoLog(x)); return x; };
   const pr=g.createProgram(); g.attachShader(pr,sh(g.VERTEX_SHADER,VS)); g.attachShader(pr,sh(g.FRAGMENT_SHADER,FS)); g.bindAttribLocation(pr,0,'p'); g.linkProgram(pr); if(!g.getProgramParameter(pr,g.LINK_STATUS)) return null; g.useProgram(pr);
-  const U={}; ['C','S','R','M','D','O','A','T','F','B','H','L','Z','K','W','J','G'].forEach(k=>U[k]=g.getUniformLocation(pr,k));
+  const U={}; ['C','S','R','M','D','O','A','T','F','B','H','L','Z','K','W','J'].forEach(k=>U[k]=g.getUniformLocation(pr,k));
   const v=[],ix=[]; for(let j=0;j<=NY;j++) for(let i=0;i<=NX;i++) v.push(i/NX,j/NY);
   for(let j=0;j<NY;j++) for(let i=0;i<NX;i++){ const a=j*(NX+1)+i,b=a+NX+1; ix.push(a,b,a+1,a+1,b,b+1); }
   g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer()); g.bufferData(g.ARRAY_BUFFER,new Float32Array(v),g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
@@ -73,7 +71,6 @@ const RAIL=(()=>{
   addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return; if(px>=0){ vx+=e.clientX-px; vy+=e.clientY-py; } px=e.clientX; py=e.clientY; over=!!e.target.closest&&!!e.target.closest('.slot,.hang'); },{passive:true});
   document.addEventListener('pointerleave',()=>{ over=false; });
 
-  const gather={i:-1,t:0,v:.4};
   let lx=null,sp=0,blur=0,dead=true,quiet=true;
   function draw(x,dt,now,up){
     if(!live) return false; dt=clamp(dt,.001,.04);
@@ -115,12 +112,11 @@ const RAIL=(()=>{
       const kx=over?clamp((n.X-px)/VW,-.5,.5):0, idle=calm?0:Math.sin(now/1700+n.i*1.9)*.0035, fl=calm?0:clamp(a*.09+Math.abs(n.w[2])*.10,0,.35)*n.flutter+(n.flutter>1&&!calm?.12:0), A0=n.a[0], A1=A0+(n.a[1]-A0)*n.flex, A2=A1+(n.a[2]-n.a[1])*n.flex;
       g.bindTexture(g.TEXTURE_2D,n.tex); g.uniform2f(U.C,n.X,n.Y); g.uniform2f(U.S,n.iw,n.ih); g.uniform2f(U.M,n.mx,n.my); g.uniform2f(U.D,n.dx,n.dy); g.uniform3f(U.A,A0+idle*.5,A1+idle*(.5+.5*n.flex),A2+idle*(.5+1.1*n.flex));
       const ry=c.height; g.uniform4f(U.J,ry-VH*.2*dpr+.5,ry-VH*.213*dpr-.5,n.hg||0,(n.stem||0)-.004);
-      { const t=n.i===gather.i?gather.t:0; n.gw=(n.gw||0)+(210*(t-(n.gx||0))-15*(n.gw||0))*Math.min(dt,.03); n.gx=(n.gx||0)+n.gw*Math.min(dt,.03); if(n.i===gather.i) n.gy=gather.v; g.uniform2f(U.G,clamp(n.gx,0,.8),n.gy||.4); }
       g.uniform1f(U.F,fl); g.uniform1f(U.B,blur); g.uniform1f(U.H,n.h); g.uniform1f(U.K,n.al); g.uniform1f(U.L,.58+.42*n.lit); g.uniform1f(U.Z,.75+.25*n.lit);
       // its shadow on the wall leans away from the cursor
       g.uniform1f(U.W,(.16+.11*n.lit+.02*n.h)); g.uniform2f(U.O,VH*(.012+kx*.09),VH*(.016+.012*n.h)); g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0);
       g.uniform1f(U.W,0); g.uniform2f(U.O,0,0); g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0); });
     return true;
   }
-  return {draw, get hit(){ return on; }, N, gather, canvas:c};
+  return {draw, get hit(){ return on; }, N, canvas:c};
 })();

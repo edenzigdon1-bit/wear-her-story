@@ -247,8 +247,3 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .card.cut .b{transform:translate(2.5%,1%) rotate(3deg)}
 .poster .pz[data-k="plane"]{will-change:transform;z-index:2}
 
-/* a trial: an object from her vanity instead of the arrow (only with ?cursor=mirror or ?cursor=scrunchie) */
-html.cur,html.cur *{cursor:none!important}
-#cur{position:fixed;left:0;top:0;width:520px;height:520px;z-index:9999;pointer-events:none;will-change:transform;opacity:0;transition:opacity .25s}
-#cur.on{opacity:1}
-#marks{position:fixed;inset:0;width:100%;height:100%;z-index:9998;pointer-events:none;opacity:.92}
