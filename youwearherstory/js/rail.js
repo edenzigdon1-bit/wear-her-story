@@ -88,9 +88,9 @@ const RAIL=(()=>{
     const cx=x+VW/2, SW=slots[0].offsetWidth, my=py-(1-up)*VH; let hit=-1, best=1e9, m=-1;
     // steps of 1/120 keep the springs steady on a slow computer
     const st=Math.max(1,Math.ceil(dt*120)), h=dt/st, near=[]; let up1=0;
-    N.forEach(n=>{ const dd=(n.d._c-cx)/SW, ad=Math.abs(dd); if(ad<best){ best=ad; m=n.i; } if(ad>3.4){ n.a=[0,0,0]; n.w=[0,0,0]; n.lag=0; n.h=0; return; }
+    N.forEach(n=>{ n.on=false; const dd=(n.d._c-cx)/SW, ad=Math.abs(dd); if(ad<best){ best=ad; m=n.i; } if(ad>3.4){ n.a=[0,0,0]; n.w=[0,0,0]; n.lag=0; n.h=0; return; }
       if(!n.tex){ if(n.im.complete&&n.im.naturalWidth&&up1++<1) load(n); if(!n.tex) return; }
-      near.push(n); n.dd=dd;
+      near.push(n); n.dd=dd; n.on=true;
       const drag=clamp(sp*.042,-.17,.17)*n.k, tl=clamp(-sp*.02,-.045,.045)*dd;
       if(!calm) for(let j=0;j<st;j++){ const w=n.w,q=n.a;
         const S=n.soft, R=n.ring?.32:Math.sqrt(S); w[0]+=(62*S*(drag*.55-q[0])-4.6*R*w[0])*h; q[0]+=w[0]*h;
