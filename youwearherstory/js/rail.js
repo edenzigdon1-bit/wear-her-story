@@ -32,13 +32,13 @@ const RAIL=(()=>{
     float y=dot(c.rgb,vec3(.3,.59,.11)); c.rgb=mix(vec3(y),c.rgb,Z)*L;
     if(H>.002&&c.a>.01){
       float d=dot(q,q), near=exp(-d/.012), wide=exp(-d/.075);
-      vec2 s=q-vec2(.022,.04); float sh=exp(-dot(s,s)/.0055);          // the soft shadow under the cursor
+      vec2 s=q-vec2(.022,.04); float sh=exp(-dot(s,s)/.0105);          // the soft shadow under the cursor
       vec2 e=vec2(2.5)/vec2(textureSize(t,0)); vec2 a1=lum(uv+vec2(e.x,0.)),a2=lum(uv-vec2(e.x,0.)),a3=lum(uv+vec2(0.,e.y)),a4=lum(uv-vec2(0.,e.y)); vec2 gr=vec2(a1.x-a2.x,a3.x-a4.x)*smoothstep(.93,1.,min(min(a1.y,a2.y),min(a3.y,a4.y)));   // only inside the fabric, never a bright edge
      
       vec2 dir=q/(length(q)+.02);
       float fold=clamp(dot(gr,-dir)*2.6,-.38,.38)*wide;                // folds catch light from where the cursor is
       float dent=dot(q,vec2(.62,.78))/.11*near;                        // the fabric gives way
-      c.rgb*=1.+H*(fold-dent*.38+wide*.12); c.rgb*=1.-H*sh*.55; c.rgb=min(c.rgb,vec3(c.a)); }
+      c.rgb*=1.+H*(fold*.8-dent*.22+wide*.09); c.rgb*=1.-H*sh*.24; c.rgb=min(c.rgb,vec3(c.a)); }
     o=c*K; }`;
   const sh=(ty,s)=>{ const x=g.createShader(ty); g.shaderSource(x,s); g.compileShader(x); if(!g.getShaderParameter(x,g.COMPILE_STATUS)) console.warn(g.getShaderInfoLog(x)); return x; };
   const pr=g.createProgram(); g.attachShader(pr,sh(g.VERTEX_SHADER,VS)); g.attachShader(pr,sh(g.FRAGMENT_SHADER,FS)); g.bindAttribLocation(pr,0,'p'); g.linkProgram(pr); if(!g.getProgramParameter(pr,g.LINK_STATUS)) return null; g.useProgram(pr);
@@ -114,7 +114,7 @@ const RAIL=(()=>{
       const ry=c.height; g.uniform4f(U.J,ry-VH*.2*dpr+.5,ry-VH*.213*dpr-.5,n.hg||0,(n.stem||0)-.004);
       g.uniform1f(U.F,fl); g.uniform1f(U.B,blur); g.uniform1f(U.H,n.h); g.uniform1f(U.K,n.al); g.uniform1f(U.L,.58+.42*n.lit); g.uniform1f(U.Z,.75+.25*n.lit);
       // its shadow on the wall leans away from the cursor
-      g.uniform1f(U.W,(.20+.16*n.lit+.10*n.h)); g.uniform2f(U.O,VH*(.012+kx*.09),VH*(.016+.012*n.h)); g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0);
+      g.uniform1f(U.W,(.16+.11*n.lit+.05*n.h)); g.uniform2f(U.O,VH*(.012+kx*.09),VH*(.016+.012*n.h)); g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0);
       g.uniform1f(U.W,0); g.uniform2f(U.O,0,0); g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0); });
     return true;
   }
