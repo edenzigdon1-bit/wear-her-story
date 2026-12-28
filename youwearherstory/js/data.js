@@ -1,7 +1,7 @@
 /* a photograph for the place behind you in the mirror, one per era: 'assets/scenes/1.webp' … ; empty = your own room */
 const SCENES=[1,2,3,4,5].map(n=>`assets/scenes/${n}.webp`);   // the coffee house, the styling room, the office, Ross’s place, the purple apartment
 /* where each kind of picture lives */
-const VER='1798212617';
+const VER='1798476333';
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;
 const $=id=>document.getElementById(id);
@@ -112,7 +112,7 @@ const EAR=[
  [['e1a',41,37,48,0],['e1b',20.5,29,12,24],['tray',55.5,2.5,17,0,[2,55,31]],['guitar',90.5,45,16,7,[75,47,18]]],
  [['e2a',4.5,27,31,-4,[2,27,30]],['resume',36,25,14,7],['e2b',51,37,16,5],['tape',31,57,29,3,[2,57,31]],['box',86,64,22,0,[68,52,30]]],
  [['e3a',4.5,26,32,-3,[2,27,29]],['plate',41,3.5,19,-3],['phone',27.5,44,24,0,[1,53,31]],['e3b',49.5,29,13.5,7,[74,24,20]],['trifle',86.5,54,21,0,[70,49,28]]],
- [['e4b',4.5,21.5,19,0],['e4a',30,49,26,8,[2,55,29]],['pram',49,29,30,0,[65,46,34]]],
+ [['e4b',4.5,19.7,19,0],['e4a',30,49,26,8,[2,55,29]],['pram',49,29,30,0,[65,46,34]]],
  [['e5a',5,33,28,-5,[2,27,30]],['plane',26,22.5,25,0,[68,25,26]],['e5b',44,40,22,8,[2,54,29]],['case',83.5,47,25,0,[71,43,27]]]];
 /* what hangs on the rod, with the same swing as the clothes: [picture, era, height vh, settings, on a phone: [centre vw, height vh]]
    at: its place in the opening, in vw; after: on the rail itself, after that look. flex = how much it bends, soft = how lazily, flutter */

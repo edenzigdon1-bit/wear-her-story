@@ -20,10 +20,12 @@ const RAIL=(()=>{
     P+=D*n*(.45+.55*v);
     P+=O; P+=C; gl_Position=vec4(P.x/R.x*2.-1.,1.-P.y/R.y*2.,0.,1.); }`;
   const FS=`#version 300 es
-  precision highp float; in vec2 uv; in vec2 q; uniform sampler2D t; uniform vec2 S; uniform float B,H,L,Z,K,W; out vec4 o;
+  precision highp float; in vec2 uv; in vec2 q; uniform sampler2D t; uniform vec2 S; uniform float B,H,L,Z,K,W; uniform vec4 J; out vec4 o;
   vec4 at(vec2 u,float l){ vec2 e=step(vec2(0.),u)*step(u,vec2(1.)); return (l<0.?texture(t,u):textureLod(t,u,l))*e.x*e.y; }
   vec2 lum(vec2 u){ vec4 k=textureLod(t,u,1.2); return vec2(dot(k.rgb,vec3(.33))/max(k.a,.05),k.a); }
   void main(){
+    // the far side of the hook passes behind the rod: J = rod top and bottom on the screen, where the hook ends, where its stem is
+    if(uv.y<J.z&&uv.x<J.w&&gl_FragCoord.y<J.x&&gl_FragCoord.y>J.y) discard;
     if(W>0.){ float a=0.; for(int i=-2;i<=2;i++) for(int j=-1;j<=1;j++) a+=at(uv+vec2(float(i)*(.035+B*.5),float(j)*.012),3.2).a; o=vec4(vec3(.09,.05,.13),1.)*(a/15.*W*K); return; }
     vec4 c=vec4(0.);
     if(B<.004) c=at(uv,-1.); else { float w=0.; for(int i=-7;i<=7;i++){ float f=float(i)/7., k=1.-.55*f*f; c+=at(uv+vec2(f*B,0.),1.+B*4.)*k; w+=k; } c/=w; }
@@ -40,7 +42,7 @@ const RAIL=(()=>{
     o=c*K; }`;
   const sh=(ty,s)=>{ const x=g.createShader(ty); g.shaderSource(x,s); g.compileShader(x); if(!g.getShaderParameter(x,g.COMPILE_STATUS)) console.warn(g.getShaderInfoLog(x)); return x; };
   const pr=g.createProgram(); g.attachShader(pr,sh(g.VERTEX_SHADER,VS)); g.attachShader(pr,sh(g.FRAGMENT_SHADER,FS)); g.bindAttribLocation(pr,0,'p'); g.linkProgram(pr); if(!g.getProgramParameter(pr,g.LINK_STATUS)) return null; g.useProgram(pr);
-  const U={}; ['C','S','R','M','D','O','A','T','F','B','H','L','Z','K','W'].forEach(k=>U[k]=g.getUniformLocation(pr,k));
+  const U={}; ['C','S','R','M','D','O','A','T','F','B','H','L','Z','K','W','J'].forEach(k=>U[k]=g.getUniformLocation(pr,k));
   const v=[],ix=[]; for(let j=0;j<=NY;j++) for(let i=0;i<=NX;i++) v.push(i/NX,j/NY);
   for(let j=0;j<NY;j++) for(let i=0;i<NX;i++){ const a=j*(NX+1)+i,b=a+NX+1; ix.push(a,b,a+1,a+1,b,b+1); }
   g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer()); g.bufferData(g.ARRAY_BUFFER,new Float32Array(v),g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
@@ -52,8 +54,16 @@ const RAIL=(()=>{
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const fabric=L=>{ const s=L[2].slice(0,2).map(x=>x[2]).join(' '); return /leather|suede/.test(s)?'leather':/denim|jeans|overalls|corduroy/.test(s)?'denim':/satin|slip|silk|velvet|lace/.test(s)?'silk':/knit|sweater|cardigan|turtleneck|wool/.test(s)?'knit':'cotton'; };
   const mk=(d,i,o)=>Object.assign({d,i,im:d.querySelector('img'),tex:null,a:[0,0,0],w:[0,0,0],lag:0,lw:0,h:0,mx:.5,my:.4,dx:0,dy:0,k:.88+((i*37)%25)/100,al:1,flex:1,soft:1,flutter:1,lazy:0},o);
-  const N=slots.map((d,i)=>{ const L=SLOTS[i].look; return mk(d,i,{mat:fabric(L),hv:62/(1-HG[L[0]])}); }); things.forEach(d=>N.push(mk(d,N.length,{mat:d._t.k==='veil'?'silk':d._t.k==='sweater'||d._t.k==='body'?'knit':'cotton',...d._t.o})));
-  function load(n){ const t=g.createTexture(); g.bindTexture(g.TEXTURE_2D,t); g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,n.im); g.generateMipmap(g.TEXTURE_2D);
+  const N=slots.map((d,i)=>{ const L=SLOTS[i].look; return mk(d,i,{mat:fabric(L),hv:62/(1-HG[L[0]]),hg:HG[L[0]]}); }); things.forEach(d=>N.push(mk(d,N.length,{mat:d._t.k==='veil'?'silk':d._t.k==='sweater'||d._t.k==='body'?'knit':'cotton',hg:{sweater:.089,body:.143}[d._t.k]||0,...d._t.o})));
+  /* every hanger gets the same wire hook, drawn to the size of the rod: it goes up in front of it, over the top, and down behind it */
+  const WIRE=.36, NECK=.02;
+  function hooked(n){ const im=n.im, w=im.naturalWidth, h=im.naturalHeight, c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(im,0,0);
+    const hg=Math.round(n.hg*h), u=h/(n.d._h||n.hv), d=x.getImageData(0,Math.max(0,hg-3),w,2).data; let m=0,k=0; for(let i=0;i<w*2;i++){ const a=d[i*4+3]; m+=(i%w)*a; k+=a; } const X=k>200?m/k:w/2; n.stem=X/w;
+    x.clearRect(0,0,w,hg-1);
+    const r=1.02*u, cy=WIRE*u/2+r, e=hg+NECK*h*.25; x.save(); x.globalCompositeOperation='destination-over'; x.lineCap='round'; x.lineJoin='round';
+    const line=()=>{ x.beginPath(); x.moveTo(X-r,cy+r*.12); x.lineTo(X-r,cy); x.arc(X,cy,r,Math.PI,Math.PI*2.12); x.bezierCurveTo(X+r*.72,cy+r*1.0,X,cy+r*.95,X,Math.max(cy+r*1.7,hg-u*.25)); x.lineTo(X,e); };
+    [[.13,'#f4f2ee',-.05],[.25,'#a9a7a6',0],[WIRE,'#39373b',0]].forEach(([t,col,o])=>{ x.save(); x.translate(o*u,o*u); line(); x.lineWidth=t*u; x.strokeStyle=col; x.stroke(); x.restore(); }); x.restore(); return c; }
+  function load(n){ const t=g.createTexture(), pic=n.hg?hooked(n):n.im; g.bindTexture(g.TEXTURE_2D,t); g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,pic); g.generateMipmap(g.TEXTURE_2D);
     g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR); [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(w=>g.texParameteri(g.TEXTURE_2D,w,g.CLAMP_TO_EDGE)); n.tex=t; n.d.classList.add('gl'); }
 
   /* the mouse */
@@ -86,7 +96,7 @@ const RAIL=(()=>{
         n.lw+=(70*(tl-n.lag)-11*n.lw)*h; n.lag+=n.lw*h; }
       for(let j=0;j<3;j++) n.a[j]=clamp(n.a[j],-.42,.42);
       const still=n.at!==undefined, k=still?1:Math.max(0,1-ad); n.lit=k; n.s=still?1:.84+.2*k; n.ih=(n.d._h||n.hv)/100*VH*n.s; n.iw=n.ih*n.im.naturalWidth/n.im.naturalHeight;
-      n.X=n.d._c-x+n.lag*VH; n.Y=VH*.204+VH*.0025*(1-n.s);
+      n.X=n.d._c-x+n.lag*VH; n.Y=VH*(.20-(n.hg?WIRE*n.s:n.i>=slots.length&&!n.ring&&n.d._t.k!=='tag'?.4:.12)/100);      // the hook, the strap or the string lies on top of the rod
       const u=(px-n.X-n.a[1]*(my-n.Y)*.8)/n.iw+.5, v=(my-n.Y)/n.ih; n.u=u; n.v=v;
       if(over&&seen&&u>-.04&&u<1.04&&v>.03&&v<1.01) hit=n.i; });
     const ms=Math.hypot(vx,vy)/VH/dt;
@@ -101,6 +111,7 @@ const RAIL=(()=>{
     near.sort((p,q)=>Math.abs(q.dd)-Math.abs(p.dd)).forEach(n=>{
       const kx=over?clamp((n.X-px)/VW,-.5,.5):0, idle=calm?0:Math.sin(now/1700+n.i*1.9)*.0035, fl=calm?0:clamp(a*.09+Math.abs(n.w[2])*.10,0,.35)*n.flutter+(n.flutter>1&&!calm?.12:0), A0=n.a[0], A1=A0+(n.a[1]-A0)*n.flex, A2=A1+(n.a[2]-n.a[1])*n.flex;
       g.bindTexture(g.TEXTURE_2D,n.tex); g.uniform2f(U.C,n.X,n.Y); g.uniform2f(U.S,n.iw,n.ih); g.uniform2f(U.M,n.mx,n.my); g.uniform2f(U.D,n.dx,n.dy); g.uniform3f(U.A,A0+idle*.5,A1+idle*(.5+.5*n.flex),A2+idle*(.5+1.1*n.flex));
+      const ry=c.height; g.uniform4f(U.J,ry-VH*.2*dpr+.5,ry-VH*.213*dpr-.5,n.hg||0,(n.stem||0)-.004);
       g.uniform1f(U.F,fl); g.uniform1f(U.B,blur); g.uniform1f(U.H,n.h); g.uniform1f(U.K,n.al); g.uniform1f(U.L,.58+.42*n.lit); g.uniform1f(U.Z,.75+.25*n.lit);
       // its shadow on the wall leans away from the cursor
       g.uniform1f(U.W,(.20+.16*n.lit+.10*n.h)); g.uniform2f(U.O,VH*(.012+kx*.09),VH*(.016+.012*n.h)); g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0);
