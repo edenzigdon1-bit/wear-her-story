@@ -60,6 +60,8 @@ function drawTape(t){ if(!machine) return; const s=at(machine,.86,.6), R={x:s.x+
     ` Q${R.x+vw(.35)},${R.y-vh(1.3)} ${R.x+vw(.8)},${R.y+vh(.3)} C${R.x+vw(1.3)+w(2)},${R.y+vh(8)} ${R.x+vw(.2)+w(3)},${R.y+vh(16)} ${R.x+vw(.9)+w(4)},${R.y+vh(25)}`);
   const l=at(machine,.62,.27), led=machine.parentElement.querySelector('.led'); led.style.transform=`translate(${l.x}px,${l.y}px)`; tapeAmp+=(1-tapeAmp)*.02; }
 
+/* the suitcase hangs by its handle right on the rod */
+const suit=HZ.find(d=>d.dataset.k==='h-suitcase'), rf=document.createElement('i'); rf.className='rodfront'; if(suit) suit.parentElement.appendChild(rf);
 /* ---------- the floor ---------- */
 document.querySelectorAll('.floor').forEach(f=>f.addEventListener('pointerenter',()=>{ if(f._busy>performance.now()) return; f._busy=performance.now()+1200; f.classList.remove('wob'); void f.offsetWidth; f.classList.add('wob'); }));
 
@@ -95,6 +97,7 @@ function loop(now){ requestAnimationFrame(loop); const dt=Math.min(.05,(now-last
     const a=d._a+d._t;
     d.style.transform=d._act==='drape'?`translateX(${-d._px*100}%) skewX(${clamp(a*.7,-9,9)}deg)`:`translateX(${-d._px*100}%) rotate(${a}deg)`; });
   drawTape(now/1000);
+  if(suit){ const W=suit.offsetWidth; rf.style.left=(suit.offsetLeft-W*.17)+'px'; rf.style.width=(W*.34)+'px'; }
   // six keys, one after the other
   if(RAIL){ const K=RAIL.N.filter(n=>n.ring), k=K[2]; if(k){ const g=Math.abs(k.d._c-x-VW/2)/slots[0].offsetWidth; if(g<.7&&!kicked){ kicked=true; K.forEach((n,i)=>setTimeout(()=>{ n.w[0]+=1.5; },i*130)); } if(g>1.6) kicked=false; } }
 }

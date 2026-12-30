@@ -72,6 +72,13 @@ function eraColor(c){
   return [COL[L].map((v,j)=>v+(DOOR[j]-v)*k),L,k];
 }
 
+/* the rod changes with the era, like the colour */
+const RODC=ROD.map(r=>r.map(hex));
+function rodAt(c){ let i=ERAS.length-1,k=0;
+  for(let j=0;j<ERAS.length-1;j++){ const a=ERA_AT[j], b=ERA_AT[j+1]; if(c<=a.last){ i=j; break; } if(c<b.ps+VW*.5){ const t=clamp((c-a.last)/(b.ps+VW*.5-a.last),0,1); i=j; k=t*t*(3-2*t); break; } }
+  const m=n=>RODC[i][n].map((v,q)=>Math.round(v+((RODC[Math.min(i+1,ERAS.length-1)][n][q])-v)*k)).join(',');
+  return `linear-gradient(rgb(${m(0)}),rgb(${m(1)}) 50%,rgb(${m(2)}))`; }
+let rodLast='';
 /* ---------- smooth scroll loop ---------- */
 let cur=0, lastEra=-1, pend=-1, frT=0, wearing=null, centerI=-1, peek=0;
 const railX=y=>clamp(y*PACE,0,range), yOf=x=>x/PACE;   // scroll position <-> place on the rail (the first era opens the site)
@@ -82,6 +89,7 @@ function frame(now){
   const x=railX(cur); track.style.transform=`translate3d(${-x}px,0,0)`;
   const c=x+VW/2, [rgb,ei,out=0]=eraColor(c);
   stage.style.background=`rgb(${rgb.map(Math.round).join(',')})`;
+  { const r=rodAt(c); if(r!==rodLast){ rodLast=r; document.documentElement.style.setProperty('--rod',r); } }
   document.documentElement.style.setProperty('--era',`rgb(${rgb.map(Math.round).join(',')})`);
   if(ei!==lastEra){ lastEra=ei; labels.forEach((b,i)=>b.classList.toggle('now',i===ei)); }
   $('label').classList.toggle('on',out<.5&&wearing===null&&!document.body.classList.contains('locked'));
