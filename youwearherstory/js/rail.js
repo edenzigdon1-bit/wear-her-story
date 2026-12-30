@@ -62,7 +62,9 @@ const RAIL=(()=>{
     x.clearRect(0,0,w,hg-1);
     const r=1.02*u, cy=WIRE*u/2+r, e=hg+NECK*h*.25; x.save(); x.globalCompositeOperation='destination-over'; x.lineCap='round'; x.lineJoin='round';
     const line=()=>{ x.beginPath(); x.moveTo(X-r,cy+r*.12); x.lineTo(X-r,cy); x.arc(X,cy,r,Math.PI,Math.PI*2.12); x.bezierCurveTo(X+r*.72,cy+r*1.0,X,cy+r*.95,X,Math.max(cy+r*1.7,hg-u*.25)); x.lineTo(X,e); };
-    [[.13,'#f4f2ee',-.05],[.25,'#a9a7a6',0],[WIRE,'#39373b',0]].forEach(([t,col,o])=>{ x.save(); x.translate(o*u,o*u); line(); x.lineWidth=t*u; x.strokeStyle=col; x.stroke(); x.restore(); }); x.restore(); return c; }
+    // the hook of every era: black wire, chrome, brass, chrome, black
+    const HK=[['#9a9a9e','#3a3a3e','#0e0e10'],['#ffffff','#c7ccd1','#6a7178'],['#fff1bf','#d6a944','#86621a'],['#ffffff','#c7ccd1','#6a7178'],['#f4f2ee','#a9a7a6','#39373b']][SLOTS[n.i]?SLOTS[n.i].era:4];
+    [[.13,HK[0],-.05],[.25,HK[1],0],[WIRE,HK[2],0]].forEach(([t,col,o])=>{ x.save(); x.translate(o*u,o*u); line(); x.lineWidth=t*u; x.strokeStyle=col; x.stroke(); x.restore(); }); x.restore(); return c; }
   function load(n){ const t=g.createTexture(), pic=n.hg?hooked(n):n.im; g.bindTexture(g.TEXTURE_2D,t); g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,pic); g.generateMipmap(g.TEXTURE_2D);
     g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR); [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(w=>g.texParameteri(g.TEXTURE_2D,w,g.CLAMP_TO_EDGE)); n.tex=t; n.d.classList.add('gl'); }
 

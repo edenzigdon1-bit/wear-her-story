@@ -89,7 +89,6 @@ function frame(now){
   const x=railX(cur); track.style.transform=`translate3d(${-x}px,0,0)`;
   const c=x+VW/2, [rgb,ei,out=0]=eraColor(c);
   stage.style.background=`rgb(${rgb.map(Math.round).join(',')})`;
-  { const r=rodAt(c); if(r!==rodLast){ rodLast=r; document.documentElement.style.setProperty('--rod',r); } }
   document.documentElement.style.setProperty('--era',`rgb(${rgb.map(Math.round).join(',')})`);
   if(ei!==lastEra){ lastEra=ei; labels.forEach((b,i)=>b.classList.toggle('now',i===ei)); }
   $('label').classList.toggle('on',out<.5&&wearing===null&&!document.body.classList.contains('locked'));

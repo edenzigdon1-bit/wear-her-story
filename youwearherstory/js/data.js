@@ -1,7 +1,7 @@
 /* a photograph for the place behind you in the mirror, one per era: 'assets/scenes/1.webp' … ; empty = your own room */
 const SCENES=[1,2,3,4,5].map(n=>`assets/scenes/${n}.webp`);   // the coffee house, the styling room, the office, Ross’s place, the purple apartment
 /* where each kind of picture lives */
-const VER='1798570000';
+const VER='1798572000';
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;
 const $=id=>document.getElementById(id);
@@ -129,7 +129,7 @@ const THINGS=[
 ];
 // where the hanger body starts under its hook, as a share of the picture height
 const HG={"01": 0.051, "02": 0.0516, "03": 0.0516, "04": 0.0573, "05": 0.0499, "06": 0.0423, "07": 0.0529, "08": 0.0536, "09": 0.0463, "10": 0.0496, "11": 0.052, "12": 0.0498, "13": 0.0481, "14": 0.0473, "15": 0.0486, "16": 0.0497, "17": 0.0451, "18": 0.0434, "19": 0.0514, "20": 0.0481, "21": 0.0551, "22": 0.0524, "23": 0.0501, "24": 0.0513, "25": 0.0491, "26": 0.0484, "27": 0.0488, "28": 0.048, "29": 0.0491, "30": 0.0514, "31": 0.0497, "32": 0.052, "33": 0.0479, "34": 0.0508, "35": 0.0506, "36": 0.0551, "37": 0.0515, "38": 0.0479, "39": 0.0518, "40": 0.053, "41": 0.0539, "43": 0.0492, "44": 0.0517, "45": 0.0518, "46": 0.0497, "47": 0.0437, "48": 0.0435, "49": 0.0475, "50": 0.0534, "52": 0.0515, "53": 0.0481, "54": 0.0492, "55": 0.0499, "56": 0.0543, "57": 0.0532, "58": 0.054, "59": 0.0505, "61": 0.0478, "62": 0.0535};
-const onRail=k=>`assets/looks/${k}.webp?v=${VER}`;
+const onRail=k=>`assets/looks-h/${k}.webp?v=${VER}`;   // the same looks, on the hanger of their era
 // Rachel in her best-known look of each era: [image, left vw, top vh, height vh]
 const HER=[['rachel-era1',67.99,1.22,97.44],['rachel-era2',59.03,0,97.44],['rachel-era3',60.42,1.22,97.44],['rachel-era4',60.83,0,97.44],['rachel-era5',57.64,2.56,97.44]];
 // poster titles: [small line, big line, left vw, top vh]
