@@ -7,7 +7,7 @@ const T=k=>document.querySelector(`.poster .pz[data-k="${k}"]`), calm=matchMedia
 
 /* the credit card: whole, then cut */
 const card=document.createElement('div'); card.className='pz card'; card.dataset.k='card'; card.innerHTML=['a','b'].map(s=>`<img class="${s}" src="${prop('card-'+s)}?v=${VER}" alt="" draggable="false">`).join(''); posters[0].appendChild(card);
-let cutT=0; const cut=()=>{ clearTimeout(cutT); card.classList.remove('cut'); cutT=setTimeout(()=>{ card.classList.add('cut'); if(cur>VH*.6&&wearing===null) SFX.snip(); },calm?0:750); };
+let cutT=0; const cut=()=>{ clearTimeout(cutT); card.classList.remove('cut'); cutT=setTimeout(()=>{ card.classList.add('cut'); if(wearing===null) SFX.snip(); },calm?0:750); };
 let wasIn=false; card.addEventListener('pointerenter',cut);
 
 /* the paper plane takes off, flies one wide circle and lands where it started. The circle always ends before Rachel */
@@ -17,7 +17,7 @@ function circle(e){ const a=tall?VH*.022:clamp((VW*.625-plane.offsetLeft-plane.o
 
 const kase=T('case'), phone=T('phone'); let last=0, lx=0, sp=0, rung=false, kicked=false;
 T('tray').insertAdjacentHTML('beforeend','<div class="steam"><i></i><i></i><i></i></div>');
-function loop(now){ requestAnimationFrame(loop); const dt=Math.min(.05,(now-last)/1000||.016); last=now; if(cur<VH*.3||wearing!==null) return;
+function loop(now){ requestAnimationFrame(loop); const dt=Math.min(.05,(now-last)/1000||.016); last=now; if(wearing!==null) return;
   const x=railX(cur), s=clamp((x-lx)/VH/dt,-6,6); lx=x; sp+=(s-sp)*Math.min(1,dt*6);
   const r=card.getBoundingClientRect(), isIn=r.width>0&&r.left<innerWidth*.8&&r.right>innerWidth*.05; if(isIn!==wasIn){ wasIn=isIn; if(isIn) cut(); else { clearTimeout(cutT); card.classList.remove('cut'); } }
   const pr=posters[4].getBoundingClientRect(), on=pr.left<innerWidth*.7&&pr.right>0;

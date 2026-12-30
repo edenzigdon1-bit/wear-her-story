@@ -41,7 +41,7 @@ let finished=false, opened=false;
 function reveal(){ if(opened) return; opened=true; wrap.classList.add('gone'); tz.classList.add('done'); document.body.classList.remove('locked'); dispatchEvent(new Event('introdone')); }
 function finish(slide){ if(finished) return; finished=true; quit(); skipB.classList.remove('on'); skipB.hidden=true; skipB.blur();
   if(slide!==true||!$('tzEnd').naturalWidth) return reveal();
-  // Skip: the same ending as the full teaser. The last picture of the sofa comes up and is pushed right.
+  // Skip: the same ending as the full teaser. The last picture of the sofa comes up and scrolls up, like the video.
   // It is a still, so nothing waits for the video to load, and the song goes on underneath.
   wrap.classList.add('end','slide'); setTimeout(()=>{ cv.style.visibility='hidden'; tz.classList.add('done'); },290); setTimeout(reveal,2060); }
 function tzFrame(){

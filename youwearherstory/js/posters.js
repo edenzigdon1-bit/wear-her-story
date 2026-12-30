@@ -1,11 +1,8 @@
 /* ---------- the posters come alive ----------
-   general poster: the lamp switches on, the sofa lands, the title is typed, depth follows the mouse,
-   a click on the lamp turns the night on, and the sofa travels into the first era.
+   the site opens straight on the first era, right after the teaser scrolls away.
    era posters: steam, a page that turns, a circled ad, sketches that fan out, a turning mobile, a blinking light. */
 (()=>{
-const hero=$('hero'), H1=hero.querySelector('h1');
 const P=k=>document.querySelector(`.pz[data-k="${k}"]`);
-const sofa=hero.querySelector('.pz[data-k="sofa"]'), lamp=hero.querySelector('.pz[data-k="lamp"]');
 
 const tick=SFX.tick;
 /* split a line into letters that wait to be typed (no jumping layout) */
@@ -13,65 +10,14 @@ function prepType(el){ const s=el.textContent; el.innerHTML=[...s].map(c=>`<span
 function typeOut(el,delay=0){ const cs=[...el.querySelectorAll('.ch')]; let i=0;
   setTimeout(function step(){ const c=cs[i++]; if(!c) return; c.classList.add('on'); if(c.textContent.trim()) tick(); setTimeout(step,65+Math.random()*55); },delay); }
 
-/* ---------- general poster ---------- */
-const small=prepType(H1.querySelector('.t-small'));
-lamp.insertAdjacentHTML('beforeend','<i class="glow"></i>');
-hero.insertAdjacentHTML('afterbegin','<div id="night"></div><div id="warm"></div>');
-const warm=$('warm');
-function placeWarm(){ const r=lamp.getBoundingClientRect(), hr=hero.getBoundingClientRect();
-  const x=r.left-hr.left+r.width/2, y=r.top-hr.top+r.height*.08;
-  warm.style.background=`radial-gradient(circle at ${x}px ${y}px, rgba(255,190,105,.42), rgba(255,170,90,.16) 18vw, transparent 42vw)`; }
-const lampOn=v=>hero.classList.toggle('lamp-on',v);
-function intro(){
-  if(hero.classList.contains('go')) return; hero.classList.add('go'); placeWarm();
-  typeOut(small,350);
-  [[900,1],[1040,0],[1180,1],[1260,0],[1520,1]].forEach(([ms,v])=>setTimeout(()=>lampOn(!!v),ms));
-}
-addEventListener('introdone',intro);
-if(!document.body.classList.contains('locked')) setTimeout(intro,300);
-// click the lamp: night falls; click again: the light comes back
-// click the lamp: a click of the switch, the room falls into night and the lamp glows in the dark (like the end of the teaser); click again for day
-lamp.addEventListener('click',e=>{ e.stopPropagation(); const night=!hero.classList.contains('night');
-  SFX.lamp(); lampOn(false); setTimeout(()=>{ hero.classList.toggle('night',night); lampOn(true); },180); });
-addEventListener('resize',placeWarm);
-
-// depth that follows the mouse
-let mx=0,my=0,tx=0,ty=0;
-addEventListener('pointermove',e=>{ tx=e.clientX/innerWidth*2-1; ty=e.clientY/innerHeight*2-1; });
-const DEP=[[H1,-7,-5],[sofa,14,8],[lamp,24,12]];
-
-// the sofa travels from the general poster into the first era
-const e1a=P('e1a'), fly=document.createElement('img');
-fly.src=sofa.querySelector('img').src; fly.className='flysofa'; fly.alt=''; document.body.appendChild(fly);
-let r0=null;
-function measure(){ const s=hero.style.transform; hero.style.transform='none'; r0=sofa.querySelector('img').getBoundingClientRect(); hero.style.transform=s; }
-addEventListener('resize',()=>{ r0=null; });
-
 function loop(){
-  mx+=(tx-mx)*.06; my+=(ty-my)*.06;
-  DEP.forEach(([el,ax,ay])=>{ el.style.transform=`translate(${mx*ax}px,${my*ay}px)`; });
-  const p=clamp(cur/VH,0,1);
-  if(p<=.002||p>=.999||!e1a||tall){ fly.style.opacity=0; sofa.style.visibility=''; if(e1a) e1a.style.opacity=''; }
-  else{
-    if(!r0) measure();
-    const t=e1a.getBoundingClientRect(), h=clamp(cur,0,VH);
-    const tw=t.width*.96, th=tw*(r0.height/r0.width), tl=t.left+t.width*.02, tt=t.top-(VH-h)+t.height*.80-th;
-    const e=p*p*(3-2*p), L=(a,b)=>a+(b-a)*e;
-    Object.assign(fly.style,{left:L(r0.left,tl)+'px',top:L(r0.top,tt)+'px',width:L(r0.width,tw)+'px',height:L(r0.height,th)+'px'});
-    const f=clamp((p-.78)/.2,0,1);
-    fly.style.opacity=1-f; e1a.style.opacity=f; sofa.style.visibility='hidden';
-  }
+  if(document.body.classList.contains('locked')&&wearing===null){ requestAnimationFrame(loop); return; }   // wait for the teaser to leave
   // era posters: type "The One Where" when the poster arrives
   document.querySelectorAll('.poster .nm .the.typing:not(.done)').forEach(el=>{ const r=el.getBoundingClientRect();
     if(r.left<innerWidth*.75 && r.right>0 && r.top<innerHeight){ el.classList.add('done'); typeOut(el,250); } });
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
-// nobody moved yet? the poster lifts for a moment and shows the rail underneath
-let moved=false; addEventListener('scroll',()=>{ if(scrollY>8) moved=true; },{passive:true});
-function invite(){ if(moved||wearing!==null) return; const t0=performance.now(); (function up(n){ const t=clamp((n-t0)/1500,0,1); peek=moved?0:.2*Math.sin(Math.PI*t)*(1-t*.35); if(t<1&&!moved) requestAnimationFrame(up); else { peek=0; setTimeout(invite,5200); } })(t0); }
-addEventListener('introdone',()=>setTimeout(invite,4200));
-
 /* ---------- era posters ---------- */
 document.querySelectorAll('.poster .nm .the').forEach(prepType);
 const add=(k,html)=>{ const d=P(k); if(d) d.insertAdjacentHTML('beforeend',html); return d; };

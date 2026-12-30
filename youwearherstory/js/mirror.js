@@ -153,4 +153,4 @@ function placeTags(at){ const m=WH*.075, lo=WH-WH*.06; [1,-1].forEach(s=>{ let l
     T.forEach(o=>{ o.y=Math.max(clamp(o.p.y,m,lo),last+WH*.12); last=o.y; }); for(let i=T.length-1,c=lo;i>=0;i--){ T[i].y=Math.min(T[i].y,c); c=T[i].y-WH*.12; }
     T.forEach(({t,p,y})=>{ const w=t.el.offsetWidth, x=clamp(p.x,s<0?w+8:8,s<0?WW-8:WW-w-8); t.el.style.transform=`translate(${s<0?x-w:x}px,${y}px) translateY(-50%)`; }); }); }
 // have the place of this era ready before anybody asks for it
-setInterval(()=>{ if(cur>VH*.5&&lastEra>=0&&SCENES[lastEra]) pic(SCENES[lastEra]); },1200);
+setInterval(()=>{ if(lastEra>=0&&SCENES[lastEra]) pic(SCENES[lastEra]); },1200);

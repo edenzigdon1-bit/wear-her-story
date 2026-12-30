@@ -27,9 +27,6 @@ end.innerHTML=`<div class="nm"><span class="the">The One Where You</span>Take It
   <div class="yours"><img src="assets/hanger-empty.webp?v=${VER}" alt="An empty hanger" draggable="false"></div>
   <div class="links"><a class="btn" href="story.html">The story</a></div>`;
 track.appendChild(end);
-// general poster: the real objects of all five eras around the title
-HZ.forEach(([k,l,t,w,r],n)=>{ const d=document.createElement('div'); d.className='pz'; d.dataset.d=(n%3)+1; d.dataset.k=k;
-  d.style.cssText=`left:${l}vw;top:${t}vh;width:${w}vh;transform:rotate(${r}deg)`; d.innerHTML=`<img src="${prop(k)}?v=${VER}" alt="" draggable="false">`; $('hero').appendChild(d); });
 
 /* ---------- layout along the timeline ---------- */
 const PACE=1.35;                       // how far the rail travels for every pixel of scrolling
@@ -52,7 +49,7 @@ function layout(){
   });
   endX=ERA_AT[ERAS.length-1].last+SW*.75; end.style.left=endX+'px'; end.style.width=VW+'px'; range=endX;
   track.style.width=(range+VW)+'px';
-  $('spacer').style.height=(VH*2+range/PACE)+'px';
+  $('spacer').style.height=(VH+range/PACE)+'px';
 }
 layout();
 
@@ -73,25 +70,20 @@ function eraColor(c){
 
 /* ---------- smooth scroll loop ---------- */
 let cur=0, lastEra=-1, pend=-1, frT=0, wearing=null, centerI=-1, peek=0;
-const railX=y=>clamp((y-VH)*PACE,0,range), yOf=x=>VH+x/PACE;   // scroll position <-> place on the rail
-const hero=$('hero'), stage=$('stage'), cone=document.querySelector('#light .cone'), vig=document.querySelector('#light .vig');
-const hz=[...hero.querySelectorAll('.pz')];
+const railX=y=>clamp(y*PACE,0,range), yOf=x=>x/PACE;   // scroll position <-> place on the rail (the first era opens the site)
+const stage=$('stage'), cone=document.querySelector('#light .cone'), vig=document.querySelector('#light .vig');
 function frame(now){
   const dt=Math.min(.1,(now-frT)/1000||.016); frT=now;
   const target=scrollY; cur+=(target-cur)*(1-Math.exp(-dt*5.2)); if(Math.abs(target-cur)<.1) cur=target;
-  const h=clamp(cur+peek*VH,0,VH);
-  hero.style.transform=`translate3d(0,${-h}px,0)`;
-  hz.forEach(d=>d.style.translate=`0 ${-(cur*.18*d.dataset.d)}px`);
-  stage.style.transform=`translate3d(0,${VH-h}px,0)`;
   const x=railX(cur); track.style.transform=`translate3d(${-x}px,0,0)`;
   const c=x+VW/2, [rgb,ei,out=0]=eraColor(c);
   stage.style.background=`rgb(${rgb.map(Math.round).join(',')})`;
   document.documentElement.style.setProperty('--era',`rgb(${rgb.map(Math.round).join(',')})`);
   if(ei!==lastEra){ lastEra=ei; labels.forEach((b,i)=>b.classList.toggle('now',i===ei)); }
-  $('label').classList.toggle('on',cur>VH*.6&&out<.5&&wearing===null);
+  $('label').classList.toggle('on',out<.5&&wearing===null&&!document.body.classList.contains('locked'));
   // spotlight: the look in the middle steps forward
   const SW=slots[0].offsetWidth; let best=1e9; centerI=-1;
-  const cloth=typeof RAIL!=='undefined'&&RAIL&&RAIL.draw(x,dt,now,h/VH);
+  const cloth=typeof RAIL!=='undefined'&&RAIL&&RAIL.draw(x,dt,now,1);
   slots.forEach((d,i)=>{ const dd=Math.abs(d._c-c)/SW; if(dd<best){best=dd;centerI=i;}
     if(cloth||dd>2.6) return;
     const k=Math.max(0,1-dd), s=.84+.2*k, b=.58+.42*k;
@@ -103,24 +95,24 @@ function frame(now){
 requestAnimationFrame(frame);
 addEventListener('wheel',()=>{ pend=-1; },{passive:true});   // scrolling on changes your mind
 // a resize keeps you in front of the same look
-addEventListener('resize',()=>{ const i=wearing!==null?wearing:centerI, on=i>=0&&cur>VH&&Math.abs(slots[i]._c-railX(cur)-VW/2)<slots[0].offsetWidth*.5, part=range?railX(cur)/range:0, past=cur>VH; layout();
-  if(past){ cur=on?yFor(i):yOf(part*range); scrollTo(0,cur); } });
+addEventListener('resize',()=>{ const i=wearing!==null?wearing:centerI, on=i>=0&&Math.abs(slots[i]._c-railX(cur)-VW/2)<slots[0].offsetWidth*.5, part=range?railX(cur)/range:0; layout();
+  cur=on?yFor(i):yOf(part*range); scrollTo(0,cur); });
 
 // settle gently onto the nearest look when the scrolling stops
 let idleT=0;
 addEventListener('scroll',()=>{ clearTimeout(idleT); idleT=setTimeout(snap,220); },{passive:true});
 function yFor(i){ return yOf(slots[i]._c-VW/2); }
-function snap(){ if(document.body.classList.contains('locked')||cur<VH) return; const SW=slots[0].offsetWidth, c=railX(scrollY)+VW/2;
+function snap(){ if(document.body.classList.contains('locked')) return; const SW=slots[0].offsetWidth, c=railX(scrollY)+VW/2;
   let bi=-1,bd=1e9; slots.forEach((d,i)=>{ const dd=Math.abs(d._c-c); if(dd<bd){bd=dd;bi=i;} });
   if(bi>=0 && bd<SW*.55 && bd>2) scrollTo({top:yFor(bi),behavior:'smooth'}); }
 // horizontal trackpad gestures move the rail too
 addEventListener('wheel',ev=>{ if(Math.abs(ev.deltaX)>Math.abs(ev.deltaY)&&!document.body.classList.contains('locked')) scrollBy(0,ev.deltaX); },{passive:true});
 addEventListener('keydown',ev=>{ if(document.body.classList.contains('locked')) { if(wearing!==null){ if(ev.key==='Escape') closeMirror(); if(ev.key==='ArrowRight') wearNext(1); if(ev.key==='ArrowLeft') wearNext(-1); } return; }
   if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ ev.preventDefault(); step(ev.key==='ArrowRight'?1:-1); }
-  if(ev.key==='Enter'&&document.activeElement===document.body&&centerI>=0&&cur>VH&&Math.abs(slots[centerI]._c-railX(cur)-VW/2)<slots[0].offsetWidth*.3){ ev.preventDefault(); wear(centerI); }
+  if(ev.key==='Enter'&&document.activeElement===document.body&&centerI>=0&&Math.abs(slots[centerI]._c-railX(cur)-VW/2)<slots[0].offsetWidth*.3){ ev.preventDefault(); wear(centerI); }
   if(ev.key==='Escape') pend=-1; });
 let aim=-1, aimT=0;                    // quick presses add up instead of getting lost
-function step(dir){ pend=-1; if(scrollY<VH*.9){ if(dir>0) scrollTo({top:VH,behavior:'smooth'}); return; }
+function step(dir){ pend=-1;
   const now=performance.now(), c=railX(scrollY)+VW/2; let i=now-aimT<900&&aim>=0?aim+dir:(Math.abs(slots[centerI]._c-c)<4||dir*(slots[centerI]._c-c)<0?centerI+dir:centerI);
   aimT=now; if(i>=slots.length){ aim=-1; scrollTo({top:yOf(range),behavior:'smooth'}); return; } aim=Math.max(i,0); scrollTo({top:yFor(aim),behavior:'smooth'}); }
 
