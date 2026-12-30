@@ -215,3 +215,44 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .card.cut .b{transform:translate(2.5%,1%) rotate(3deg)}
 .poster .pz[data-k="plane"]{will-change:transform;z-index:2}
 
+
+/* ---------- the things that hang in every era (things.js) ---------- */
+.poster .hz{position:absolute;z-index:2;transform-origin:calc(var(--px)*100%) 0;pointer-events:auto;will-change:transform}
+.poster .hz img{display:block;height:100%;width:auto;filter:drop-shadow(0 .6vh .5vh rgba(20,10,20,.16));user-select:none}
+.poster .hz.flap img{transform-origin:50% 0;animation:flap .9s ease-out}
+@keyframes flap{20%{transform:skewY(2.5deg) scaleY(.98)}45%{transform:skewY(-2deg)}70%{transform:skewY(1deg)}100%{transform:none}}
+.poster .hz.ringing img{transform-origin:50% 0;animation:ringing .85s linear}
+@keyframes ringing{0%,100%{transform:none}10%,30%,50%,70%{transform:rotate(1.6deg) translateY(-.4%)}20%,40%,60%,80%{transform:rotate(-1.6deg) translateY(.6%)}}
+.poster .hz[data-k="e4b"] img{transform-origin:50% 2%;animation:mobile 9s ease-in-out infinite}
+/* the scissors are three pieces: the handles stay, the two blades close around the pivot */
+.poster .hz.scissors{aspect-ratio:619/900}
+.poster .hz.scissors > img{position:absolute;inset:0;height:100%;width:100%;transform-origin:44.8% 58.6%;transition:transform .14s cubic-bezier(.5,0,.6,1)}
+.poster .hz.scissors .hd{clip-path:polygon(0 0,100% 0,100% 58.6%,0 58.6%)}
+.poster .hz.scissors .b1{clip-path:polygon(0 58.6%,44.8% 58.6%,11.8% 100%,0 100%)}
+.poster .hz.scissors .b2{clip-path:polygon(44.8% 58.6%,100% 58.6%,100% 100%,11.8% 100%)}
+.poster .hz.snip .b1{transform:rotate(-16deg)}
+.poster .hz.snip .b2{transform:rotate(16deg)}
+.poster .hz .card{position:absolute;left:27.8%;top:80%;width:4.7vh;height:3vh;transform:translate(-50%,-50%) rotate(-6deg)}
+.poster .hz .card img{position:absolute;inset:0;width:100%;height:100%;filter:none;transition:transform 1.2s cubic-bezier(.55,0,.9,.6),opacity .5s .9s}
+.poster .hz .card .l{clip-path:polygon(0 0,52% 0,46% 100%,0 100%)}
+.poster .hz .card .r{clip-path:polygon(52% 0,100% 0,100% 100%,46% 100%)}
+.poster .hz.fall .card .l{transform:translate(-40%,1800%) rotate(-160deg);opacity:0}
+.poster .hz.fall .card .r{transform:translate(50%,1800%) rotate(210deg);opacity:0}
+.poster .hz.back .card img{transition:none;opacity:0}
+/* coffee */
+.poster .drop{position:absolute;left:0;top:0;width:.45vh;height:.7vh;margin:-.35vh 0 0 -.22vh;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#3a2214;z-index:4;pointer-events:none}
+.poster .stain{position:absolute;top:95.3vh;height:1.1vh;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(58,34,20,.85),rgba(58,34,20,.5) 60%,rgba(58,34,20,0) 72%);z-index:1;pointer-events:none;transition:width .25s,opacity 2.5s}
+.poster .stain.dry{opacity:0}
+/* the tape of the answering machine */
+.poster svg.tape{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:3;pointer-events:none}
+.poster svg.tape path{fill:none;stroke:#4a2c19;stroke-width:.32vh;stroke-linecap:round;filter:drop-shadow(0 .3vh .3vh rgba(0,0,0,.18))}
+.poster i.led{position:absolute;left:-.35vh;top:-.35vh;width:.7vh;height:.7vh;border-radius:50%;background:#7a1a12;z-index:4;pointer-events:none}
+.poster i.led.on{background:#ff3b2a;box-shadow:0 0 6px 2px rgba(255,60,40,.9);animation:led .4s steps(1) infinite}
+/* the thing on the floor of every era */
+.floor{position:absolute;bottom:1.5vh;z-index:1;pointer-events:auto}
+.floor img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1vh 1vh rgba(20,10,20,.22));transform-origin:50% 100%}
+.floor.wob img{animation:wob .9s ease-out}
+@keyframes wob{15%{transform:scale(1.03,.96)}35%{transform:scale(.98,1.03) skewX(1.5deg)}60%{transform:scale(1.01,.99) skewX(-1deg)}100%{transform:none}}
+.floor[data-k="pram"] img{animation:rock 3.6s ease-in-out infinite}
+img.plane{position:absolute;left:0;top:0;z-index:4;pointer-events:none;opacity:0;will-change:transform;filter:drop-shadow(0 1.2vh 1vh rgba(0,0,0,.25))}
+@media (max-aspect-ratio:1/1){ .poster .hz,.floor,img.plane,.poster svg.tape{display:none} }

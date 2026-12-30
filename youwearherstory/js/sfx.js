@@ -32,6 +32,13 @@ const SFX=(()=>{
     away(){ burst({f:260,to:900,q:.6,len:.5,rise:.2,v:.09}); },
     swap(){ burst({f:3800,to:1300,q:.7,len:.28,rise:.07,v:.045}); },
     snip(){ burst({f:3600,to:2100,q:1.6,len:.07,v:.16}); burst({f:4300,to:2500,q:1.8,len:.06,v:.26,at:.13}); },
+    // a bell rings twice, like an office phone
+    ring(){ if(!ok()) return; [0,.42].forEach(o=>{ for(let i=0;i<9;i++){ const t=A.currentTime+o+i*.035; [1180,1420].forEach((f,j)=>{ const s=A.createOscillator(), g=A.createGain(); s.type='triangle'; s.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.035,t+.004); g.gain.exponentialRampToValueAtTime(.0001,t+.06); s.connect(g); g.connect(out); s.start(t); s.stop(t+.07); }); } }); },
+    // the answering machine beeps
+    beep(){ if(!ok()) return; const t=A.currentTime, s=A.createOscillator(), g=A.createGain(); s.type='sine'; s.frequency.value=1000; g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.06,t+.01); g.gain.setValueAtTime(.06,t+.42); g.gain.exponentialRampToValueAtTime(.0001,t+.48); s.connect(g); g.connect(out); s.start(t); s.stop(t+.5); },
+    // coffee pouring out
+    pour(){ burst({type:'lowpass',f:900,to:500,q:.8,len:1.1,rise:.15,v:.07}); for(let i=0;i<7;i++) burst({f:1800+Math.random()*900,q:6,len:.05,v:.05,at:.15+i*.12}); },
     lamp(){ burst({f:2300,q:2.4,len:.02,v:.4}); burst({f:1250,q:2,len:.045,v:.28,at:.012}); }
   };
 })();

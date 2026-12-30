@@ -1,7 +1,7 @@
 /* a photograph for the place behind you in the mirror, one per era: 'assets/scenes/1.webp' … ; empty = your own room */
 const SCENES=[1,2,3,4,5].map(n=>`assets/scenes/${n}.webp`);   // the coffee house, the styling room, the office, Ross’s place, the purple apartment
 /* where each kind of picture lives */
-const VER='1798478667';
+const VER='1798570000';
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;
 const $=id=>document.getElementById(id);
@@ -107,21 +107,25 @@ const LOOKS=[
  ['56',4,[['קרדיגן כחול',ZA,'blue cardigan',.15,'l'],['מיני שחורה',HM,'mini skirt',.45,'r'],['מגפי קרוקו',BL,'croc boots',.9,'l']]]
 ];
 
-/* what is in the opening of every era: [image, left vw, top vh, width vh, rotate, on a phone: [left vw, top vh, width vw]] */
-const EAR=[
- [['e1a',41,37,48,0],['e1b',20.5,29,12,24],['tray',55.5,2.5,17,0,[2,55,31]],['guitar',90.5,45,16,7,[75,47,18]]],
- [['e2a',4.5,27,31,-4,[2,27,30]],['resume',36,25,14,7],['e2b',51,37,16,5],['tape',31,57,29,3,[2,57,31]],['box',86,64,22,0,[68,52,30]]],
- [['e3a',4.5,26,32,-3,[2,27,29]],['plate',41,3.5,19,-3],['phone',27.5,44,24,0,[1,53,31]],['e3b',49.5,29,13.5,7,[74,24,20]],['trifle',86.5,54,21,0,[70,49,28]]],
- [['e4b',4.5,19.7,19,0],['e4a',30,49,26,8,[2,55,29]],['pram',49,29,30,0,[65,46,34]]],
- [['e5a',5,33,28,-5,[2,27,30]],['plane',26,22.5,25,0,[68,25,26]],['e5b',44,40,22,8,[2,54,29]],['case',83.5,47,25,0,[71,43,27]]]];
+/* what hangs from the rod in the opening of every era, each at its real size next to Rachel (about .55vh for every cm)
+   [picture, centre vw, height vh, how it hangs, where it holds on (share of the width), what it does when you touch it]
+   how: 'hook' sits over the rod, 'drape' lies over it (r = where the rod crosses the picture) */
+const HANG=[
+ [['h-pad',22.5,13.3,'hook',.5,'flutter'],['h-scissors',29,14,'hook',.46,'cut'],['h-mug',44,8.9,'hook',.14,'spill'],['h-cookies',51,17,'hook',.5,'swing']],
+ [['h-newspaper',8,20,'drape',.5,'drape',.026],['h-resume',18,19,'hook',.5,'flutter'],['h-tape',35,33,'drape',.5,'drape',.037],['e2b',43,26,'hook',.5,'swing'],['h-garment',55.5,66,'hook',.62,'swing']],
+ [['h-sketches',15,19.4,'hook',.5,'flutter'],['h-phone',31,44,'hook',.25,'ring'],['e3b',38,22,'hook',.5,'swing'],['h-nameplate',48,15.4,'hook',.5,'swing']],
+ [['h-blanket',10,26,'drape',.5,'drape',.056],['h-booties',17,12,'hook',.5,'kick'],['e4b',37,27,'hook',.5,'turn'],['h-pumps',45,17,'hook',.55,'swing']],
+ [['h-pass',9,6.2,'hook',.5,'flutter'],['h-machine',22,15.7,'hook',.09,'tape'],['h-suitcase',40,40,'hook',.5,'heavy']]];
+/* one thing stands on the floor of every era, just after Rachel: [picture, height vh, width / height] ; the plane flies in and lands */
+const FLOOR=[['sofa',47,1.645],['h-box',27,1.174],['h-trifle',13,1.074],['pram',55,.84],['plane',8,2.03]];
 /* what hangs on the rod, with the same swing as the clothes: [picture, era, height vh, settings, on a phone: [centre vw, height vh]]
    at: its place in the opening, in vw; after: on the rail itself, after that look. flex = how much it bends, soft = how lazily, flutter */
 const THINGS=[
  ['apron',0,36,{at:11,flex:.9},[15,24]],
  ['veil',0,47,{at:36,flex:1.5,soft:.42,flutter:3.2},[86,23]],
  ['tag',1,33,{at:27.5,flex:.12,soft:.8},[85,24]],
- ['sweater',3,33,{at:24,flex:.9},[16,24]],
- ['body',3,20,{at:40,flex:.7,soft:1.6},[85,15]],
+ ['sweater',3,33,{at:26.5,flex:.9},[16,24]],
+ ['body',3,20,{at:53.5,flex:.7,soft:1.6},[85,15]],
  ...[18.5,23.5,15.5,26,20.5,17].map((h,i)=>['key'+(i+1),4,h,{after:10,room:.17,pad:i?0:.45,flex:0,soft:1.25+i*.12,ring:1}])
 ];
 // where the hanger body starts under its hook, as a share of the picture height

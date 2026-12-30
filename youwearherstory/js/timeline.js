@@ -5,7 +5,7 @@ ERAS.forEach((e,ei)=>{
   const p=document.createElement('div'); p.className='poster'+([1,3,4].includes(ei)?' dark':'');
   const [sm,bg,tl,tt]=PT[ei], H=HER[ei];
   p.innerHTML=`<div class="nm" style="left:${tl}vw;top:${tt}vh"><span class="the">${sm}</span>${bg}</div>`+
-    EAR[ei].map(([k,l,t,w,r,p])=>`<div class="pz${p?' p':''}" data-k="${k}" style="left:${l}vw;top:${t}vh;width:${w}vh;transform:rotate(${r}deg)${p?`;--l:${p[0]}vw;--t:${p[1]}vh;--w:${p[2]}vw`:''}"><img src="${prop(k)}?v=${VER}" alt="" draggable="false"></div>`).join('')+
+    HANG[ei].map(([k,l,h,how,px,act,r])=>`<div class="hz" data-k="${k}" data-do="${act}" style="left:${l}vw;top:${how==='drape'?(20.65-r*h).toFixed(2):19.9}vh;height:${h}vh;--px:${px}"><img src="${prop(k)}?v=${VER}" alt="" draggable="false"></div>`).join('')+
     (H?`<img class="her" src="assets/rachel/${H[0]}.webp?v=${VER}" alt="Rachel" style="left:${H[1]}vw;top:${H[2]}vh;height:${H[3]}vh">`:'');
   track.appendChild(p); posters.push(p);
   SLOTS.filter(s=>s.era===ei).forEach(s=>{
@@ -19,6 +19,8 @@ ERAS.forEach((e,ei)=>{
     if(im.complete && im.naturalWidth) d.classList.add('ready');
   });
 });
+// one thing stands on the floor of every era, after Rachel
+const floors=FLOOR.map(([k,h,ar],ei)=>{ const d=document.createElement('div'); d.className='floor'; d.dataset.k=k; d.style.height=h+'vh'; d.innerHTML=`<img src="${prop(k)}?v=${VER}" alt="" draggable="false">`; track.appendChild(d); return Object.assign(d,{_ar:ar,_h:h}); });
 // the things that hang on the rod
 const things=THINGS.map(([k,era,h,o,ph])=>{ const d=document.createElement('div'); d.className='hang th-'+k; d.innerHTML=`<img src="${prop(k)}?v=${VER}" alt="" decoding="async" draggable="false">`; track.appendChild(d); return Object.assign(d,{_t:{k,era,h,o,ph}}); });
 // the rail ends with an empty hanger: the next look is yours
@@ -27,7 +29,6 @@ end.innerHTML=`<div class="nm"><span class="the">The One Where You</span>Take It
   <div class="yours"><img src="assets/hanger-empty.webp?v=${VER}" alt="An empty hanger" draggable="false"></div>
   <div class="links"><a class="btn" href="story.html">The story</a></div>`;
 track.appendChild(end);
-
 /* ---------- layout along the timeline ---------- */
 const PACE=1.35;                       // how far the rail travels for every pixel of scrolling
 let tall=false;                         // a phone held upright
@@ -38,6 +39,9 @@ function layout(){
   ERAS.forEach((e,ei)=>{
     const p=posters[ei]; p.style.left=x+'px'; p.style.width=VW+'px';
     const ps=x; x+=PW+SW*.5;
+    // the floor thing: a little after Rachel, half of it still outside the screen
+    const F=floors[ei], fw=VH*F._h/100*F._ar, fl=ei===4?ps+VW*1.06:Math.max(ps+VW*.93,ps+VW-fw/2); F.style.left=fl+'px'; F.style.width=fw+'px'; F._c=fl+fw/2;
+    if(ei<4) x=Math.max(x,fl+fw+SW*.62);
     things.forEach(d=>{ const {era,h,o,ph}=d._t; if(era!==ei) return; d._h=tall&&ph?ph[1]:h; d.firstChild.style.height=d._h+'vh'; if(o.at===undefined) return; d._c=ps+(tall&&ph?ph[0]:o.at)*VW/100; const w=VH*d._h/100*.7; d.style.left=(d._c-w/2)+'px'; d.style.width=w+'px'; });
     const mine=slots.filter((d,i)=>SLOTS[i].era===ei);
     let first=null,last=null;
