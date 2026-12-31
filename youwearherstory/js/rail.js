@@ -38,7 +38,7 @@ const RAIL=(()=>{
       vec2 dir=q/(length(q)+.02);
       float fold=clamp(dot(gr,-dir)*2.6,-.38,.38)*wide;                // folds catch light from where the cursor is
       float dent=dot(q,vec2(.62,.78))/.11*near;                        // the fabric gives way
-      c.rgb*=1.+H*(fold*.55-dent*.09+wide*.06); c.rgb*=1.-H*sh*.07; c.rgb=min(c.rgb,vec3(c.a)); }
+      c.rgb*=1.+H*(fold*.55-dent*.09+wide*.06); c.rgb*=1.-H*sh*.2; c.rgb=min(c.rgb,vec3(c.a)); }
     o=c*K; }`;
   const sh=(ty,s)=>{ const x=g.createShader(ty); g.shaderSource(x,s); g.compileShader(x); if(!g.getShaderParameter(x,g.COMPILE_STATUS)) console.warn(g.getShaderInfoLog(x)); return x; };
   const pr=g.createProgram(); g.attachShader(pr,sh(g.VERTEX_SHADER,VS)); g.attachShader(pr,sh(g.FRAGMENT_SHADER,FS)); g.bindAttribLocation(pr,0,'p'); g.linkProgram(pr); if(!g.getProgramParameter(pr,g.LINK_STATUS)) return null; g.useProgram(pr);
@@ -54,7 +54,7 @@ const RAIL=(()=>{
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const fabric=L=>{ const s=L[2].slice(0,2).map(x=>x[2]).join(' '); return /leather|suede/.test(s)?'leather':/denim|jeans|overalls|corduroy/.test(s)?'denim':/satin|slip|silk|velvet|lace/.test(s)?'silk':/knit|sweater|cardigan|turtleneck|wool/.test(s)?'knit':'cotton'; };
   const mk=(d,i,o)=>Object.assign({d,i,im:d.querySelector('img'),tex:null,a:[0,0,0],w:[0,0,0],lag:0,lw:0,h:0,mx:.5,my:.4,dx:0,dy:0,k:.88+((i*37)%25)/100,al:1,flex:1,soft:1,flutter:1,lazy:0},o);
-  const N=slots.map((d,i)=>{ const L=SLOTS[i].look; return mk(d,i,{mat:fabric(L),hv:62/(1-HG[L[0]]),hg:HG[L[0]]}); }); things.forEach(d=>N.push(mk(d,N.length,{mat:d._t.k==='veil'?'silk':d._t.k==='sweater'||d._t.k==='body'?'knit':'cotton',hg:{sweater:.089,body:.143}[d._t.k]||0,...d._t.o})));
+  const N=slots.map((d,i)=>{ const L=SLOTS[i].look; return mk(d,i,{mat:fabric(L),hv:62/(1-HG[L[0]]),hg:HG[L[0]]}); }); things.forEach(d=>N.push(mk(d,N.length,{mat:d._t.k==='veil'?'silk':d._t.k==='sweater'||d._t.k==='body'?'knit':'cotton',hg:{sweater:.089,body:.143,hanger:.327}[d._t.k]||0,...d._t.o})));
   /* every hanger gets the same wire hook, drawn to the size of the rod: it goes up in front of it, over the top, and down behind it */
   const WIRE=.36, NECK=.02;
   function hooked(n){ const im=n.im, w=im.naturalWidth, h=im.naturalHeight, c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(im,0,0);
@@ -116,7 +116,7 @@ const RAIL=(()=>{
       const ry=c.height; g.uniform4f(U.J,ry-VH*.2*dpr+.5,ry-VH*.213*dpr-.5,n.hg||0,(n.stem||0)-.004);
       g.uniform1f(U.F,fl); g.uniform1f(U.B,blur); g.uniform1f(U.H,n.h); g.uniform1f(U.K,n.al); g.uniform1f(U.L,.58+.42*n.lit); g.uniform1f(U.Z,.75+.25*n.lit);
       // its shadow on the wall leans away from the cursor
-      g.uniform1f(U.W,(.15+.09*n.lit+.01*n.h)); g.uniform2f(U.O,VH*(.008+kx*.06),VH*(.011+.008*n.h));   g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0);   // a soft, light shadow
+      g.uniform1f(U.W,(.15+.09*n.lit+.07*n.h)); g.uniform2f(U.O,VH*(.008+kx*.06),VH*(.011+.012*n.h));   g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0);   // a soft, light shadow
       g.uniform1f(U.W,0); g.uniform2f(U.O,0,0); g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0); });
     return true;
   }

@@ -1,7 +1,7 @@
 /* a photograph for the place behind you in the mirror, one per era: 'assets/scenes/1.webp' … ; empty = your own room */
 const SCENES=[1,2,3,4,5].map(n=>`assets/scenes/${n}.webp`);   // the coffee house, the styling room, the office, Ross’s place, the purple apartment
 /* where each kind of picture lives */
-const VER='1798729753';
+const VER='1798731946';
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;
 const $=id=>document.getElementById(id);
@@ -111,21 +111,31 @@ const LOOKS=[
    [picture, centre vw, height vh, how it hangs, where it holds on (share of the width), what it does when you touch it]
    how: 'hook' sits over the rod, 'drape' lies over it (r = where the rod crosses the picture) */
 const HANG=[
- [['h-mug',22.5,8.8,'drape',.502,'spill',.1088],['h-scissors',28.5,14,'hook',.46,'cut'],['h-cookies',41,17,'hook',.5,'swing']],
- [['h-newspaper',9,20,'drape',.5,'drape',.026],['h-resume',19.5,19,'hook',.5,'flutter'],['e2b',33,27.9,'drape',.521,'swing',.0359],['h-garment',57.5,57.1,'drape',.46,'swing',.0178]],
- [['h-sketches',15,19.4,'hook',.5,'flutter'],['h-phone',34,44,'hook',.25,'ring'],['h-nameplate',48,15.4,'hook',.5,'swing']],
- [['h-blanket',10,26,'drape',.5,'drape',.056],['h-booties',17,12,'hook',.5,'kick'],['e4b',30,27,'hook',.5,'turn']],
- [['h-pass',7.4,6.2,'hook',.5,'flutter'],['h-beret',15.2,20,'drape',.492,'swing',.0473],['h-machine',21.6,15.7,'hook',.09,'tape'],['h-suitcase',41,32.3,'drape',.501,'heavy',.0335],['h-scarf',58.2,27,'drape',.5,'drape',.0291]]];
+ [['h-mug',21.5,8.8,'drape',.502,'spill',.1088],['pad-l',28.8,25,'hook',.537,'flutter'],['h-scissors',36,14,'hook',.46,'cut'],['h-cookies',45.5,17,'hook',.5,'swing']],
+ [['h-newspaper',10,22,'drape',.5,'drape',.0527],['tag-l',20.5,33,'hook',.498,'turn'],['h-resume',29.5,19,'hook',.5,'flutter'],['e2b',39,27,'drape',.524,'swing',.0548],['h-garment',52,57.1,'drape',.46,'swing',.0178]],
+ [['sk-line',14.5,19.4,'hook',.5,'sheets'],['tape-l',30.5,38,'drape',.55,'drape',.03],['h-phone',38.5,44,'hook',.25,'ring'],['h-nameplate',48,15.4,'hook',.5,'plate'],['e3b',57.5,22,'drape',.34,'swing',.028]],
+ [['h-blanket',11,26,'drape',.5,'slip',.075],['e4b',23.8,27,'hook',.5,'turn'],['h-booties',48.8,14,'hook',.5,'kick']],
+ [['h-beret',9,20,'drape',.492,'swing',.0473],['camera',19.5,33,'drape',.5,'swing',.0366],['h-scarf',32,32,'drape',.5,'drape',.0245],['h-pass',46.5,6.2,'hook',.5,'hand']]];
 /* the rod is not the same rod in every era: café wood, store chrome, Ralph Lauren brass, a painted nursery rail, black steel */
 const ROD=[['#9a6a48','#5e3a22','#2e1a0e'],['#ffffff','#c3c9cf','#5f666e'],['#f3d27a','#e2b33c','#a87b1c'],['#ffffff','#efe5df','#b5a39c'],['#6a6a6e','#26262a','#050505']];
-/* one thing stands on the floor of every era, just after Rachel: [picture, height vh, width / height] ; the plane flies in and lands */
-const FLOOR=[['sofa',47,1.645],['h-box',27,1.174],['h-trifle',13,1.074],['pram',55,.84],['plane',8,2.03]];
+/* one thing stands on the floor of every era, just after Rachel: [picture, height vh, width / height, its own left in vw] */
+const FLOOR=[['sofa',47,1.645],['h-box',27,1.174],['table',50,.597],['horse',42,1.201],['suit',29,1.29,82]];
+/* and something of the era comes in among the clothes: [picture, era, height vh, width / height, after which look, how much of the rail it takes, how it comes] */
+const MID=[
+ ['guitar',0,58,.358,1,.8,'stand'],['umbrella',0,44,1.063,4,1.55,'float'],
+ ['bag',1,27,.5615,3,.75,'tumble'],
+ ['form',2,82,.271,2,.8,'stand'],['sk-2',2,25,0.580,5,.8,'leaf'],
+ ['pram',3,55,.84,3,1.4,'roll'],
+ ['plane',4,8,2.03,2,.8,'fly']];
 /* what hangs on the rod, with the same swing as the clothes: [picture, era, height vh, settings, on a phone: [centre vw, height vh]]
    at: its place in the opening, in vw; after: on the rail itself, after that look. flex = how much it bends, soft = how lazily, flutter */
 const THINGS=[
- ['veil',0,47,{at:12,flex:1.5,soft:.42,flutter:3.2},[86,23]],
- ['body',3,20,{at:42,flex:.7,soft:1.6},[85,15]],
- ...[12,16.5,9.5,18.5,14,10.8].map((h,i)=>['key'+(i+1),4,h,{after:10,room:.17,pad:i?0:.45,flex:0,soft:1.25+i*.12,ring:1}])
+ ['apron',0,43,{at:10.4,flex:.8,soft:1},[14,24]],
+ ['veil',0,48,{at:59.5,flex:1.5,soft:.42,flutter:3.2},[86,23]],
+ ['sweater',3,36,{at:38.2,flex:.8,soft:1},[14,24]],
+ ['body',3,20,{at:56.8,flex:.7,soft:1.6},[85,15]],
+ ...[12,16.5,9.5,18.5,14,10.8].map((h,i)=>['key'+(i+1),4,h,{after:10,room:.17,pad:i?0:.45,flex:0,soft:1.25+i*.12,ring:1}]),
+ ['hanger',4,15,{at:74,end:1,flex:0,soft:1.5},[70,8]]
 ];
 // where the hanger body starts under its hook, as a share of the picture height
 const HG={"01": 0.051, "02": 0.0516, "03": 0.0516, "04": 0.0573, "05": 0.0499, "06": 0.0423, "07": 0.0529, "08": 0.0536, "09": 0.0463, "10": 0.0496, "11": 0.052, "12": 0.0498, "13": 0.0481, "14": 0.0473, "15": 0.0486, "16": 0.0497, "17": 0.0451, "18": 0.0434, "19": 0.0514, "20": 0.0481, "21": 0.0551, "22": 0.0524, "23": 0.0501, "24": 0.0513, "25": 0.0491, "26": 0.0484, "27": 0.0488, "28": 0.048, "29": 0.0491, "30": 0.0514, "31": 0.0497, "32": 0.052, "33": 0.0479, "34": 0.0508, "35": 0.0506, "36": 0.0551, "37": 0.0515, "38": 0.0479, "39": 0.0518, "40": 0.053, "41": 0.0539, "43": 0.0492, "44": 0.0517, "45": 0.0518, "46": 0.0497, "47": 0.0437, "48": 0.0435, "49": 0.0475, "50": 0.0534, "52": 0.0515, "53": 0.0481, "54": 0.0492, "55": 0.0499, "56": 0.0543, "57": 0.0532, "58": 0.054, "59": 0.0505, "61": 0.0478, "62": 0.0535};

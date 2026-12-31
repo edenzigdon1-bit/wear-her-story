@@ -37,6 +37,10 @@ const SFX=(()=>{
       g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.035,t+.004); g.gain.exponentialRampToValueAtTime(.0001,t+.06); s.connect(g); g.connect(out); s.start(t); s.stop(t+.07); }); } }); },
     // the answering machine beeps
     beep(){ if(!ok()) return; const t=A.currentTime, s=A.createOscillator(), g=A.createGain(); s.type='sine'; s.frequency.value=1000; g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.06,t+.01); g.gain.setValueAtTime(.06,t+.42); g.gain.exponentialRampToValueAtTime(.0001,t+.48); s.connect(g); g.connect(out); s.start(t); s.stop(t+.5); },
+    // six strings under a thumb
+    strum(){ if(!ok()) return; [82.4,110,146.8,196,246.9,329.6].forEach((f,i)=>{ const t=A.currentTime+i*.035; [1,2,3].forEach(k=>{ const s=A.createOscillator(), g=A.createGain(); s.type=k===1?'triangle':'sine'; s.frequency.value=f*k*(1+k*.0006); g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.05/(k*k),t+.006); g.gain.exponentialRampToValueAtTime(.0001,t+1.9/k); s.connect(g); g.connect(out); s.start(t); s.stop(t+2); }); }); },
+    paper(){ burst({f:3400,to:1900,q:.7,len:.2,rise:.05,v:.05}); burst({f:4200,q:.9,len:.09,v:.04,at:.14}); },
+    thud(){ burst({type:'lowpass',f:190,q:1,len:.18,v:.4}); burst({f:900,q:1,len:.06,v:.05}); },
     // coffee pouring out
     pour(){ burst({type:'lowpass',f:900,to:500,q:.8,len:1.1,rise:.15,v:.07}); for(let i=0;i<7;i++) burst({f:1800+Math.random()*900,q:6,len:.05,v:.05,at:.15+i*.12}); },
     lamp(){ burst({f:2300,q:2.4,len:.02,v:.4}); burst({f:1250,q:2,len:.045,v:.28,at:.012}); }

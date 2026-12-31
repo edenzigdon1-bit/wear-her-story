@@ -20,13 +20,15 @@ ERAS.forEach((e,ei)=>{
   });
 });
 // one thing stands on the floor of every era, after Rachel
-const floors=FLOOR.map(([k,h,ar],ei)=>{ const d=document.createElement('div'); d.className='floor'; d.dataset.k=k; d.style.height=h+'vh'; d.innerHTML=`<img src="${prop(k)}?v=${VER}" alt="" draggable="false">`; track.appendChild(d); return Object.assign(d,{_ar:ar,_h:h}); });
+const floors=FLOOR.map(([k,h,ar,at],ei)=>{ const d=document.createElement('div'); d.className='floor'; d.dataset.k=k; d.style.height=h+'vh'; d.innerHTML=`<img src="${prop(k)}?v=${VER}" alt="" draggable="false">`; track.appendChild(d); return Object.assign(d,{_ar:ar,_h:h,_at:at}); });
+floors[2].insertAdjacentHTML('beforeend',`<img class="trifle" src="${prop('trifle')}?v=${VER}" alt="" draggable="false">`);
+// something of the era among the clothes: it stands there, or it comes in by itself (things.js)
+const mids=MID.map(([k,era,h,ar,after,room,kind])=>{ const d=document.createElement('div'); d.className='floor mid'; d.dataset.k=k; d.style.height=h+'vh'; d.innerHTML=`<img src="${prop(k)}?v=${VER}" alt="" draggable="false">`; track.appendChild(d); return Object.assign(d,{_ar:ar,_h:h,_m:{era,after,room,kind}}); });
 // the things that hang on the rod
 const things=THINGS.map(([k,era,h,o,ph])=>{ const d=document.createElement('div'); d.className='hang th-'+k; d.innerHTML=`<img src="${prop(k)}?v=${VER}" alt="" decoding="async" draggable="false">`; track.appendChild(d); return Object.assign(d,{_t:{k,era,h,o,ph}}); });
 // the rail ends with an empty hanger: the next look is yours
 const end=document.createElement('div'); end.className='poster end';
 end.innerHTML=`<div class="nm"><span class="the">The One Where You</span>Take It<br>From Here</div>
-  <div class="yours"><img src="assets/hanger-empty.webp?v=${VER}" alt="An empty hanger" draggable="false"></div>
   <div class="links"><a class="btn" href="story.html">The story</a></div>`;
 track.appendChild(end);
 /* ---------- layout along the timeline ---------- */
@@ -40,18 +42,20 @@ function layout(){
     const p=posters[ei]; p.style.left=x+'px'; p.style.width=VW+'px';
     const ps=x; x+=PW+SW*.5;
     // the floor thing: a little after Rachel, half of it still outside the screen
-    const F=floors[ei], fw=VH*F._h/100*F._ar, fl=ei===4?ps+VW*1.06:Math.max(ps+VW*.93,ps+VW-fw/2); F.style.left=fl+'px'; F.style.width=fw+'px'; F._c=fl+fw/2;
-    if(ei<4) x=Math.max(x,fl+fw+SW*.62);
-    things.forEach(d=>{ const {era,h,o,ph}=d._t; if(era!==ei) return; d._h=tall&&ph?ph[1]:h; d.firstChild.style.height=d._h+'vh'; if(o.at===undefined) return; d._c=ps+(tall&&ph?ph[0]:o.at)*VW/100; const w=VH*d._h/100*.7; d.style.left=(d._c-w/2)+'px'; d.style.width=w+'px'; });
+    const F=floors[ei], fw=VH*F._h/100*F._ar, fl=F._at?ps+VW*F._at/100:Math.max(ps+VW*.93,ps+VW-fw/2); F.style.left=fl+'px'; F.style.width=fw+'px'; F._c=fl+fw/2;
+    x=Math.max(x,fl+fw+SW*.62);
+    things.forEach(d=>{ const {era,h,o,ph}=d._t; if(era!==ei) return; d._h=tall&&ph?ph[1]:h; d.firstChild.style.height=d._h+'vh'; if(o.at===undefined||o.end) return; d._c=ps+(tall&&ph?ph[0]:o.at)*VW/100; const w=VH*d._h/100*.7; d.style.left=(d._c-w/2)+'px'; d.style.width=w+'px'; });
     const mine=slots.filter((d,i)=>SLOTS[i].era===ei);
     let first=null,last=null;
     // looks share the rod, and the keys come after the last one
     let half=SW/2; x-=half; const put=(d,w)=>{ x+=w/2; d.style.left=(x-w/2)+'px'; d.style.width=w+'px'; d._c=x; if(first===null) first=x; last=x; x+=w/2; }, extra=n=>things.forEach(d=>{ if(d._t.era===ei&&d._t.o.after===n){ x+=SW*(d._t.o.pad||0); put(d,SW*d._t.o.room); } });
-    extra(-1); mine.forEach((d,n)=>{ put(d,SW); extra(n); });
+    const mid=n=>mids.forEach(d=>{ const m=d._m; if(tall||m.era!==ei||m.after!==n) return; const w=VH*d._h/100*d._ar; x+=SW*m.room/2; d._c=x; d.style.left=(x-w/2)+'px'; d.style.width=w+'px'; x+=SW*m.room/2; });
+    extra(-1); mine.forEach((d,n)=>{ put(d,SW); extra(n); mid(n); });
     ERA_AT.push({ps,first,last});
     x=last+(ei<ERAS.length-1?GAP:0);
   });
   endX=ERA_AT[ERAS.length-1].last+SW*.75; end.style.left=endX+'px'; end.style.width=VW+'px'; range=endX;
+  things.forEach(d=>{ const o=d._t.o; if(!o.end) return; d._c=endX+(tall?d._t.ph[0]:o.at)*VW/100; const w=VH*d._h/100*1.8; d.style.left=(d._c-w/2)+'px'; d.style.width=w+'px'; });
   track.style.width=(range+VW)+'px';
   $('spacer').style.height=(VH+range/PACE)+'px';
 }
