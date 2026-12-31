@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>נעה · הלוגו והערכים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/noa.css?v=1">
+<style>
+  body{background:var(--brown);color:var(--cream)}
+  .top .mini{width:70px}
+  .top .back{border:1.5px solid var(--cream);color:var(--cream)}
+  .top .back:hover{background:var(--cream)!important;color:var(--ink)}
+  .top.solid{background:rgba(94,65,47,.86)}
+  .stage{min-height:100vh;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:4vw;padding:110px 7vw 60px}
+  .copy .kicker{color:var(--terra)}
+  .copy h1{font-size:clamp(40px,4.4vw,68px);line-height:1.05;margin:14px 0 22px;font-weight:700}
+  .copy .say{font-size:clamp(19px,1.5vw,23px);line-height:1.7;min-height:7.2em;transition:opacity .4s}
+  .copy .say.fade{opacity:0}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;opacity:0;transform:translateY(14px);transition:.8s var(--ease)}
+  .built .chips{opacity:1;transform:none}
+  .chips button{border:1.5px solid rgba(231,214,176,.5);border-radius:40px;padding:11px 22px;font-size:18px;font-weight:600;transition:.3s}
+  .chips button:hover{border-color:var(--cream)}
+  .chips button.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+  .chips .replay{border-style:dashed;font-weight:400;font-size:16px}
+  .eye{position:relative;display:grid;place-items:center}
+  .eye svg{width:min(42vw,640px);overflow:visible}
+  .eye svg *{transform-box:fill-box;transform-origin:center;transition:opacity .6s var(--ease),transform .9s var(--ease),fill .6s}
+  .eye .p{opacity:0}
+  .eye .stroke.show,.eye .bar.show{opacity:.5}
+  .eye .core.show{opacity:1}
+  .eye .stroke:not(.show){transform:translate(-30%,-60%) rotate(-30deg)}
+  .eye .bar:not(.show){transform:translate(60%,20%) rotate(25deg)}
+  .eye .core:not(.show){transform:scale(0)}
+  .eye .pupil{opacity:0;transform:scale(0)}
+  .eye .pupil.show{opacity:1;transform:none}
+  .eye .base{stroke:var(--cream);stroke-width:.35;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset 1.2s var(--ease)}
+  .eye .rings circle{fill:none;stroke:var(--cream);stroke-width:.25;opacity:0;transition:opacity .5s}
+  .eye .label{position:absolute;font-size:15px;letter-spacing:.08em;opacity:0;transition:.5s;white-space:nowrap}
+  /* value focus */
+  .v-shkifut .stroke.show{transform:translate(-6%,-4%)}
+  .v-shkifut .bar.show{transform:translate(6%,4%)}
+  .v-shkifut .core{opacity:.25!important}
+  .v-shutfut .stroke.show,.v-shutfut .bar.show{opacity:.22}
+  .v-shutfut .core{transform:scale(1.06)}
+  .v-karka .stroke.show{opacity:.18}
+  .v-karka .bar.show{opacity:.85}
+  .v-karka .base{stroke-dashoffset:0}
+  .v-nagish .p.show{opacity:.3}
+  .v-nagish .rings circle{opacity:.9}
+  .v-nagish .pupil{transform:scale(1.4)}
+  .versions{padding:16vh 7vw 14vh;background:var(--cream);color:var(--ink)}
+  .versions h2{font-size:clamp(32px,3vw,46px);margin:10px 0 40px}
+  .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .vgrid figure{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;position:relative;overflow:hidden}
+  .vgrid figure>div{width:74%}.vgrid figure>div svg{width:100%;display:block}.vgrid figure>svg{width:52%}
+  .vgrid figcaption{position:absolute;bottom:14px;inset-inline:16px;font-size:14px;opacity:.8}
+  .solid-1 svg path{opacity:1!important}
+  .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+  .apps div{border-radius:18px;background:var(--paper);padding:26px;font-size:17px;line-height:1.5;display:flex;gap:18px;align-items:center}
+  .apps b{display:block;font-size:19px}
+  .apps i{flex:none;width:64px;height:64px;border-radius:16px;display:grid;place-items:center}
+  .apps i svg{width:58%}
+  @media(max-width:900px){.stage{grid-template-columns:1fr}.eye svg{width:76vw}.vgrid{grid-template-columns:1fr 1fr}.apps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="curtain"></div>
+<header class="top" id="top">
+  <a href="index.html" data-page data-logo="mini" data-fill="#E7D6B0" aria-label="נעה"></a>
+  <nav><a href="index.html" data-page class="back">→ חזרה לעמוד הראשי</a></nav>
+</header>
+
+<section class="stage" id="stage">
+  <div class="copy">
+    <span class="kicker">הלוגו והערכים</span>
+    <h1>הע׳ שלי היא עין.</h1>
+    <p class="say" id="say">אני נכנסת לקליניקה ורואה אותה מבפנים. את הצוות, את המטופלות, את הרגעים הקטנים שאף אחד לא מצלם. ואז אני מראה את זה החוצה.</p>
+    <div class="chips" id="chips">
+      <button data-v="shkifut">שקיפות</button>
+      <button data-v="shutfut">שותפות</button>
+      <button data-v="karka">מקורקע</button>
+      <button data-v="nagish">נגיש</button>
+      <button class="replay" id="replay">↺ לבנות מחדש</button>
+    </div>
+  </div>
+  <div class="eye" id="eye">
+    <svg viewBox="208 229 34 31" id="eyesvg">
+      <g class="rings"><circle cx="227.6" cy="246.3" r="4.2"/><circle cx="227.6" cy="246.3" r="6.4" style="stroke-dasharray:.6 .8"/></g>
+      <line class="base" x1="206" y1="258.2" x2="244" y2="258.2"/>
+      <g fill="#B3796C">
+        <g transform="translate(220 231)"><path class="p stroke" d="M 5.160156 18.367188 C 7.371094 17.582031 8.492188 15.230469 7.707031 13.019531 C 7.03125 11.109375 5.621094 10.109375 3.984375 10.136719 C 3.089844 10.148438 2.28125 9.621094 1.980469 8.78125 L 0.140625 3.617188 C -0.0742188 3.007812 0.242188 2.335938 0.855469 2.121094 L 3.707031 1.109375 L 4.378906 0.871094 C 4.988281 0.65625 5.660156 0.972656 5.875 1.582031 L 11.78125 18.242188 C 13.136719 22.070312 11.785156 24.902344 7.957031 26.261719 Z"/></g>
+        <g transform="translate(216 238)"><path class="p bar" d="M 9.160156 11.359375 C 8.375 9.152344 9.496094 6.796875 11.707031 6.015625 C 13.617188 5.335938 15.28125 5.800781 16.292969 7.085938 C 16.84375 7.789062 17.765625 8.089844 18.609375 7.792969 L 23.765625 5.972656 C 24.382812 5.757812 24.703125 5.082031 24.488281 4.464844 L 23.480469 1.621094 L 23.246094 0.957031 C 23.027344 0.34375 22.351562 0.0195312 21.734375 0.238281 L 5.085938 6.140625 C 1.257812 7.5 -0.0898438 10.332031 1.265625 14.160156 Z"/></g>
+        <path class="p core" d="M 217.269531 252.171875 C 219.9375 259.683594 227.957031 257.261719 227.957031 257.261719 L 225.160156 249.359375 Z"/>
+      </g>
+      <circle class="pupil" cx="227.6" cy="246.3" r=".75" fill="#E7D6B0"/>
+    </svg>
+  </div>
+</section>
+
+<section class="versions">
+  <span class="kicker">הלוגו בעולם</span>
+  <h2>גרסאות הלוגו</h2>
+  <div class="vgrid">
+    <figure style="background:var(--paper)"><div data-logo="v"></div><figcaption>הלוגו המלא על קרם</figcaption></figure>
+    <figure style="background:var(--brown);color:var(--cream)"><div data-logo="v"></div><figcaption>הלוגו המלא על חום</figcaption></figure>
+    <figure style="background:var(--terra);color:#fff" class="solid-1"><div data-logo="v" data-fill="#5E412F"></div><figcaption>צבע אחד, להדפסה ולהטבעה</figcaption></figure>
+    <figure style="background:var(--ink);color:var(--cream)"><svg viewBox="208 229 34 31" class="mark"><use href="#ayinParts"/></svg><figcaption>הע׳ לבד · אייקון ומחזיק מפתחות</figcaption></figure>
+  </div>
+  <div class="apps">
+    <div><i style="background:var(--brown)"><svg viewBox="208 229 34 31"><use href="#ayinParts"/></svg></i><span><b>תמונת פרופיל</b>הע׳ לבד על חום, נקראת גם בעיגול קטן.</span></div>
+    <div><i style="background:var(--terra)"><svg viewBox="208 229 34 31" class="solid-1"><g fill="#F2E8D3"><use href="#ayinSolid"/></g></svg></i><span><b>אייקון האפליקציה</b>גרסה בצבע אחד, בלי שקיפויות.</span></div>
+    <div><i style="background:#C9A57A"><svg viewBox="208 229 34 31"><g fill="#5E412F"><use href="#ayinSolid"/></g></svg></i><span><b>פנקס כיס בכריכת קרפט</b>הע׳ מוטבעת, ושם הקליניקה מתחת.</span></div>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <g id="ayinShapes">
+    <g transform="translate(220 231)"><path opacity=".5" d="M 5.160156 18.367188 C 7.371094 17.582031 8.492188 15.230469 7.707031 13.019531 C 7.03125 11.109375 5.621094 10.109375 3.984375 10.136719 C 3.089844 10.148438 2.28125 9.621094 1.980469 8.78125 L 0.140625 3.617188 C -0.0742188 3.007812 0.242188 2.335938 0.855469 2.121094 L 3.707031 1.109375 L 4.378906 0.871094 C 4.988281 0.65625 5.660156 0.972656 5.875 1.582031 L 11.78125 18.242188 C 13.136719 22.070312 11.785156 24.902344 7.957031 26.261719 Z"/></g>
+    <g transform="translate(216 238)"><path opacity=".5" d="M 9.160156 11.359375 C 8.375 9.152344 9.496094 6.796875 11.707031 6.015625 C 13.617188 5.335938 15.28125 5.800781 16.292969 7.085938 C 16.84375 7.789062 17.765625 8.089844 18.609375 7.792969 L 23.765625 5.972656 C 24.382812 5.757812 24.703125 5.082031 24.488281 4.464844 L 23.480469 1.621094 L 23.246094 0.957031 C 23.027344 0.34375 22.351562 0.0195312 21.734375 0.238281 L 5.085938 6.140625 C 1.257812 7.5 -0.0898438 10.332031 1.265625 14.160156 Z"/></g>
+    <path d="M 217.269531 252.171875 C 219.9375 259.683594 227.957031 257.261719 227.957031 257.261719 L 225.160156 249.359375 Z"/>
+  </g>
+  <g id="ayinParts" fill="#B3796C"><use href="#ayinShapes"/></g>
+</defs></svg>
+
+<script src="js/noa.js?v=1"></script>
+<script>
+{const a=document.getElementById('ayinShapes').cloneNode(true);a.id='ayinSolid';a.querySelectorAll('[opacity]').forEach(p=>p.removeAttribute('opacity'));document.getElementById('ayinShapes').after(a)}
+const V={
+  shkifut:'שתי השכבות של העין שקופות, ורואים דרכן. ככה אני עובדת: את רואה מה אני מתכננת, למה, ומה יצא מזה. כל רעיון נמצא בפתק המשותף שלנו לפני שהוא עולה.',
+  shutfut:'איפה ששתי השכבות נפגשות, הצבע מתמלא. זה החלק שלי ושלך ביחד. התוכן הכי טוב נבנה כשאנחנו יושבות עליו שתינו, ולא כשאני מגיעה עם תבנית מוכנה.',
+  karka:'הקערה של העין יושבת על הקו. אני לא רודפת אחרי כל טרנד. אני מתחילה ממה שקורה אצלך בקליניקה ביום רגיל, ומשם בונה.',
+  nagish:'אין בלוגו אף פינה חדה, והעין באמצע נשארת פתוחה. ככה גם אני: זמינה, מדברת בגובה העיניים, ומסבירה בלי מילים מפוצצות.'
+};
+const STEPS=[
+  ['stroke','קו אחד, שקוף. זאת אני, עם מה שאני יודעת על תוכן ועל רשתות.'],
+  ['bar','קו שני, שקוף גם הוא. זאת את, עם הקליניקה, הצוות והמטופלות שלך.'],
+  ['core','איפה שהקווים נפגשים, הצבע מתמלא. שם נבנה התוכן.'],
+  ['pupil','ובאמצע נשארת עין פתוחה, שרואה את הקליניקה מבפנים.']
+];
+const svg=document.getElementById('eyesvg'), say=document.getElementById('say'), stage=document.getElementById('stage'), chips=document.getElementById('chips');
+const intro=say.textContent;
+function setSay(t){say.classList.add('fade');setTimeout(()=>{say.textContent=t;say.classList.remove('fade')},350)}
+let timers=[];
+function build(){
+  timers.forEach(clearTimeout);timers=[];
+  svg.setAttribute('class','');stage.classList.remove('built');
+  chips.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+  svg.querySelectorAll('.show').forEach(e=>e.classList.remove('show'));
+  STEPS.forEach(([k,t],i)=>timers.push(setTimeout(()=>{svg.querySelector('.'+k).classList.add('show');setSay(t)},900+i*2300)));
+  timers.push(setTimeout(()=>{stage.classList.add('built');setSay(intro)},900+STEPS.length*2300+600));
+}
+chips.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.id==='replay')return;
+  const on=b.classList.contains('on');
+  chips.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+  if(on){svg.setAttribute('class','');setSay(intro);return}
+  b.classList.add('on');svg.setAttribute('class','v-'+b.dataset.v);setSay(V[b.dataset.v]);
+});
+document.getElementById('replay').onclick=build;
+addEventListener('pointermove',e=>{
+  if(!stage.classList.contains('built'))return;
+  const p=svg.querySelector('.pupil'),r=svg.getBoundingClientRect(),dx=e.clientX-(r.left+r.width*.57),dy=e.clientY-(r.top+r.height*.56),d=Math.hypot(dx,dy)||1;
+  p.style.translate=`${dx/d*1.2}px ${dy/d*1.2}px`;
+});
+addEventListener('scroll',()=>document.getElementById('top').classList.toggle('solid',scrollY>40),{passive:true});
+(async()=>{await mountLogos();curtainLinks();build()})();
+</script>
+</body>
+</html>
