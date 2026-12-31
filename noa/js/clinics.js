@@ -1,14 +1,16 @@
 /* Four invented clinics, each with the "classic" aesthetic-clinic look,
    and the Instagram feed Noa built for them. */
+const GOLD=(id)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9D3A0"/><stop offset=".38" stop-color="#C9A45C"/><stop offset=".55" stop-color="#9C7838"/><stop offset=".72" stop-color="#D8BC7E"/><stop offset="1" stop-color="#A88343"/></linearGradient></defs>`;
+let gid=0;
 const CLINICS = [
 {
   key:'maya', handle:'dr.maya.alon', name:'ד״ר מאיה אלון', place:'רפואה אסתטית · תל אביב',
-  bg:'#F4EFE6', ink:'#1E1E1E', acc:'#B8975A', soft:'#E8DFD0', deep:'#2B2724',
-  logo:(c,s=1)=>`<svg viewBox="0 0 200 200" style="width:${70*s}%">
-    <circle cx="100" cy="74" r="44" fill="none" stroke="${c.acc}" stroke-width="1.2"/>
-    <text x="100" y="89" text-anchor="middle" font-family="Cormorant Garamond" font-size="44" letter-spacing="2" fill="${c.acc}">MA</text>
-    <text x="100" y="152" text-anchor="middle" font-family="Frank Ruhl Libre" font-size="25" fill="${c.ink}">ד״ר מאיה אלון</text>
-    <text x="100" y="176" text-anchor="middle" font-family="Assistant" font-size="11.5" letter-spacing="4" fill="${c.ink}" opacity=".7">רפואה אסתטית</text></svg>`,
+  bg:'#FFFFFF', ink:'#111111', acc:'#B08D4F', soft:'#EEEAE2', deep:'#111111', dark:0,
+  logo:(c,s=1)=>{const g='g'+(gid++);return `<svg viewBox="0 0 200 200" style="width:${74*s}%">${GOLD(g)}
+    <text x="100" y="98" text-anchor="middle" font-family="Playfair Display" font-weight="500" font-size="78" fill="url(#${g})" letter-spacing="-14">ma</text>
+    <text x="100" y="138" text-anchor="middle" font-family="Cinzel" font-weight="600" font-size="15.5" letter-spacing="3" fill="url(#${g})">DR. MAYA ALON</text>
+    <line x1="40" y1="152" x2="160" y2="152" stroke="#B08D4F" stroke-width=".7"/>
+    <text x="100" y="172" text-anchor="middle" font-family="Frank Ruhl Libre" font-size="15" fill="${c.ink}">רפואה אסתטית</text></svg>`},
   bio:'רפואה אסתטית עדינה ומדויקת ✦<br>בוטוקס · חומצה היאלורונית · טיפולי עור<br>כיכר המדינה, תל אביב<br>לתיאום פגישת ייעוץ ⤵ <a>link.bio/drmaya</a>',
   stats:['218','12.4K','310'], hl:[['שאלות','?'],['לפני / אחרי','◐'],['הקליניקה','⌂'],['המלצות','♡']],
   story:{ t:'מאיה רצתה שיכירו אותה, לא רק את הטיפולים',
@@ -32,13 +34,13 @@ const CLINICS = [
 },
 {
   key:'velvet', handle:'velvet.skin.clinic', name:'Velvet Skin Clinic', place:'טיפולי עור ופנים · הרצליה פיתוח',
-  bg:'#5A1F2B', ink:'#F3E6DA', acc:'#C9A45C', soft:'#7A3443', deep:'#3A121B',
-  logo:(c,s=1)=>`<svg viewBox="0 0 200 200" style="width:${72*s}%">
-    <circle cx="100" cy="72" r="42" fill="none" stroke="${c.acc}" stroke-width="1.4"/>
-    <circle cx="100" cy="72" r="37" fill="none" stroke="${c.acc}" stroke-width=".6"/>
-    <text x="100" y="90" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-size="54" fill="${c.acc}">V</text>
-    <text x="100" y="148" text-anchor="middle" font-family="Cormorant Garamond" font-size="27" letter-spacing="9" fill="${c.ink}">VELVET</text>
-    <text x="100" y="170" text-anchor="middle" font-family="Cormorant Garamond" font-size="11" letter-spacing="6" fill="${c.acc}">SKIN CLINIC</text></svg>`,
+  bg:'#0E0E0E', ink:'#F4EFE4', acc:'#C9A45C', soft:'#26231E', deep:'#000000', dark:1,
+  logo:(c,s=1)=>{const g='g'+(gid++);return `<svg viewBox="0 0 200 200" style="width:${80*s}%">${GOLD(g)}
+    <circle cx="100" cy="100" r="88" fill="#000" stroke="url(#${g})" stroke-width="1.2"/>
+    <text x="100" y="98" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="34" letter-spacing="2" fill="url(#${g})">VELVET</text>
+    <line x1="42" y1="116" x2="70" y2="116" stroke="url(#${g})" stroke-width=".8"/><line x1="130" y1="116" x2="158" y2="116" stroke="url(#${g})" stroke-width=".8"/>
+    <text x="100" y="120" text-anchor="middle" font-family="Cinzel" font-size="9.5" letter-spacing="3" fill="#E9D3A0">SKIN</text>
+    <text x="100" y="140" text-anchor="middle" font-family="Cinzel" font-size="10" letter-spacing="5" fill="#E9D3A0">CLINIC</text></svg>`},
   bio:'✦ טיפולי עור ופנים ברמה של ספא<br>פילינג · מיקרונידלינג · לייזר<br>הרצליה פיתוח, מדינת היהודים 89<br><a>velvetskin.co.il</a>',
   stats:['164','8,920','201'], hl:[['טיפולים','✦'],['הצוות','◯'],['אחרי טיפול','☽'],['מבצעים','%']],
   story:{ t:'הקליניקה נראתה יוקרתית, אבל הפיד היה קר',
@@ -62,12 +64,11 @@ const CLINICS = [
 },
 {
   key:'elle', handle:'clinique.elle', name:'Clinique Élle', place:'קליניקת יופי בוטיק · תל אביב',
-  bg:'#F3DCD4', ink:'#1A1A1A', acc:'#1A1A1A', soft:'#EAC6BA', deep:'#2A2222',
-  logo:(c,s=1)=>`<svg viewBox="0 0 200 200" style="width:${80*s}%">
-    <text x="100" y="62" text-anchor="middle" font-family="Cormorant Garamond" font-size="15" letter-spacing="8" fill="${c.ink}">CLINIQUE</text>
-    <text x="100" y="138" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-size="66" fill="${c.ink}">Élle</text>
-    <line x1="70" y1="156" x2="130" y2="156" stroke="${c.ink}" stroke-width=".8"/>
-    <text x="100" y="174" text-anchor="middle" font-family="Assistant" font-size="10.5" letter-spacing="3" fill="${c.ink}">BEAUTY · BROWS · SKIN</text></svg>`,
+  bg:'#F6F4EF', ink:'#111111', acc:'#B08D4F', soft:'#E7E2D8', deep:'#151515', dark:0,
+  logo:(c,s=1)=>{const g='g'+(gid++);return `<svg viewBox="0 0 200 200" style="width:${84*s}%">${GOLD(g)}
+    <text x="56" y="128" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-size="104" fill="url(#${g})">É</text>
+    <text x="120" y="118" text-anchor="middle" font-family="Cinzel" font-size="34" letter-spacing="4" fill="${c.ink}">LLE</text>
+    <text x="122" y="142" text-anchor="middle" font-family="Assistant" font-size="13" letter-spacing="1.5" fill="${c.ink}">Esthetic Clinic</text></svg>`},
   bio:'קליניקת יופי בוטיק לנשים ✦<br>עיצוב גבות · הסרת שיער · טיפולי פנים<br>אבן גבירול 112, תל אביב<br>לקביעת תור בוואטסאפ ⤵',
   stats:['342','21.7K','498'], hl:[['גבות','✎'],['5 דקות','▷'],['טיפים','✦'],['ביקורות','★']],
   story:{ t:'אלה פונה לקהל צעיר, והתוכן נראה כמו של אמא שלו',
@@ -91,12 +92,13 @@ const CLINICS = [
 },
 {
   key:'shaked', handle:'shaked.clinic', name:'שקד · קליניקה לאסתטיקה', place:'אסתטיקה טבעית · ראשון לציון',
-  bg:'#E5E4D6', ink:'#3E4634', acc:'#A88D55', soft:'#CFD2BC', deep:'#4E5A40',
-  logo:(c,s=1)=>`<svg viewBox="0 0 200 200" style="width:${70*s}%">
-    <path d="M100 30 C124 46 124 92 100 112 C76 92 76 46 100 30 Z" fill="none" stroke="${c.acc}" stroke-width="1.6"/>
-    <path d="M100 38 L100 106" stroke="${c.acc}" stroke-width=".8"/>
-    <text x="100" y="158" text-anchor="middle" font-family="Frank Ruhl Libre" font-weight="500" font-size="40" fill="${c.ink}">שקד</text>
-    <text x="100" y="181" text-anchor="middle" font-family="Assistant" font-size="12" letter-spacing="3" fill="${c.ink}" opacity=".75">קליניקה לאסתטיקה</text></svg>`,
+  bg:'#141414', ink:'#EFE9DC', acc:'#BE9B5C', soft:'#2A2925', deep:'#000000', dark:1,
+  logo:(c,s=1)=>{const g='g'+(gid++);return `<svg viewBox="0 0 200 200" style="width:${74*s}%">${GOLD(g)}
+    <path d="M100 26 C124 42 124 84 100 104 C76 84 76 42 100 26 Z" fill="url(#${g})"/>
+    <path d="M100 34 L100 100" stroke="#141414" stroke-width="1.4"/>
+    <text x="100" y="152" text-anchor="middle" font-family="Frank Ruhl Libre" font-weight="500" font-size="44" fill="url(#${g})">שקד</text>
+    <line x1="38" y1="166" x2="64" y2="166" stroke="url(#${g})" stroke-width=".8"/><line x1="136" y1="166" x2="162" y2="166" stroke="url(#${g})" stroke-width=".8"/>
+    <text x="100" y="170" text-anchor="middle" font-family="Assistant" font-size="11.5" letter-spacing="2" fill="${c.ink}">קליניקה לאסתטיקה</text></svg>`},
   bio:'אסתטיקה טבעית, בלי להגזים ✦<br>טיפולי פנים · מזותרפיה · ייעוץ עור<br>ראשון לציון · קביעת תור ⤵',
   stats:['127','4,380','256'], hl:[['מטופלות','♡'],['טיפולים','❀'],['שאלות','?'],['שקד','◡']],
   story:{ t:'שקד מקבלת את רוב המטופלות מהמלצות',
@@ -123,8 +125,8 @@ function postHTML(c, p, i){
   const d = `style="transition-delay:${.35 + i * .04}s;`;
   switch(p.t){
     case 'logo': return `<div class="post" ${d}background:${c.bg}">${c.logo(c,.95)}</div>`;
-    case 'quote': return `<div class="post" ${d}background:${i%2?c.soft:c.deep};color:${i%2?c.ink:c.bg === '#5A1F2B' ? c.ink : c.bg}"><div style="font-family:'Frank Ruhl Libre';font-size:15cqw">${p.x}</div></div>`;
-    case 'tip': return `<div class="post" ${d}background:${c.acc === c.ink ? c.soft : c.acc};color:${c.acc === c.ink ? c.ink : '#fff'}"><span class="ic">❐</span><div><div style="font-size:9cqw;letter-spacing:.1em;opacity:.8;margin-bottom:6%">טיפ</div><div style="font-weight:700;font-size:12.5cqw;line-height:1.1">${p.x}</div><div style="font-size:8cqw;margin-top:9%;opacity:.8">החליקי ←</div></div></div>`;
+    case 'quote': return `<div class="post" ${d}background:${i%2?c.soft:c.deep};color:${i%2?c.ink:c.acc}"><div style="font-family:'Frank Ruhl Libre';font-size:15cqw">${p.x}</div></div>`;
+    case 'tip': return `<div class="post" ${d}background:${c.acc};color:#fff"><span class="ic">❐</span><div><div style="font-size:9cqw;letter-spacing:.1em;opacity:.8;margin-bottom:6%">טיפ</div><div style="font-weight:700;font-size:12.5cqw;line-height:1.1">${p.x}</div><div style="font-size:8cqw;margin-top:9%;opacity:.8">החליקי ←</div></div></div>`;
     case 'ba': return `<div class="post" ${d}background:${c.bg};color:${c.ink};padding:0;grid-template-rows:1fr auto">
        <div style="display:grid;grid-template-columns:1fr 1fr;width:100%;height:100%">
         <div style="background:radial-gradient(circle at 50% 55%,#cfa48c 0 32%,#b98a70 33% 37%,${c.soft} 38%);display:grid;align-items:end;font-size:8cqw;padding-bottom:6%;filter:saturate(.6) contrast(.9)">לפני</div>
@@ -156,6 +158,6 @@ function igHTML(c){
 function cardHTML(c, i){
   return `<button class="clinic reveal" data-i="${i}" style="background:${c.bg};color:${c.ink};transition-delay:${i*.08}s">
     <div class="logo-area">${c.logo(c)}</div>
-    <div class="meta" style="background:${c.bg === '#5A1F2B' ? 'rgba(58,18,27,.6)' : 'rgba(255,255,255,.5)'}"><div><h3>${c.name}</h3><small>${c.place}</small></div><span class="open" style="background:${c.ink};color:${c.bg}">↗</span></div>
+    <div class="meta" style="background:${c.dark ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.035)'};border-top:1px solid ${c.acc}55"><div><h3>${c.name}</h3><small>${c.place}</small></div><span class="open" style="background:${c.ink};color:${c.bg}">↗</span></div>
   </button>`;
 }

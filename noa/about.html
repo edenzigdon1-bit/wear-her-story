@@ -6,10 +6,10 @@
 <title>נעה · הלוגו והערכים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/noa.css?v=1">
+<link rel="stylesheet" href="css/noa.css?v=2">
 <style>
   body{background:var(--brown);color:var(--cream)}
-  .top .mini{width:70px}
+  .top .mini{width:46px}
   .top .back{border:1.5px solid var(--cream);color:var(--cream)}
   .top .back:hover{background:var(--cream)!important;color:var(--ink)}
   .top.solid{background:rgba(94,65,47,.86)}
@@ -68,15 +68,15 @@
 <body>
 <div class="curtain"></div>
 <header class="top" id="top">
-  <a href="index.html" data-page data-logo="mini" data-fill="#E7D6B0" aria-label="נעה"></a>
+  <a href="index.html" data-page data-logo="mini" data-mark data-fill="#B3796C" aria-label="נעה"></a>
   <nav><a href="index.html" data-page class="back">→ חזרה לעמוד הראשי</a></nav>
 </header>
 
 <section class="stage" id="stage">
   <div class="copy">
     <span class="kicker">הלוגו והערכים</span>
-    <h1>הע׳ שלי היא עין.</h1>
-    <p class="say" id="say">אני נכנסת לקליניקה ורואה אותה מבפנים. את הצוות, את המטופלות, את הרגעים הקטנים שאף אחד לא מצלם. ואז אני מראה את זה החוצה.</p>
+    <h1>בשם נעה יש ע׳.<br>בניתי אותה כמו עין.</h1>
+    <p class="say" id="say">שני קווים שקופים שנפגשים, ועיגול פתוח באמצע, כמו אישון. זה מה שאני עושה: נכנסת לקליניקה, רואה אותה מבפנים, את הצוות, המטופלות והרגעים הקטנים, ומראה את זה החוצה. לחצי על ערך כדי לראות איפה הוא נמצא בעין.</p>
     <div class="chips" id="chips">
       <button data-v="shkifut">שקיפות</button>
       <button data-v="shutfut">שותפות</button>
@@ -124,7 +124,7 @@
   <g id="ayinParts" fill="#B3796C"><use href="#ayinShapes"/></g>
 </defs></svg>
 
-<script src="js/noa.js?v=1"></script>
+<script src="js/noa.js?v=2"></script>
 <script>
 {const a=document.getElementById('ayinShapes').cloneNode(true);a.id='ayinSolid';a.querySelectorAll('[opacity]').forEach(p=>p.removeAttribute('opacity'));document.getElementById('ayinShapes').after(a)}
 const V={

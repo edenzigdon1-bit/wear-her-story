@@ -6,8 +6,8 @@
 <title>נעה · תוכן שמרגיש כמוך</title>
 <meta name="description" content="נעה — ניהול סושיאל לקליניקות אסתטיקה. תוכן שנבנה מבפנים.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Frank+Ruhl+Libre:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Playfair+Display:ital@1&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/noa.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Frank+Ruhl+Libre:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Playfair+Display:ital@1&family=Amatic+SC:wght@700&family=Cinzel:wght@400;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/noa.css?v=2">
 <style>
   .wordmark .nun{animation:inR 1.1s var(--ease) .25s both}
   .wordmark .he{animation:inL 1.1s var(--ease) .25s both}
@@ -18,6 +18,13 @@
   @keyframes inL{from{transform:translateX(-70%);opacity:0}}
   @keyframes drop{from{transform:translate(-20%,-90%) rotate(-50deg);opacity:0}}
   @keyframes swing{from{transform:translate(90%,25%) rotate(40deg);opacity:0}}
+  .lockup{position:relative;width:min(46vw,620px)}
+  .lockup .wordmark{width:100%;display:block}
+  #heroHand{position:absolute;left:-12%;right:-12%;top:57%;mix-blend-mode:multiply}
+  #heroHand .hw{color:#B3796C}
+  .hero .lockup .hw{width:100%}
+  .hero .stack{gap:5vh}
+  .hero .sub{margin-top:4vh}
   @keyframes pop{from{transform:scale(0);opacity:0}}
 </style>
 </head>
@@ -25,7 +32,7 @@
 <div class="curtain"></div>
 
 <header class="top hide" id="top">
-  <a href="#" data-logo="mini" aria-label="נעה"></a>
+  <a href="#" data-logo="mini" data-mark aria-label="נעה"></a>
   <nav>
     <a href="#work" class="hide-s">תיק עבודות</a>
     <a href="#how" class="hide-s">איך זה עובד</a>
@@ -40,8 +47,10 @@
   <div class="ghost" style="width:30vw;bottom:-12vh;left:-6vw;rotate:-18deg" data-depth="-24"><svg viewBox="0 0 25 15"><path fill="currentColor" d="M 9.160156 11.359375 C 8.375 9.152344 9.496094 6.796875 11.707031 6.015625 C 13.617188 5.335938 15.28125 5.800781 16.292969 7.085938 C 16.84375 7.789062 17.765625 8.089844 18.609375 7.792969 L 23.765625 5.972656 C 24.382812 5.757812 24.703125 5.082031 24.488281 4.464844 L 23.480469 1.621094 L 23.246094 0.957031 C 23.027344 0.34375 22.351562 0.0195312 21.734375 0.238281 L 5.085938 6.140625 C 1.257812 7.5 -0.0898438 10.332031 1.265625 14.160156 Z"/></svg></div>
 
   <div class="stack">
-    <div data-logo="wordmark" role="img" aria-label="נעה"></div>
-    <div id="heroHand" data-hand="assets/hw-tochen.svg" data-label="תוכן שמרגיש כמוך"></div>
+    <div class="lockup">
+      <div data-logo="wordmark" role="img" aria-label="נעה"></div>
+      <div id="heroHand" data-hand="assets/hw-tochen.svg" data-label="תוכן שמרגיש כמוך"></div>
+    </div>
     <p class="sub">ניהול סושיאל לקליניקות אסתטיקה. מבפנים.</p>
     <div class="ctas"><a href="#work" class="btn dark">לתיק העבודות</a><a href="#contact" class="btn line">בואי נכיר</a></div>
   </div>
@@ -55,7 +64,7 @@
       <div class="head reveal"><span class="kicker">נעים מאוד, נעה</span><div data-hand="assets/hw-hakol.svg" data-onview data-label="הקול של הקליניקה"></div></div>
       <p class="reveal">אני לא מנהלת לך עמוד מרחוק. <b>אני נכנסת לקליניקה.</b> מכירה את הצוות, יושבת בחדר ההמתנה, שומעת מה המטופלות שואלות ואיך את עונה להן.</p>
       <p class="reveal">משם אני בונה תוכן שנשמע כמוך ונראה כמו המקום שלך. כשמישהי גוללת ונעצרת על פוסט, אני רוצה שהיא תרגיש שהיא כבר מכירה אותך.</p>
-      <a href="about.html" data-page class="btn line reveal">למה הלוגו שלי הוא עין ←</a>
+      <a href="about.html" data-page class="btn line reveal">למה יש עין בלוגו? ←</a>
     </div>
     <div class="peek reveal" id="peek">
       <svg viewBox="208 229 34 31"><g fill="#B3796C">
@@ -64,7 +73,7 @@
         <path d="M 217.269531 252.171875 C 219.9375 259.683594 227.957031 257.261719 227.957031 257.261719 L 225.160156 249.359375 Z"/>
         <circle class="pupil" cx="227.6" cy="246.3" r="1.05" fill="#E7D6B0"/>
       </g></svg>
-      <div class="cap">הע׳ היא עין · רואה מבפנים</div>
+      <div class="cap">הע׳ שבשם שלי היא גם עין</div>
     </div>
   </div>
 </section>
@@ -124,8 +133,8 @@
   <div class="phone"><div class="screen" id="screen"></div></div>
 </div>
 
-<script src="js/noa.js?v=1"></script>
-<script src="js/clinics.js?v=1"></script>
+<script src="js/noa.js?v=2"></script>
+<script src="js/clinics.js?v=3"></script>
 <script>
 (async()=>{
   await mountLogos();

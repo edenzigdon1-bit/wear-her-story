@@ -12,6 +12,7 @@ async function mountLogos(){
     const s = el.querySelector('svg');
     s.classList.add(el.dataset.logo || 'logo');
     if (el.dataset.fill) s.querySelector('g[fill]').setAttribute('fill', el.dataset.fill);
+    if ('mark' in el.dataset){ s.querySelectorAll('.he,.nun').forEach(n=>n.remove()); s.setAttribute('viewBox','208.5 230 31 29'); }
   });
 }
 
