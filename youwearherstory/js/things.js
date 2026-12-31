@@ -27,7 +27,7 @@ function touch(d,e){ const dir=Math.sign(mvx)||1, now=performance.now();
 function spill(d){ d._busy=performance.now()+2600; d._tw=26; setTimeout(()=>{ d._tw=0; },1300); SFX.pour();
   const p=d.parentElement; let n=0;
   const drip=setInterval(()=>{ if(n++>36){ clearInterval(drip); return; }
-    const o=at(d,.93,.47), q=document.createElement('i'); q.className='drop'; p.appendChild(q);
+    const o=at(d,.93,.80), q=document.createElement('i'); q.className='drop'; p.appendChild(q);
     let x=o.x+(Math.random()-.5)*vh(.4), y=o.y, vx=vh(2)+Math.random()*vh(2.5), vy=-vh(1)*Math.random(), t0=performance.now();
     (function fall(t){ const dt=Math.min(.04,(t-t0)/1000); t0=t; vy+=vh(260)*dt; x+=vx*dt; y+=vy*dt; q.style.transform=`translate(${x}px,${y}px) scaleY(${1+Math.min(vy/vh(200),1.4)})`;
       if(y<vh(95.5)) requestAnimationFrame(fall); else { q.remove(); stain(p,x); } })(t0);

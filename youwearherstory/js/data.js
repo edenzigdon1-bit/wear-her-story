@@ -1,7 +1,7 @@
 /* a photograph for the place behind you in the mirror, one per era: 'assets/scenes/1.webp' … ; empty = your own room */
 const SCENES=[1,2,3,4,5].map(n=>`assets/scenes/${n}.webp`);   // the coffee house, the styling room, the office, Ross’s place, the purple apartment
 /* where each kind of picture lives */
-const VER='1798728495';
+const VER='1798729013';
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;
 const $=id=>document.getElementById(id);
@@ -111,11 +111,11 @@ const LOOKS=[
    [picture, centre vw, height vh, how it hangs, where it holds on (share of the width), what it does when you touch it]
    how: 'hook' sits over the rod, 'drape' lies over it (r = where the rod crosses the picture) */
 const HANG=[
- [['h-mug',23,8.9,'hook',.14,'spill'],['h-scissors',28.5,14,'hook',.46,'cut'],['h-cookies',41,17,'hook',.5,'swing']],
+ [['h-mug',22.5,11,'drape',.502,'spill',.0901],['h-scissors',28.5,14,'hook',.46,'cut'],['h-cookies',41,17,'hook',.5,'swing']],
  [['h-newspaper',9,20,'drape',.5,'drape',.026],['h-resume',19.5,19,'hook',.5,'flutter'],['e2b',33,26,'hook',.5,'swing'],['h-garment',57.5,60,'hook',.62,'swing']],
  [['h-sketches',15,19.4,'hook',.5,'flutter'],['h-phone',34,44,'hook',.25,'ring'],['h-nameplate',48,15.4,'hook',.5,'swing']],
  [['h-blanket',10,26,'drape',.5,'drape',.056],['h-booties',17,12,'hook',.5,'kick'],['e4b',30,27,'hook',.5,'turn']],
- [['h-pass',10,6.2,'hook',.5,'flutter'],['h-machine',21,15.7,'hook',.09,'tape'],['h-suitcase',41,30.5,'drape',.5,'heavy',.104]]];
+ [['h-pass',7.4,6.2,'hook',.5,'flutter'],['h-beret',15.2,20,'drape',.492,'swing',.0473],['h-machine',21.6,15.7,'hook',.09,'tape'],['h-suitcase',41,30.5,'drape',.5,'heavy',.104],['h-scarf',58.2,27,'drape',.5,'drape',.0291]]];
 /* the rod is not the same rod in every era: café wood, store chrome, Ralph Lauren brass, a painted nursery rail, black steel */
 const ROD=[['#9a6a48','#5e3a22','#2e1a0e'],['#ffffff','#c3c9cf','#5f666e'],['#f3d27a','#e2b33c','#a87b1c'],['#ffffff','#efe5df','#b5a39c'],['#6a6a6e','#26262a','#050505']];
 /* one thing stands on the floor of every era, just after Rachel: [picture, height vh, width / height] ; the plane flies in and lands */
