@@ -116,7 +116,7 @@ const RAIL=(()=>{
       const ry=c.height; g.uniform4f(U.J,ry-VH*.2*dpr+.5,ry-VH*.213*dpr-.5,n.hg||0,(n.stem||0)-.004);
       g.uniform1f(U.F,fl); g.uniform1f(U.B,blur); g.uniform1f(U.H,n.h); g.uniform1f(U.K,n.al); g.uniform1f(U.L,.58+.42*n.lit); g.uniform1f(U.Z,.75+.25*n.lit);
       // its shadow on the wall leans away from the cursor
-      g.uniform1f(U.W,(.07+.05*n.lit+.01*n.h)); g.uniform2f(U.O,VH*(.008+kx*.06),VH*(.011+.008*n.h));   // a soft, light shadow g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0);
+      g.uniform1f(U.W,(.15+.09*n.lit+.01*n.h)); g.uniform2f(U.O,VH*(.008+kx*.06),VH*(.011+.008*n.h));   g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0);   // a soft, light shadow
       g.uniform1f(U.W,0); g.uniform2f(U.O,0,0); g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0); });
     return true;
   }

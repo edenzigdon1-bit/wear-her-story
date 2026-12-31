@@ -258,4 +258,3 @@ img.plane{position:absolute;left:0;top:0;z-index:4;pointer-events:none;opacity:0
 @media (max-aspect-ratio:1/1){ .poster .hz,.floor,img.plane,.poster svg.tape{display:none} }
 
 /* the rod passes through the suitcase handle: a short piece of it is drawn in front */
-.poster .rodfront{position:absolute;top:20vh;height:1.3vh;background:var(--rod,linear-gradient(#f3d27a,#e2b33c 50%,#a87b1c));z-index:3;pointer-events:none;box-shadow:0 .4vh .6vh rgba(0,0,0,.18)}

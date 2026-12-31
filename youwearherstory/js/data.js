@@ -1,7 +1,7 @@
 /* a photograph for the place behind you in the mirror, one per era: 'assets/scenes/1.webp' … ; empty = your own room */
 const SCENES=[1,2,3,4,5].map(n=>`assets/scenes/${n}.webp`);   // the coffee house, the styling room, the office, Ross’s place, the purple apartment
 /* where each kind of picture lives */
-const VER='1798729013';
+const VER='1798729753';
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;
 const $=id=>document.getElementById(id);
@@ -111,11 +111,11 @@ const LOOKS=[
    [picture, centre vw, height vh, how it hangs, where it holds on (share of the width), what it does when you touch it]
    how: 'hook' sits over the rod, 'drape' lies over it (r = where the rod crosses the picture) */
 const HANG=[
- [['h-mug',22.5,11,'drape',.502,'spill',.0901],['h-scissors',28.5,14,'hook',.46,'cut'],['h-cookies',41,17,'hook',.5,'swing']],
- [['h-newspaper',9,20,'drape',.5,'drape',.026],['h-resume',19.5,19,'hook',.5,'flutter'],['e2b',33,26,'hook',.5,'swing'],['h-garment',57.5,60,'hook',.62,'swing']],
+ [['h-mug',22.5,8.8,'drape',.502,'spill',.1088],['h-scissors',28.5,14,'hook',.46,'cut'],['h-cookies',41,17,'hook',.5,'swing']],
+ [['h-newspaper',9,20,'drape',.5,'drape',.026],['h-resume',19.5,19,'hook',.5,'flutter'],['e2b',33,27.9,'drape',.521,'swing',.0359],['h-garment',57.5,57.1,'drape',.46,'swing',.0178]],
  [['h-sketches',15,19.4,'hook',.5,'flutter'],['h-phone',34,44,'hook',.25,'ring'],['h-nameplate',48,15.4,'hook',.5,'swing']],
  [['h-blanket',10,26,'drape',.5,'drape',.056],['h-booties',17,12,'hook',.5,'kick'],['e4b',30,27,'hook',.5,'turn']],
- [['h-pass',7.4,6.2,'hook',.5,'flutter'],['h-beret',15.2,20,'drape',.492,'swing',.0473],['h-machine',21.6,15.7,'hook',.09,'tape'],['h-suitcase',41,30.5,'drape',.5,'heavy',.104],['h-scarf',58.2,27,'drape',.5,'drape',.0291]]];
+ [['h-pass',7.4,6.2,'hook',.5,'flutter'],['h-beret',15.2,20,'drape',.492,'swing',.0473],['h-machine',21.6,15.7,'hook',.09,'tape'],['h-suitcase',41,32.3,'drape',.501,'heavy',.0335],['h-scarf',58.2,27,'drape',.5,'drape',.0291]]];
 /* the rod is not the same rod in every era: café wood, store chrome, Ralph Lauren brass, a painted nursery rail, black steel */
 const ROD=[['#9a6a48','#5e3a22','#2e1a0e'],['#ffffff','#c3c9cf','#5f666e'],['#f3d27a','#e2b33c','#a87b1c'],['#ffffff','#efe5df','#b5a39c'],['#6a6a6e','#26262a','#050505']];
 /* one thing stands on the floor of every era, just after Rachel: [picture, height vh, width / height] ; the plane flies in and lands */
@@ -125,7 +125,7 @@ const FLOOR=[['sofa',47,1.645],['h-box',27,1.174],['h-trifle',13,1.074],['pram',
 const THINGS=[
  ['veil',0,47,{at:12,flex:1.5,soft:.42,flutter:3.2},[86,23]],
  ['body',3,20,{at:42,flex:.7,soft:1.6},[85,15]],
- ...[18.5,23.5,15.5,26,20.5,17].map((h,i)=>['key'+(i+1),4,h,{after:10,room:.17,pad:i?0:.45,flex:0,soft:1.25+i*.12,ring:1}])
+ ...[12,16.5,9.5,18.5,14,10.8].map((h,i)=>['key'+(i+1),4,h,{after:10,room:.17,pad:i?0:.45,flex:0,soft:1.25+i*.12,ring:1}])
 ];
 // where the hanger body starts under its hook, as a share of the picture height
 const HG={"01": 0.051, "02": 0.0516, "03": 0.0516, "04": 0.0573, "05": 0.0499, "06": 0.0423, "07": 0.0529, "08": 0.0536, "09": 0.0463, "10": 0.0496, "11": 0.052, "12": 0.0498, "13": 0.0481, "14": 0.0473, "15": 0.0486, "16": 0.0497, "17": 0.0451, "18": 0.0434, "19": 0.0514, "20": 0.0481, "21": 0.0551, "22": 0.0524, "23": 0.0501, "24": 0.0513, "25": 0.0491, "26": 0.0484, "27": 0.0488, "28": 0.048, "29": 0.0491, "30": 0.0514, "31": 0.0497, "32": 0.052, "33": 0.0479, "34": 0.0508, "35": 0.0506, "36": 0.0551, "37": 0.0515, "38": 0.0479, "39": 0.0518, "40": 0.053, "41": 0.0539, "43": 0.0492, "44": 0.0517, "45": 0.0518, "46": 0.0497, "47": 0.0437, "48": 0.0435, "49": 0.0475, "50": 0.0534, "52": 0.0515, "53": 0.0481, "54": 0.0492, "55": 0.0499, "56": 0.0543, "57": 0.0532, "58": 0.054, "59": 0.0505, "61": 0.0478, "62": 0.0535};
