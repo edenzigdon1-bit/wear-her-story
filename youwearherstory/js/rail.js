@@ -63,8 +63,8 @@ const RAIL=(()=>{
     const r=1.02*u, cy=WIRE*u/2+r, e=hg+NECK*h*.25; x.save(); x.globalCompositeOperation='destination-over'; x.lineCap='round'; x.lineJoin='round';
     const line=()=>{ x.beginPath(); x.moveTo(X-r,cy+r*.12); x.lineTo(X-r,cy); x.arc(X,cy,r,Math.PI,Math.PI*2.12); x.bezierCurveTo(X+r*.72,cy+r*1.0,X,cy+r*.95,X,Math.max(cy+r*1.7,hg-u*.25)); x.lineTo(X,e); };
     // the hook of every era: white plastic, chrome, brass, chrome, black
-    const HK=[['#ffffff','#e4e4e0','#9d9d99'],['#ffffff','#c7ccd1','#6a7178'],['#fff1bf','#d6a944','#86621a'],['#ffffff','#c7ccd1','#6a7178'],['#f4f2ee','#a9a7a6','#39373b']][SLOTS[n.i]?SLOTS[n.i].era:4];
-    [[.13,HK[0],-.05],[.25,HK[1],0],[WIRE,HK[2],0]].forEach(([t,col,o])=>{ x.save(); x.translate(o*u,o*u); line(); x.lineWidth=t*u; x.strokeStyle=col; x.stroke(); x.restore(); }); x.restore(); return c; }
+    const era=SLOTS[n.i]?SLOTS[n.i].era:n.d._t&&n.d._t.era!==undefined?n.d._t.era:4, HK=[['#ffffff','#f3f2ee','#c3c1bb'],['#ffffff','#cfd3d7','#7b8188'],['#e6c79a','#a57f50','#5a4226'],['#ffffff','#cfd3d7','#7b8188'],['#f4f2ee','#a9a7a6','#39373b']][era], TH=[1.5,1,1,1,1][era];   // plastic is thicker than wire
+    [[.13,HK[0],-.05],[.25,HK[1],0],[WIRE,HK[2],0]].forEach(([t,col,o])=>{ x.save(); x.translate(o*u,o*u); line(); x.lineWidth=t*u*TH; x.strokeStyle=col; x.stroke(); x.restore(); }); x.restore(); return c; }
   function load(n){ const t=g.createTexture(), pic=n.hg?hooked(n):n.im; g.bindTexture(g.TEXTURE_2D,t); g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,pic); g.generateMipmap(g.TEXTURE_2D);
     g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR); [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(w=>g.texParameteri(g.TEXTURE_2D,w,g.CLAMP_TO_EDGE)); n.tex=t; n.d.classList.add('gl'); }
 
