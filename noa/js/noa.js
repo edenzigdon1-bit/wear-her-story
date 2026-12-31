@@ -26,13 +26,13 @@ async function mountHand(el){
   svg.style.visibility = 'hidden';
   return svg;
 }
-function writeHand(svg, { speed = 1, onDone } = {}){
+function writeHand(svg, { speed = 1, onDone, root } = {}){
   const defs = document.createElementNS(NS, 'defs'); svg.prepend(defs);
-  const items = [...svg.querySelectorAll('path')].map(p => ({ p, b: p.getBBox() }))
+  const items = [...(root || svg).querySelectorAll('path')].map(p => ({ p, b: p.getBBox() }))
     .sort((a, c) => (c.b.x + c.b.width) - (a.b.x + a.b.width));
   // timeline (in svg units): letter width + a pause for the gap before it
   let t = 0, prevLeft = null;
-  const h = svg.viewBox.baseVal.height;
+  const h = root ? root.getBBox().height * 1.6 : svg.viewBox.baseVal.height;
   items.forEach(it => {
     const id = 'hw' + (uid++);
     const cp = document.createElementNS(NS, 'clipPath'); cp.id = id;
@@ -47,7 +47,7 @@ function writeHand(svg, { speed = 1, onDone } = {}){
     prevLeft = it.b.x; it.r = r;
   });
   const unitsPerMs = h / 260 * speed;
-  svg.style.visibility = 'visible';
+  svg.style.visibility = 'visible'; if (root) root.style.visibility = 'visible';
   const t0 = performance.now();
   (function frame(now){
     const pos = (now - t0) * unitsPerMs;

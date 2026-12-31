@@ -34,9 +34,9 @@ const CLINICS = [
 },
 {
   key:'velvet', handle:'velvet.skin.clinic', name:'Velvet Skin Clinic', place:'טיפולי עור ופנים · הרצליה פיתוח',
-  bg:'#0E0E0E', ink:'#F4EFE4', acc:'#C9A45C', soft:'#26231E', deep:'#000000', dark:1,
+  bg:'#5A1F2B', ink:'#F4EFE4', acc:'#C9A45C', soft:'#7A3443', deep:'#3A121B', dark:1,
   logo:(c,s=1)=>{const g='g'+(gid++);return `<svg viewBox="0 0 200 200" style="width:${80*s}%">${GOLD(g)}
-    <circle cx="100" cy="100" r="88" fill="#000" stroke="url(#${g})" stroke-width="1.2"/>
+    <circle cx="100" cy="100" r="88" fill="#3A121B" stroke="url(#${g})" stroke-width="1.2"/>
     <text x="100" y="98" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="34" letter-spacing="2" fill="url(#${g})">VELVET</text>
     <line x1="42" y1="116" x2="70" y2="116" stroke="url(#${g})" stroke-width=".8"/><line x1="130" y1="116" x2="158" y2="116" stroke="url(#${g})" stroke-width=".8"/>
     <text x="100" y="120" text-anchor="middle" font-family="Cinzel" font-size="9.5" letter-spacing="3" fill="#E9D3A0">SKIN</text>
@@ -64,9 +64,9 @@ const CLINICS = [
 },
 {
   key:'elle', handle:'clinique.elle', name:'Clinique Élle', place:'קליניקת יופי בוטיק · תל אביב',
-  bg:'#F6F4EF', ink:'#111111', acc:'#B08D4F', soft:'#E7E2D8', deep:'#151515', dark:0,
+  bg:'#B8877C', ink:'#FFFFFF', acc:'#F3E3D6', soft:'#CFA59A', deep:'#8E5E54', dark:1,
   logo:(c,s=1)=>{const g='g'+(gid++);return `<svg viewBox="0 0 200 200" style="width:${84*s}%">${GOLD(g)}
-    <text x="56" y="128" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-size="104" fill="url(#${g})">É</text>
+    <text x="56" y="128" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-size="104" fill="${c.acc}">É</text>
     <text x="120" y="118" text-anchor="middle" font-family="Cinzel" font-size="34" letter-spacing="4" fill="${c.ink}">LLE</text>
     <text x="122" y="142" text-anchor="middle" font-family="Assistant" font-size="13" letter-spacing="1.5" fill="${c.ink}">Esthetic Clinic</text></svg>`},
   bio:'קליניקת יופי בוטיק לנשים ✦<br>עיצוב גבות · הסרת שיער · טיפולי פנים<br>אבן גבירול 112, תל אביב<br>לקביעת תור בוואטסאפ ⤵',

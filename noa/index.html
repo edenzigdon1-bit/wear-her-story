@@ -18,11 +18,10 @@
   @keyframes inL{from{transform:translateX(-70%);opacity:0}}
   @keyframes drop{from{transform:translate(-20%,-90%) rotate(-50deg);opacity:0}}
   @keyframes swing{from{transform:translate(90%,25%) rotate(40deg);opacity:0}}
-  .lockup{position:relative;width:min(46vw,620px)}
-  .lockup .wordmark{width:100%;display:block}
-  #heroHand{position:absolute;left:-12%;right:-12%;top:57%;mix-blend-mode:multiply}
-  #heroHand .hw{color:#B3796C}
-  .hero .lockup .hw{width:100%}
+  .lockup{width:min(62vw,820px)}
+  .lockup svg{width:100%;display:block;overflow:visible}
+  .lockup svg *{transform-box:fill-box;transform-origin:center}
+  .lockup .hand{mix-blend-mode:multiply;visibility:hidden}
   .hero .stack{gap:5vh}
   .hero .sub{margin-top:4vh}
   @keyframes pop{from{transform:scale(0);opacity:0}}
@@ -47,10 +46,7 @@
   <div class="ghost" style="width:30vw;bottom:-12vh;left:-6vw;rotate:-18deg" data-depth="-24"><svg viewBox="0 0 25 15"><path fill="currentColor" d="M 9.160156 11.359375 C 8.375 9.152344 9.496094 6.796875 11.707031 6.015625 C 13.617188 5.335938 15.28125 5.800781 16.292969 7.085938 C 16.84375 7.789062 17.765625 8.089844 18.609375 7.792969 L 23.765625 5.972656 C 24.382812 5.757812 24.703125 5.082031 24.488281 4.464844 L 23.480469 1.621094 L 23.246094 0.957031 C 23.027344 0.34375 22.351562 0.0195312 21.734375 0.238281 L 5.085938 6.140625 C 1.257812 7.5 -0.0898438 10.332031 1.265625 14.160156 Z"/></svg></div>
 
   <div class="stack">
-    <div class="lockup">
-      <div data-logo="wordmark" role="img" aria-label="נעה"></div>
-      <div id="heroHand" data-hand="assets/hw-tochen.svg" data-label="תוכן שמרגיש כמוך"></div>
-    </div>
+    <div class="lockup" id="lockup" role="img" aria-label="נעה · תוכן שמרגיש כמוך"></div>
     <p class="sub">ניהול סושיאל לקליניקות אסתטיקה. מבפנים.</p>
     <div class="ctas"><a href="#work" class="btn dark">לתיק העבודות</a><a href="#contact" class="btn line">בואי נכיר</a></div>
   </div>
@@ -133,14 +129,15 @@
   <div class="phone"><div class="screen" id="screen"></div></div>
 </div>
 
-<script src="js/noa.js?v=2"></script>
-<script src="js/clinics.js?v=3"></script>
+<script src="js/noa.js?v=3"></script>
+<script src="js/clinics.js?v=4"></script>
 <script>
 (async()=>{
   await mountLogos();
   const hero=document.getElementById('hero'), top=document.getElementById('top');
-  const hand=await mountHand(document.getElementById('heroHand'));
-  setTimeout(()=>writeHand(hand,{speed:1,onDone:()=>{hero.classList.add('done');top.classList.remove('hide')}}),1900);
+  const lk=document.getElementById('lockup'); lk.innerHTML=await svgText('assets/noa-lockup.svg');
+  const lsvg=lk.querySelector('svg'); lsvg.classList.add('wordmark');
+  setTimeout(()=>writeHand(lsvg,{root:lsvg.querySelector('.hand'),speed:1,onDone:()=>{hero.classList.add('done');top.classList.remove('hide')}}),1900);
   handOnView();
 
   // clinics
