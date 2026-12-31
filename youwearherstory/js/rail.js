@@ -54,7 +54,7 @@ const RAIL=(()=>{
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const fabric=L=>{ const s=L[2].slice(0,2).map(x=>x[2]).join(' '); return /leather|suede/.test(s)?'leather':/denim|jeans|overalls|corduroy/.test(s)?'denim':/satin|slip|silk|velvet|lace/.test(s)?'silk':/knit|sweater|cardigan|turtleneck|wool/.test(s)?'knit':'cotton'; };
   const mk=(d,i,o)=>Object.assign({d,i,im:d.querySelector('img'),tex:null,a:[0,0,0],w:[0,0,0],lag:0,lw:0,h:0,mx:.5,my:.4,dx:0,dy:0,k:.88+((i*37)%25)/100,al:1,flex:1,soft:1,flutter:1,lazy:0},o);
-  const N=slots.map((d,i)=>{ const L=SLOTS[i].look; return mk(d,i,{mat:fabric(L),hv:62/(1-HG[L[0]]),hg:HG[L[0]]}); }); things.forEach(d=>N.push(mk(d,N.length,{mat:d._t.k==='veil'?'silk':d._t.k==='sweater'||d._t.k==='body'?'knit':'cotton',hg:{sweater:.089,body:.143,hanger:.327}[d._t.k]||0,...d._t.o})));
+  const N=slots.map((d,i)=>{ const L=SLOTS[i].look; return mk(d,i,{mat:fabric(L),hv:62/(1-HG[L[0]]),hg:HG[L[0]]}); }); things.forEach(d=>N.push(mk(d,N.length,{mat:d._t.k==='veil'?'silk':d._t.k==='sweater'||d._t.k==='body'?'knit':'cotton',hg:{sweater:.0887,body:.155,hanger:.327}[d._t.k]||0,...d._t.o})));
   /* every hanger gets the same wire hook, drawn to the size of the rod: it goes up in front of it, over the top, and down behind it */
   const WIRE=.36, NECK=.02;
   function hooked(n){ const im=n.im, w=im.naturalWidth, h=im.naturalHeight, c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(im,0,0);

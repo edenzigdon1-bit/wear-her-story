@@ -37,8 +37,16 @@ const SFX=(()=>{
       g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.035,t+.004); g.gain.exponentialRampToValueAtTime(.0001,t+.06); s.connect(g); g.connect(out); s.start(t); s.stop(t+.07); }); } }); },
     // the answering machine beeps
     beep(){ if(!ok()) return; const t=A.currentTime, s=A.createOscillator(), g=A.createGain(); s.type='sine'; s.frequency.value=1000; g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.06,t+.01); g.gain.setValueAtTime(.06,t+.42); g.gain.exponentialRampToValueAtTime(.0001,t+.48); s.connect(g); g.connect(out); s.start(t); s.stop(t+.5); },
-    // six strings under a thumb
-    strum(){ if(!ok()) return; [82.4,110,146.8,196,246.9,329.6].forEach((f,i)=>{ const t=A.currentTime+i*.035; [1,2,3].forEach(k=>{ const s=A.createOscillator(), g=A.createGain(); s.type=k===1?'triangle':'sine'; s.frequency.value=f*k*(1+k*.0006); g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.05/(k*k),t+.006); g.gain.exponentialRampToValueAtTime(.0001,t+1.9/k); s.connect(g); g.connect(out); s.start(t); s.stop(t+2); }); }); },
+    // a guitar: every note is a plucked string (noise in a loop as long as the string, that softens as it rings)
+    pluck(f,at,v=.5){ if(!ok()) return; const R=A.sampleRate, n=Math.round(R/f-.5), len=Math.round(R*2.6), b=A.createBuffer(1,len,R), d=b.getChannelData(0); let q=0;
+      for(let i=0;i<n;i++){ q+=((Math.random()*2-1)-q)*.55; d[i]=q; } const p=Math.max(1,Math.round(n*.18)); for(let i=n-1;i>=p;i--) d[i]-=d[i-p]*.6;
+      const k=Math.pow(.001,1/(f*2.9)); for(let i=n;i<len;i++) d[i]=k*(.5*d[i-n]+.5*d[i-n+1>i-1?i-n:i-n+1]);
+      const s=A.createBufferSource(), g=A.createGain(), l=A.createBiquadFilter(), w=A.createBiquadFilter(); s.buffer=b; s.playbackRate.value=f*(n+.5)/R; l.type='lowpass'; l.frequency.value=3600; w.type='peaking'; w.frequency.value=190; w.gain.value=5; w.Q.value=.8; g.gain.value=v*1.7; g.gain.setTargetAtTime(0,A.currentTime+at+2.1,.12);
+      s.connect(l); l.connect(w); w.connect(g); g.connect(out); s.start(A.currentTime+at); s.stop(A.currentTime+at+2.6); },
+    // a little fingerpicked tune, written for this site
+    tune(){ if(!ok()) return; const N={C3:130.8,E3:164.8,F3:174.6,G2:98,G3:196,A2:110,A3:220,B3:246.9,C4:261.6,D4:293.7,E4:329.6,F4:349.2,G4:392,A4:440,B4:493.9,C5:523.3};
+      const bars=[['C3',['G3','E4','C4','G4','E4','C4','D4']],['A2',['E3','C4','A3','E4','C4','A3','B3']],['F3',['C4','F4','A3','A4','F4','C4','E4']],['G2',['D4','G3','B3','D4','G4','B4','D4']]], t=.215;
+      bars.forEach(([lo,up],i)=>{ this.pluck(N[lo],i*8*t,.62); up.forEach((n,j)=>this.pluck(N[n],(i*8+j+1)*t+(j%2?.012:0),.34+(j%2?.1:0))); }); ['C3','G3','C4','E4','G4','C5'].forEach((n,i)=>this.pluck(N[n],32*t+i*.045,.42)); },
     paper(){ burst({f:3400,to:1900,q:.7,len:.2,rise:.05,v:.05}); burst({f:4200,q:.9,len:.09,v:.04,at:.14}); },
     thud(){ burst({type:'lowpass',f:190,q:1,len:.18,v:.4}); burst({f:900,q:1,len:.06,v:.05}); },
     // coffee pouring out

@@ -260,12 +260,21 @@ img.comer.roll{transform-origin:50% 92%}
 .poster .hz[data-k="h-nameplate"] > img{position:absolute;top:0;width:11.18%;height:71.1%}
 .hz .cl{left:0;transform-origin:44% 0}.hz .cr{right:0;transform-origin:56% 0}
 .hz .pl{position:absolute;left:0;top:69.1%;width:100%;height:30.9%}.poster .hz .pl img{width:100%;height:100%}
-.hz .pl i{position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,250,230,0) 42%,rgba(255,250,230,.6) 50%,rgba(255,250,230,0) 58%) 50% 0/300% 100% no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.hz .pl i{position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,250,230,0) 42%,rgba(255,250,230,.38) 50%,rgba(255,250,230,0) 58%) 50% 0/300% 100% no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
 /* the sketches */
 .poster .hz .sk{position:absolute;transform-origin:50% 0}
 .poster .hz .ln{position:relative;pointer-events:none}
+/* the résumé and its clip */
+.poster .hz[data-k="h-resume"]{aspect-ratio:587/900}
+.poster .hz .rp{position:absolute;left:0;top:13.33%;width:100%;height:86.67%;transform-origin:50% 0}
+.poster .hz .rc{position:absolute;inset:0;width:100%;height:100%;filter:none;pointer-events:none}
+.poster .check{position:absolute;z-index:3;width:6.6vh;height:9vh;pointer-events:none;background:repeating-linear-gradient(rgba(120,160,190,.0) 0 .82vh,rgba(120,160,190,.55) .82vh .9vh) 0 2.4vh/100% 100% no-repeat,#f4efdf;box-shadow:0 .4vh .8vh rgba(20,10,20,.18)}
+.poster .check b{display:block;font:700 .82vh/2.3vh var(--serif);letter-spacing:.06em;text-align:center;color:#c8463c}
+canvas.blk{position:absolute;z-index:5;pointer-events:none;filter:drop-shadow(.3vh 1vh .9vh rgba(20,8,14,.32))}
+.hz .msg{position:absolute;left:67%;top:41.5%;width:.75vh;height:.75vh;border-radius:50%;background:#ff3b2a;box-shadow:0 0 .7vh .2vh rgba(255,60,40,.8);animation:led 1.8s steps(1) infinite}
+.hz.talk .msg{animation-duration:.24s}
 /* the table with the trifle, the box, and the others that stand */
-.floor .trifle{position:absolute;left:50%;bottom:95.5%;width:auto;height:44%;margin-left:-15.8%;transform:translateX(-26%)}
+.floor .trifle{position:absolute;left:50%;bottom:95.5%;width:auto;height:56.4%;transform:translateX(-50%)}
 .floor .lamp{position:absolute;left:40%;top:12%;width:26vh;height:26vh;margin:-6vh 0 0 -13vh;border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.75),rgba(255,214,120,.25) 40%,rgba(255,214,120,0) 68%);opacity:0;pointer-events:none;mix-blend-mode:screen}
 .floor.wob .lamp{animation:lampon 2.5s linear}
 @keyframes lampon{0%,3%,6%{opacity:0}2%,4%,8%,80%{opacity:1}100%{opacity:0}}
@@ -280,7 +289,7 @@ img.comer.roll{transform-origin:50% 92%}
 @keyframes strum{12%{transform:rotate(-3deg)}30%{transform:rotate(2.2deg)}50%{transform:rotate(-1.3deg)}72%{transform:rotate(.6deg)}100%{transform:none}}
 .floor[data-k="table"].wob img:first-child{animation:none}
 .floor[data-k="table"].wob .trifle{animation:jelly 1.2s ease-out}
-@keyframes jelly{0%,100%{transform:translateX(-26%)}12%{transform:translateX(-26%) scale(1.05,.94)}28%{transform:translateX(-26%) scale(.96,1.05) skewX(3deg)}46%{transform:translateX(-26%) scale(1.03,.97) skewX(-2.4deg)}66%{transform:translateX(-26%) scale(.99,1.02) skewX(1.4deg)}}
+@keyframes jelly{0%,100%{transform:translateX(-50%)}12%{transform:translateX(-50%) scale(1.05,.94)}28%{transform:translateX(-50%) scale(.96,1.05) skewX(3deg)}46%{transform:translateX(-50%) scale(1.03,.97) skewX(-2.4deg)}66%{transform:translateX(-50%) scale(.99,1.02) skewX(1.4deg)}}
 .floor[data-k="suit"].wob img{animation:hop .8s ease-out}
 @keyframes hop{22%{transform:translateY(-3vh) rotate(-4deg)}46%{transform:none}60%{transform:translateY(-.8vh) rotate(1.4deg)}76%{transform:none}}
 /* steam from her cup */
