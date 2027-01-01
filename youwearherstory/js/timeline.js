@@ -118,17 +118,37 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-addEventListener('wheel',()=>{ pend=-1; },{passive:true});   // scrolling on changes your mind
+addEventListener('wheel',()=>{ pend=-1; goal=null; },{passive:true}); addEventListener('pointerdown',()=>{ goal=null; cancelAnimationFrame(glide); gliding=false; },true);   // scrolling on changes your mind
 // a resize keeps you in front of the same look
 addEventListener('resize',()=>{ if(innerWidth===VW&&probe.offsetHeight===VH){ SH=$('stage').clientHeight; return; }   // only the address bar: nothing moves
   const i=wearing!==null?wearing:centerI, on=i>=0&&Math.abs(slots[i]._c-railX(cur)-VW/2)<slots[0].offsetWidth*.5, part=range?railX(cur)/range:0; layout();
   cur=on?yFor(i):yOf(part*range); scrollTo(0,cur); });
 
+/* ---------- a finger pushes the rail itself, left and right ----------
+   The rail stays under the finger, and a flick lets it run on and come to rest. Up and down is still the scrolling of the page (touch-action:pan-y). */
+let drag=null, glide=0, gliding=false, dragEnd=0;
+const view=$('view'), push=y=>{ const m=document.documentElement.scrollHeight-innerHeight; y=clamp(y,0,Math.min(m,range/PACE)); scrollTo(0,y); cur=y; return y; };
+view.addEventListener('pointerdown',e=>{ if(e.pointerType!=='touch'||!e.isPrimary) return; cancelAnimationFrame(glide); gliding=false; drag=null; if(wearing!==null||document.body.classList.contains('locked')) return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,from:0,on:false,t:[[e.timeStamp,e.clientX]]}; });
+addEventListener('pointermove',e=>{ const d=drag; if(!d||e.pointerId!==d.id) return; const dx=e.clientX-d.x, dy=e.clientY-d.y;
+  if(!d.on){ if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy)) return; d.on=true; d.x=e.clientX; d.from=cur; pend=-1; d.t=[]; }
+  d.t.push([e.timeStamp,e.clientX]); while(d.t.length>2&&e.timeStamp-d.t[0][0]>90) d.t.shift();
+  push(d.from-(e.clientX-d.x)/PACE); });
+const letGo=e=>{ const d=drag; if(!d||e.pointerId!==d.id) return; drag=null; if(!d.on) return; dragEnd=performance.now();
+  const a=d.t[0], dt=(e.timeStamp-a[0])/1000, v=e.type==='pointerup'&&d.t.length>1&&dt>.005?clamp(-(d.t[d.t.length-1][1]-a[1])/dt/PACE,-3200,3200):0, y=cur, last=performance.now();
+  // where it would come to rest; if a look hangs close to that place, it rests exactly in front of the look
+  let to=clamp(y+v/2.4,0,range/PACE), best=-1, bd=slots[0].offsetWidth*.55; const c=to*PACE+VW/2; slots.forEach((q,i)=>{ const dd=Math.abs(q._c-c); if(dd<bd){ bd=dd; best=i; } }); if(best>=0) to=yFor(best);
+  const far=to-y, k=clamp(v/far||4,2.2,5); if(Math.abs(far)<1) return; gliding=true;
+  (function run(){ glide=requestAnimationFrame(now=>{ if(wearing!==null){ gliding=false; return; } const left=far*Math.exp(-k*Math.max(0,now-last)/1000); if(Math.abs(left)<.6){ push(to); gliding=false; return; } push(to-left); run(); }); })(); };
+addEventListener('pointerup',letGo); addEventListener('pointercancel',letGo);
+view.addEventListener('click',e=>{ if(performance.now()-dragEnd<350){ e.stopPropagation(); e.preventDefault(); } },true);      // the end of a push is not a press
+
 // settle gently onto the nearest look when the scrolling stops
-let idleT=0;
+let idleT=0, goal=null, goalT=0;     // goal: the season you asked for. Nothing stops you on the way to it, only your own hand
 addEventListener('scroll',()=>{ clearTimeout(idleT); idleT=setTimeout(snap,220); },{passive:true});
 function yFor(i){ return yOf(slots[i]._c-VW/2); }
-function snap(){ if(document.body.classList.contains('locked')) return; const SW=slots[0].offsetWidth, c=railX(scrollY)+VW/2;
+function snap(){ if(gliding||drag||document.body.classList.contains('locked')) return; const SW=slots[0].offsetWidth, c=railX(scrollY)+VW/2;
+  if(goal!==null){ if(Math.abs(scrollY-goal)>4&&performance.now()<goalT){ scrollTo({top:goal,behavior:'smooth'}); return; } goal=null; }
   let bi=-1,bd=1e9; slots.forEach((d,i)=>{ const dd=Math.abs(d._c-c); if(dd<bd){bd=dd;bi=i;} });
   if(bi>=0 && bd<SW*.55 && bd>2) scrollTo({top:yFor(bi),behavior:'smooth'}); }
 // horizontal trackpad gestures move the rail too
@@ -143,7 +163,7 @@ function step(dir){ pend=-1;
   aimT=now; if(i>=slots.length){ aim=-1; scrollTo({top:yOf(range),behavior:'smooth'}); return; } aim=Math.max(i,0); scrollTo({top:yFor(aim),behavior:'smooth'}); }
 
 /* ---------- the seasons: the label opens into all five, and takes you there ---------- */
-const labels=ERAS.map((e,i)=>{ const b=document.createElement('button'); b.textContent=e.ss; b.onclick=()=>{ pend=-1; b.blur(); const L=$('label'); if(PHONE&&!L.classList.contains('open')){ L.classList.add('open'); return; } L.classList.remove('open'); scrollTo({top:yOf(ERA_AT[i].ps),behavior:'smooth'}); }; $('label').appendChild(b); return b; });
+const labels=ERAS.map((e,i)=>{ const b=document.createElement('button'); b.textContent=e.ss; b.onclick=()=>{ pend=-1; b.blur(); const L=$('label'); if(PHONE&&!L.classList.contains('open')){ L.classList.add('open'); return; } L.classList.remove('open'); goal=yOf(ERA_AT[i].ps); goalT=performance.now()+6000; scrollTo({top:goal,behavior:'smooth'}); }; $('label').appendChild(b); return b; });
 
 addEventListener('pointerdown',ev=>{ if(!ev.target.closest('#label')) $('label').classList.remove('open'); });   // on a phone the first touch opens the seasons, a touch elsewhere closes them
 

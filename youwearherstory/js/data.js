@@ -3,7 +3,7 @@ const SCENES=[1,2,3,4,5].map(n=>`assets/scenes/${n}.webp`);   // the coffee hous
 const SCENES_V=[1,2,3,4,5].map(n=>`assets/video/scene${n}.mp4`);   // and the same places as films, with her in them
 const SCENES_X=[.355,.78,.465,.38,.49];   // the middle of what a narrow mirror shows, so she stands beside you and not behind you
 /* where each kind of picture lives */
-const VER='1798834048';
+const VER='1798835085';
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;
 const $=id=>document.getElementById(id);
