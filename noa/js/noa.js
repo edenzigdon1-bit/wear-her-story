@@ -26,7 +26,7 @@ async function mountHand(el){
   svg.style.visibility = 'hidden';
   return svg;
 }
-function writeHand(svg, { speed = 1, onDone, root } = {}){
+function writeHand(svg, { speed = 1, onDone, root, sound = true } = {}){
   const defs = document.createElementNS(NS, 'defs'); svg.prepend(defs);
   const items = [...(root || svg).querySelectorAll('path')].map(p => ({ p, b: p.getBBox() }))
     .sort((a, c) => (c.b.x + c.b.width) - (a.b.x + a.b.width));
@@ -55,6 +55,7 @@ function writeHand(svg, { speed = 1, onDone, root } = {}){
     for (const it of items){
       let k = Math.min(1, Math.max(0, (pos - it.start) / it.len));
       if (k < 1) done = false;
+      if (k > 0 && !it.played){ it.played = 1; if (sound) Pen.stroke(it.len / unitsPerMs); }
       k = 1 - Math.pow(1 - k, 1.6);
       const w = (it.b.width + 2) * k;
       it.r.setAttribute('x', it.b.x + it.b.width + 1 - w); it.r.setAttribute('width', w);
@@ -65,7 +66,7 @@ function writeHand(svg, { speed = 1, onDone, root } = {}){
 /* write when scrolled into view */
 function handOnView(){
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting && e.target._svg && !e.target._w){ e.target._w = 1; writeHand(e.target._svg, { speed: 1.25 }); }
+    if (e.isIntersecting && e.target._svg && !e.target._w){ e.target._w = 1; writeHand(e.target._svg, { speed: 1.25, sound: false }); }
   }), { threshold: .6 });
   document.querySelectorAll('[data-hand][data-onview]').forEach(async el => { el._svg = await mountHand(el); io.observe(el); });
 }
@@ -93,4 +94,46 @@ function toast(msg){
   let t = document.querySelector('.toast');
   if (!t){ t = document.createElement('div'); t.className = 'toast'; document.body.append(t); }
   t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 3200);
+}
+
+/* Soft pen-on-paper sound, made in the browser (no files). Quiet by design. */
+const Pen = {
+  ctx: null, on: false, buf: null,
+  start(){
+    try {
+      this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      this.ctx.resume(); this.on = true;
+      const n = this.ctx.sampleRate * 2, b = this.ctx.createBuffer(1, n, this.ctx.sampleRate), d = b.getChannelData(0);
+      let last = 0; for (let i = 0; i < n; i++){ const w = Math.random() * 2 - 1; last = (last + .04 * w) / 1.04; d[i] = w * .6 + last * 3; }
+      this.buf = b;
+    } catch(_){ this.on = false; }
+  },
+  stroke(ms){
+    if (!this.on || !this.buf) return;
+    const c = this.ctx, t = c.currentTime, dur = Math.min(.9, Math.max(.12, ms / 1000));
+    const src = c.createBufferSource(); src.buffer = this.buf;
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600 + Math.random() * 1400; bp.Q.value = .9;
+    const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 900;
+    const g = c.createGain(); const v = .05;
+    g.gain.setValueAtTime(0, t);
+    // a few small pressure changes inside one letter, like a real pen
+    const steps = Math.max(2, Math.round(dur / .07));
+    for (let i = 1; i <= steps; i++) g.gain.linearRampToValueAtTime(v * (.45 + Math.random() * .55), t + dur * i / steps * .95);
+    g.gain.linearRampToValueAtTime(0, t + dur + .04);
+    src.connect(bp).connect(hp).connect(g).connect(c.destination);
+    src.start(t, Math.random() * 1.2); src.stop(t + dur + .1);
+  }
+};
+
+/* keep at least two words on the last line of any paragraph */
+function noWidows(sel = 'p, h2, h3, li, label, .lede'){
+  document.querySelectorAll(sel).forEach(el => {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let lastText = null, n;
+    while ((n = walker.nextNode())) if (n.nodeValue.trim()) lastText = n;
+    if (!lastText) return;
+    const v = lastText.nodeValue.replace(/\s+$/, ''), words = v.split(' ');
+    if (words.length < 3) return;
+    const tail = words.slice(-2).join('\u00A0'), keep = words.slice(0, -2).join(' ');
+    lastText.nodeValue = keep + ' ' + tail + lastText.nodeValue.slice(v.length);
+  });
 }

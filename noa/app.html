@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#E7D6B0">
+<title>נעה · האזור האישי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Frank+Ruhl+Libre:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Playfair+Display:ital,wght@0,500;1,400&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/noa.css?v=4">
+<style>
+  body{min-height:100vh;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:5vw;padding:40px 5vw}
+  .side{max-width:360px}
+  .side.r{justify-self:end}.side.l{justify-self:start}
+  .side .kicker{display:block;margin-bottom:10px}
+  .side h1{font-size:clamp(34px,3vw,48px);line-height:1.1;margin-bottom:16px}
+  .side p{font-size:18px;line-height:1.65;margin-bottom:16px}
+  .side ul{list-style:none;display:grid;gap:10px;font-size:17px}
+  .side li::before{content:"✦ ";color:var(--terra)}
+  .side a.btn{margin-top:10px}
+  .dev{width:390px;height:min(844px,92vh);border-radius:56px;background:#111;padding:11px;box-shadow:0 60px 120px -40px rgba(62,42,30,.6),inset 0 0 0 2px #333}
+  .app{width:100%;height:100%;border-radius:46px;overflow:hidden;background:var(--milk);position:relative;display:flex;flex-direction:column}
+  .app .island{position:absolute;top:10px;left:50%;translate:-50% 0;width:32%;height:28px;border-radius:20px;background:#111;z-index:9}
+  .view{flex:1;overflow-y:auto;scrollbar-width:none;padding:58px 18px 100px;animation:vin .5s var(--ease)}
+  .view::-webkit-scrollbar{display:none}
+  @keyframes vin{from{opacity:0;transform:translateY(14px)}}
+  .tabs{position:absolute;bottom:0;inset-inline:0;height:84px;padding:10px 10px 22px;background:rgba(250,245,234,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(94,65,47,.1);display:grid;grid-template-columns:repeat(5,1fr)}
+  .tabs[hidden]{display:none}
+  .tabs button{display:grid;justify-items:center;gap:3px;font-size:11.5px;color:var(--brown);opacity:.55;transition:.25s}
+  .tabs button span{font-size:20px;line-height:1}
+  .tabs button.on{opacity:1;font-weight:700}
+  .tabs button.on span{color:var(--terra)}
+  .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .hd h2{font-size:26px;line-height:1.1}
+  .hd small{display:block;font-size:14px;opacity:.6;font-weight:400;margin-top:3px}
+  .hd .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;overflow:hidden;flex:none}
+  .hd .av svg{width:92%}
+  .card{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 1px 0 rgba(94,65,47,.06),0 8px 24px -16px rgba(94,65,47,.35)}
+  .card h3{font-size:17px;margin-bottom:4px}
+  .card p{font-size:14.5px;line-height:1.5;opacity:.85}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--paper);color:var(--rust);margin-bottom:8px}
+  .row{display:flex;gap:10px;align-items:center}
+  .note{background:var(--brown);color:var(--cream)}
+  .note p{opacity:.95;font-size:15.5px}
+  .note .from{display:flex;gap:8px;align-items:center;font-size:13px;opacity:.8;margin-top:10px}
+  .note .from svg{width:18px}
+  .big{font-size:34px;font-weight:700;color:var(--terra);line-height:1}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .two .card{margin:0}
+  .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-4px -18px 14px;padding:0 18px}
+  .chips button{flex:none;border:1.5px solid rgba(94,65,47,.2);border-radius:30px;padding:7px 14px;font-size:14px;font-weight:600}
+  .chips button.on{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+  .who{font-size:12px;opacity:.6;margin-top:8px}
+  .ig-share{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
+  .ig-share .thumb{aspect-ratio:4/5;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:700;text-align:center;padding:4px;line-height:1.15}
+  .add{position:sticky;bottom:0;display:flex;gap:8px;padding-top:8px}
+  .add input{flex:1;font:inherit;font-size:15px;border:1.5px solid rgba(94,65,47,.2);border-radius:30px;padding:11px 16px;background:#fff;outline:none}
+  .add button{width:46px;height:46px;border-radius:50%;background:var(--terra);color:#fff;font-size:22px;flex:none}
+  .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:16px}
+  .days button{border-radius:14px;padding:8px 0;font-size:12px;display:grid;gap:2px;background:#fff}
+  .days button b{font-size:17px}
+  .days button.on{background:var(--brown);color:var(--cream)}
+  .days button i{width:5px;height:5px;border-radius:50%;background:var(--terra);margin:0 auto;display:block;font-style:normal}
+  .slot{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center}
+  .slot .time{font-weight:700;font-size:15px}
+  .status{font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap}
+  .s-ok{background:#E3EBDD;color:#4C6A3C}.s-edit{background:#F6E6D0;color:#8B5A1E}.s-wait{background:#F3DCD6;color:var(--rust)}
+  .approve{margin-top:10px;width:100%;border-radius:14px;padding:10px;background:var(--brown);color:var(--cream);font-weight:700;font-size:14px}
+  .check{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(94,65,47,.08);font-size:15px;cursor:pointer}
+  .check i{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--terra);display:grid;place-items:center;font-style:normal;color:#fff;font-size:13px;flex:none;transition:.2s}
+  .check.done i{background:var(--terra)}
+  .check.done span{text-decoration:line-through;opacity:.5}
+  .tl{display:grid;gap:0}
+  .tl div{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:8px 0;font-size:15px;border-inline-start:2px solid var(--paper);padding-inline-start:12px;position:relative}
+  .tl div::before{content:"";position:absolute;right:-6px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--terra)}
+  .tl b{font-size:14px}
+  .igwrap{margin:-58px -18px -100px;height:calc(100% + 158px)}
+  .igwrap .ig{padding-top:48px;height:100%;background:#fff}
+  .login{padding:70px 22px 30px;display:flex;flex-direction:column;gap:14px;height:100%}
+  .login .mk{width:58px;margin-bottom:6px}
+  .login h2{font-size:30px;line-height:1.1}
+  .login p{font-size:16px;opacity:.75;margin-bottom:6px}
+  .login .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .login .pick button{aspect-ratio:1;border-radius:20px;display:grid;place-items:center;padding:10px;transition:transform .3s var(--ease)}
+  .login .pick button:hover{transform:scale(1.03)}
+  .login .pick svg{width:100%}
+  .login small{font-size:12.5px;opacity:.55;text-align:center;margin-top:auto}
+  .toast{bottom:auto;top:30px}
+  @media (max-width:900px){
+    body{display:block;padding:0}
+    .side{display:none}
+    .dev{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}
+    .app{border-radius:0}.app .island{display:none}
+    .view{padding-top:calc(24px + env(safe-area-inset-top))}
+  }
+</style>
+</head>
+<body>
+<div class="curtain"></div>
+<aside class="side r">
+  <span class="kicker">האזור האישי</span>
+  <h1>הפתק המשותף שלנו</h1>
+  <p>לכל קליניקה יש מקום אחד שבו אנחנו עובדות יחד, מהטלפון או מהמחשב.</p>
+  <a href="index.html" data-page class="btn line">→ חזרה לאתר</a>
+</aside>
+<div class="dev"><div class="app" id="app"><div class="island"></div><div class="view" id="view"></div><nav class="tabs" id="tabs" hidden></nav></div></div>
+<aside class="side l">
+  <ul>
+    <li>רעיונות של שתינו במקום אחד</li>
+    <li>פוסטים ששמרת באינסטגרם ושלחת לי</li>
+    <li>יום הצילום וההכנות אליו</li>
+    <li>לוח תוכן ואישור פוסטים</li>
+    <li>האסטרטגיה, בשפה פשוטה</li>
+    <li>העמוד שלך באינסטגרם</li>
+  </ul>
+</aside>
+
+<script src="js/noa.js?v=4"></script>
+<script src="js/clinics.js?v=5"></script>
+<script>
+const FIRST={maya:'מאיה',velvet:'אורית',elle:'אלה',shaked:'שקד'};
+const MARK=`<svg viewBox="208.5 230 31 29"><g fill="#B3796C"><g transform="translate(220 231)"><path opacity=".5" d="M 5.160156 18.367188 C 7.371094 17.582031 8.492188 15.230469 7.707031 13.019531 C 7.03125 11.109375 5.621094 10.109375 3.984375 10.136719 C 3.089844 10.148438 2.28125 9.621094 1.980469 8.78125 L 0.140625 3.617188 C -0.0742188 3.007812 0.242188 2.335938 0.855469 2.121094 L 3.707031 1.109375 L 4.378906 0.871094 C 4.988281 0.65625 5.660156 0.972656 5.875 1.582031 L 11.78125 18.242188 C 13.136719 22.070312 11.785156 24.902344 7.957031 26.261719 Z"/></g><g transform="translate(216 238)"><path opacity=".5" d="M 9.160156 11.359375 C 8.375 9.152344 9.496094 6.796875 11.707031 6.015625 C 13.617188 5.335938 15.28125 5.800781 16.292969 7.085938 C 16.84375 7.789062 17.765625 8.089844 18.609375 7.792969 L 23.765625 5.972656 C 24.382812 5.757812 24.703125 5.082031 24.488281 4.464844 L 23.480469 1.621094 L 23.246094 0.957031 C 23.027344 0.34375 22.351562 0.0195312 21.734375 0.238281 L 5.085938 6.140625 C 1.257812 7.5 -0.0898438 10.332031 1.265625 14.160156 Z"/></g><path d="M 217.269531 252.171875 C 219.9375 259.683594 227.957031 257.261719 227.957031 257.261719 L 225.160156 249.359375 Z"/></g></svg>`;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+
+let C=null, tab='home', noteFilter='all';
+const view=document.getElementById('view'), tabs=document.getElementById('tabs');
+const TABS=[['home','⌂','בית'],['note','✎','הפתק'],['plan','▦','לוח תוכן'],['shoot','◉','יום צילום'],['ig','◫','אינסטגרם']];
+
+function notes(){
+  const def=[
+    {k:'idea',who:'נעה',t:'סדרה: ״שאלה מחדר ההמתנה״',x:'כל שבוע שאלה אחת ששמעת השבוע, ואת עונה עליה מול המצלמה. 30 שניות, בלי הכנה מיוחדת.'},
+    {k:'ig',who:FIRST[C.key],t:'ראיתי את זה ואהבתי את האווירה',x:'ריל של קליניקה בפריז, צילום מלמעלה על מגש הכלים.',c:'#8E5E54',lbl:'ריל'},
+    {k:'idea',who:FIRST[C.key],t:'להראות את הקפה שאנחנו מגישות',x:'המטופלות תמיד מדברות על הקפה בהמתנה, אולי זה פוסט?'},
+    {k:'str',who:'נעה',t:'המטרה לרבעון הזה',x:'שמטופלות חדשות יכירו אותך לפני שהן מגיעות לייעוץ. לכן: פחות מבצעים, יותר את מדברת.'},
+    {k:'ig',who:FIRST[C.key],t:'פורמט שאולי מתאים לנו',x:'קרוסלה ״מיתוס / אמת״ על טיפולי עור.',c:'#5E412F',lbl:'קרוסלה'},
+    {k:'str',who:'נעה',t:'הקול שלך באינסטגרם',x:'חמה, מסבירה, בלי מילים רפואיות. מדברת כמו בייעוץ, לא כמו בפרסומת.'}
+  ];
+  return store.get('noa-notes-'+C.key,def);
+}
+function saveNotes(n){store.set('noa-notes-'+C.key,n)}
+
+function render(){
+  if(!C){ tabs.hidden=true; view.className='view'; view.innerHTML=loginHTML(); return }
+  tabs.hidden=false;
+  tabs.innerHTML=TABS.map(([k,i,l])=>`<button data-t="${k}" class="${k===tab?'on':''}"><span>${i}</span>${l}</button>`).join('');
+  view.style.animation='none'; view.offsetHeight; view.style.animation='';
+  view.scrollTop=0;
+  view.innerHTML=({home,note,plan,shoot,ig})[tab]();
+  noWidows('.view p, .view h3');
+}
+function head(title,sub){return `<div class="hd"><div><h2>${title}</h2><small>${sub}</small></div><div class="av" style="background:${C.bg}">${C.logo(C,1.3)}</div></div>`}
+
+function loginHTML(){
+  return `<div class="login"><div class="mk">${MARK}</div><h2>היי, טוב שבאת ✦</h2><p>בחרי את הקליניקה שלך כדי להיכנס לפתק המשותף.</p>
+   <div class="pick">${CLINICS.map((c,i)=>`<button data-c="${i}" style="background:${c.bg}" aria-label="${c.name}">${c.logo(c,1.15)}</button>`).join('')}</div>
+   <small>בגרסה האמיתית נכנסים עם מספר טלפון וקוד ב־SMS</small></div>`;
+}
+function home(){
+  const n=notes();
+  return head(`בוקר טוב, ${FIRST[C.key]}`,'יום שישי · 1 בינואר')+`
+  <div class="card note"><p>צילמתי אתמול את הריל על הקפה, יצא מקסים. מחכה לאישור שלך בלוח ✦</p><div class="from">${MARK}<span>נעה · לפני שעה</span></div></div>
+  <div class="two">
+    <div class="card"><span class="tag">יום צילום</span><div class="big">6</div><p>ימים. ההכנות מחכות לך</p></div>
+    <div class="card"><span class="tag">ממתין לאישור</span><div class="big">2</div><p>פוסטים בלוח השבוע</p></div>
+  </div>
+  <div class="card" data-go="plan" style="cursor:pointer"><span class="tag">עולה מחר · 19:00</span><h3>ריל: ״יום בקליניקה״</h3><p>60 שניות מהבוקר בקליניקה, מהקפה ועד המטופלת הראשונה.</p></div>
+  <div class="card" data-go="note" style="cursor:pointer"><span class="tag">בפתק</span><h3>${n.length} רעיונות ושיתופים</h3><p>האחרון: ״${n[n.length-1].t}״</p></div>
+  <div class="card" data-go="ig" style="cursor:pointer;display:flex;gap:12px;align-items:center"><div class="av" style="width:46px;height:46px;border-radius:50%;background:${C.bg};display:grid;place-items:center">${C.logo(C,1.3)}</div><div><h3>@${C.handle}</h3><p>לעמוד שלך באינסטגרם ←</p></div></div>`;
+}
+function note(){
+  const n=notes(), f=noteFilter;
+  const list=n.map((x,i)=>({...x,i})).filter(x=>f==='all'||x.k===f).reverse();
+  const lab={idea:'רעיון',ig:'מאינסטגרם',str:'אסטרטגיה'};
+  return head('הפתק המשותף','כל מה ששתינו חושבות עליו')+`
+  <div class="chips">${[['all','הכול'],['idea','רעיונות'],['ig','מאינסטגרם'],['str','אסטרטגיה']].map(([k,l])=>`<button data-f="${k}" class="${k===f?'on':''}">${l}</button>`).join('')}</div>
+  ${list.map(x=>x.k==='ig'
+    ?`<div class="card ig-share"><div class="thumb" style="background:${x.c}">${x.lbl}<br>▶</div><div><span class="tag">${lab.ig}</span><h3>${x.t}</h3><p>${x.x}</p><div class="who">${x.who} שיתפה מאינסטגרם</div></div></div>`
+    :`<div class="card"><span class="tag">${lab[x.k]}</span><h3>${x.t}</h3><p>${x.x}</p><div class="who">${x.who}</div></div>`).join('')}
+  <div class="card" style="background:var(--paper);box-shadow:none"><p>רואה משהו באינסטגרם? לוחצים על ״שיתוף״ ובוחרים ״נעה״, וזה נוחת כאן.</p></div>
+  <form class="add" id="add"><input id="idea" placeholder="רעיון חדש…" autocomplete="off"><button aria-label="הוספה">+</button></form>`;
+}
+const PLAN=[
+  {d:0,time:'19:00',type:'ריל',t:'יום בקליניקה',s:'wait'},
+  {d:1,time:'12:00',type:'סטורי',t:'שאלה מחדר ההמתנה',s:'ok'},
+  {d:2,time:'20:00',type:'קרוסלה',t:'3 דברים לפני טיפול',s:'edit'},
+  {d:4,time:'19:30',type:'ריל',t:'הקפה שלנו',s:'wait'},
+  {d:5,time:'10:00',type:'פוסט',t:'הכירו את הצוות',s:'ok'}
+];
+let day=0;
+function plan(){
+  const names=['ש׳','א׳','ב׳','ג׳','ד׳','ה׳','ו׳'], dates=[2,3,4,5,6,7,8];
+  const st={ok:['מוכן','s-ok'],edit:['בעריכה','s-edit'],wait:['ממתין לאישורך','s-wait']};
+  const items=PLAN.filter(p=>p.d===day);
+  return head('לוח תוכן','השבוע הקרוב')+`
+  <div class="days">${names.map((n,i)=>`<button data-d="${i}" class="${i===day?'on':''}">${n}<b>${dates[i]}</b>${PLAN.some(p=>p.d===i)?'<i></i>':'<span style="height:5px"></span>'}</button>`).join('')}</div>
+  ${items.length?items.map(p=>`<div class="card"><div class="slot"><span class="time">${p.time}</span><div><span class="tag">${p.type}</span><h3>${p.t}</h3></div><span class="status ${st[p.s][1]}">${st[p.s][0]}</span></div>${p.s==='wait'?`<button class="approve" data-ap="${PLAN.indexOf(p)}">מאשרת ✓</button>`:''}</div>`).join('')
+   :`<div class="card"><p>אין כלום ביום הזה. יום חופש לפיד ✦</p></div>`}
+  <div class="card" style="background:var(--paper);box-shadow:none"><h3>השבוע בקצרה</h3><p>2 ריל, קרוסלה, סטורי ופוסט צוות. ריל ביום שלישי כי אז המטופלות שלך הכי פעילות.</p></div>`;
+}
+const PREP=['לסדר את חדר הטיפולים ולהוריד דברים מהמדפים','חולצה בצבע אחיד, בלי לוגו גדול','2 מטופלות שהסכימו להצטלם (עם טופס אישור)','לחשוב על 3 שאלות שהכי שואלים אותך','קפה מוכן, בשביל הריל על הקפה'];
+function shoot(){
+  const done=store.get('noa-prep-'+C.key,[]);
+  return head('יום צילום','חמישי, 7 בינואר · בקליניקה')+`
+  <div class="card note"><p>יום רגוע, בלי לחץ. אני מביאה תאורה ומיקרופון, את מביאה את עצמך.</p><div class="from">${MARK}<span>נעה</span></div></div>
+  <div class="card"><h3>ההכנות שלך</h3>${PREP.map((p,i)=>`<div class="check ${done.includes(i)?'done':''}" data-c="${i}"><i>✓</i><span>${p}</span></div>`).join('')}</div>
+  <div class="card"><h3>לוח הזמנים</h3><div class="tl">
+    <div><b>09:00</b><span>מגיעה, מסתובבות בקליניקה</span></div>
+    <div><b>09:30</b><span>ריל ״יום בקליניקה״</span></div>
+    <div><b>10:30</b><span>3 שאלות מול המצלמה</span></div>
+    <div><b>11:30</b><span>טיפול עם מטופלת (באישורה)</span></div>
+    <div><b>12:30</b><span>תמונות צוות ופרטים</span></div></div></div>`;
+}
+function ig(){return `<div class="igwrap">${igHTML(C).replace('<div class="island"></div>','')}</div>`}
+
+view.addEventListener('click',e=>{
+  const t=e.target;
+  const pick=t.closest('[data-c]');
+  if(!C&&pick){C=CLINICS[+pick.dataset.c];tab='home';render();return}
+  const go=t.closest('[data-go]'); if(go){tab=go.dataset.go;render();return}
+  const f=t.closest('[data-f]'); if(f){noteFilter=f.dataset.f;render();return}
+  const d=t.closest('[data-d]'); if(d){day=+d.dataset.d;render();return}
+  const ap=t.closest('[data-ap]'); if(ap){PLAN[+ap.dataset.ap].s='ok';toast('אישרת ✓ נעה קיבלה הודעה');render();return}
+  const ch=t.closest('.check'); if(ch){let done=store.get('noa-prep-'+C.key,[]);const i=+ch.dataset.c;done=done.includes(i)?done.filter(x=>x!==i):[...done,i];store.set('noa-prep-'+C.key,done);ch.classList.toggle('done');return}
+});
+view.addEventListener('submit',e=>{
+  e.preventDefault(); const v=document.getElementById('idea').value.trim(); if(!v)return;
+  const n=notes(); n.push({k:'idea',who:FIRST[C.key],t:v,x:'נוסף עכשיו'}); saveNotes(n); noteFilter='all'; render(); toast('נוסף לפתק ✦');
+});
+tabs.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;render()}});
+// allow ?c=maya to open a clinic directly
+const q=new URLSearchParams(location.search).get('c'); if(q){C=CLINICS.find(c=>c.key===q)||null}
+render(); curtainLinks(); noWidows('.side p');
+</script>
+</body>
+</html>

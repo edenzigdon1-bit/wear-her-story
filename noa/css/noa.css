@@ -181,3 +181,24 @@ section{position:relative}
   .sheet{grid-template-columns:1fr;overflow:auto;padding:90px 6vw}
   .phone{width:min(340px,82vw)}
 }
+
+/* ---- v4 ---- */
+p,li,.lede,label{text-wrap:pretty} h1,h2,h3{text-wrap:balance}
+.me{padding:20vh 0 20vh}
+.me .big{font-size:clamp(28px,3.3vw,52px);line-height:1.45;font-weight:600;max-width:none;letter-spacing:-.005em}
+.me .big span{opacity:.16;transition:opacity .5s var(--ease),color .5s}
+.me .big span.lit{opacity:1}
+.xpand{will-change:clip-path}
+.work .clinics{transform:translateY(calc((1 - var(--k,1)) * 60px))}
+.contact .grid{transform:translateY(calc((1 - var(--k,1)) * 50px))}
+.step{position:relative;border-top:0}
+.step::before{content:"";position:absolute;top:0;right:0;left:0;height:1.5px;background:var(--brown);transform:scaleX(0);transform-origin:right;transition:transform 1.2s var(--ease)}
+.step.in::before{transform:scaleX(1)}
+.sheet .phone{transition:transform 1s var(--ease),opacity .5s}
+.sheet.to-next .phone{transform:translateX(-70vw) rotate(-8deg);opacity:0;transition:transform .5s cubic-bezier(.6,0,.8,.4),opacity .4s}
+.sheet.to-prev .phone{transform:translateX(70vw) rotate(8deg);opacity:0;transition:transform .5s cubic-bezier(.6,0,.8,.4),opacity .4s}
+.sheet.from-next .phone{transform:translateX(70vw) rotate(8deg);opacity:0;transition:none}
+.sheet.from-prev .phone{transform:translateX(-70vw) rotate(-8deg);opacity:0;transition:none}
+.sheet.to-next .story,.sheet.to-prev .story{opacity:0;transform:translateY(-20px);transition:.35s}
+.sheet.from-next .story,.sheet.from-prev .story{opacity:0;transform:translateY(24px);transition:none}
+.screen,.screen :not(svg,svg *){font-family:'Assistant',sans-serif!important}

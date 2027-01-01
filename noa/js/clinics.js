@@ -76,18 +76,14 @@ const CLINICS = [
        'בנינו פורמט קבוע: ״5 דקות עם אלה״, ריל שבועי אחד שבו היא עובדת ומדברת. מסביבו טיפים קצרים שנוח לשמור ולשלוח לחברה.'],
     tags:['״5 דקות עם אלה״','טיפים לשמירה','טרנדים בגבות','שיתופי לקוחות'] },
   posts:[
+    {t:'span',g:'word',k:0},{t:'span',g:'word',k:1},{t:'span',g:'word',k:2},
     {t:'reel',x:'5 דקות<br>עם אלה'},
     {t:'tip',x:'איך לבחור<br>צורת גבה<br>לפי הפנים'},
-    {t:'quote',x:'גבות הן<br>המסגרת<br>של הפנים.'},
-    {t:'ba',x:'עיצוב גבות · מפה'},
-    {t:'logo'},
     {t:'review',x:'״אחרי שנתיים שאני מחפשת, סוף סוף גבות שנראות כמו שלי.״',y:'— מאי, 24'},
-    {t:'reel',x:'עיצוב גבות<br>מההתחלה<br>עד הסוף'},
-    {t:'team',x:'אלה',y:'מעצבת גבות'},
-    {t:'tip',x:'4 דברים<br>שלא עושים<br>אחרי שעווה'},
-    {t:'ba',x:'הרמת ריסים'},
-    {t:'quote',x:'יום שני<br>מתחיל<br>בגבות.'},
-    {t:'reel',x:'מה יש<br>לי בתיק?'}
+    {t:'span',g:'brow',k:0},{t:'span',g:'brow',k:1},{t:'span',g:'brow',k:2},
+    {t:'ba',x:'עיצוב גבות · מפה'},
+    {t:'reel',x:'מה יש<br>לי בתיק?'},
+    {t:'tip',x:'4 דברים<br>שלא עושים<br>אחרי שעווה'}
   ]
 },
 {
@@ -121,9 +117,22 @@ const CLINICS = [
   ]
 }];
 
+const SPANS={
+  word:(c)=>`<svg viewBox="0 0 300 125" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;background:${c.bg}">
+     <text x="150" y="92" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-size="96" fill="#fff">Élle</text>
+     <text x="150" y="112" text-anchor="middle" font-family="Cinzel" font-size="7" letter-spacing="4" fill="#fff" opacity=".85">BEAUTY · BROWS · SKIN</text>
+     <text x="286" y="18" text-anchor="end" font-family="Assistant" font-size="6.5" fill="#fff" opacity=".9">פתחנו סניף חדש באבן גבירול ✦</text></svg>`,
+  brow:(c)=>`<svg viewBox="0 0 300 125" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;background:#EFE2DA">
+     <path d="M30 78 C 90 28, 150 30, 190 46 C 220 58, 250 66, 272 60" fill="none" stroke="${c.deep}" stroke-width="2.6" stroke-linecap="round"/>
+     <path d="M30 78 C 90 34, 150 36, 190 50" fill="none" stroke="${c.deep}" stroke-width=".8" stroke-dasharray="2 3" opacity=".6"/>
+     <circle cx="30" cy="78" r="2.4" fill="${c.bg}"/><circle cx="190" cy="46" r="2.4" fill="${c.bg}"/><circle cx="272" cy="60" r="2.4" fill="${c.bg}"/>
+     <text x="275" y="100" text-anchor="end" font-family="Assistant" font-weight="700" font-size="14" fill="${c.deep}">גבות הן המסגרת של הפנים</text>
+     <text x="275" y="114" text-anchor="end" font-family="Assistant" font-size="7.5" fill="${c.deep}">ככה אנחנו ממפות לפני כל עיצוב · החליקי לסרטון ←</text></svg>`
+};
 function postHTML(c, p, i){
   const d = `style="transition-delay:${.35 + i * .04}s;`;
   switch(p.t){
+    case 'span': return `<div class="post" ${d}padding:0;display:block"><div style="position:absolute;top:0;bottom:0;width:300%;right:${-100*p.k}%">${SPANS[p.g](c)}</div></div>`;
     case 'logo': return `<div class="post" ${d}background:${c.bg}">${c.logo(c,.95)}</div>`;
     case 'quote': return `<div class="post" ${d}background:${i%2?c.soft:c.deep};color:${i%2?c.ink:c.acc}"><div style="font-family:'Frank Ruhl Libre';font-size:15cqw">${p.x}</div></div>`;
     case 'tip': return `<div class="post" ${d}background:${c.acc};color:#fff"><span class="ic">❐</span><div><div style="font-size:9cqw;letter-spacing:.1em;opacity:.8;margin-bottom:6%">טיפ</div><div style="font-weight:700;font-size:12.5cqw;line-height:1.1">${p.x}</div><div style="font-size:8cqw;margin-top:9%;opacity:.8">החליקי ←</div></div></div>`;
