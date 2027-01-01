@@ -29,10 +29,18 @@ posters.forEach((p,ei)=>{
   p._tags=()=>place();
   her.complete?place():her.addEventListener('load',place); addEventListener('resize',place);
   L[2].forEach((it,k)=>{ const t=makeTag(id,it,k,at[k][2]);
-    t.onclick=ev=>{ if(ev.target.closest('a')) return; const o=!t.classList.contains('open'); box.querySelectorAll('.tag.open').forEach(x=>x.classList.remove('open')); t.classList.toggle('open',o); };
+    t.onclick=ev=>{ if(ev.target.closest('a')) return; const o=!t.classList.contains('open'); shut(); if(o){ t.classList.add('open','still'); inside(t); t.classList.remove('open'); void t.offsetWidth; t.classList.remove('still'); t.classList.add('open'); } };
     box.appendChild(t); });
   pin();
-  let hideT=0; const show=()=>{ clearTimeout(hideT); place(); box.classList.add('on'); }, hide=()=>{ hideT=setTimeout(()=>{ box.classList.remove('on'); box.querySelectorAll('.tag.open').forEach(x=>x.classList.remove('open')); },350); };
-  [her,box,film].forEach(el=>{ if(!el) return; el.addEventListener('pointerenter',show); el.addEventListener('pointerleave',hide); });
+  // a ticket near the edge, or an open one, moves in until all of it is on the screen
+  function inside(t){ t.style.translate='none'; const r=t.getBoundingClientRect(), P=p.getBoundingClientRect(), dx=r.left-P.left<8?8-(r.left-P.left):Math.min(0,innerWidth-8-(r.right-P.left)); t.style.translate=dx?dx+'px 0':'none'; }
+  function shut(){ box.querySelectorAll('.tag.open').forEach(x=>{ x.classList.remove('open'); x.classList.add('still'); inside(x); x.classList.remove('still'); }); }
+  let hideT=0; const show=()=>{ clearTimeout(hideT); place(); [...box.children].forEach(t=>{ if(!t.classList.contains('open')) inside(t); }); box.classList.add('on'); }, hide=()=>{ hideT=setTimeout(()=>{ box.classList.remove('on'); shut(); },350); };
+  const mouse=f=>e=>{ if(e.pointerType!=='touch') f(); };
+  [her,box,film].forEach(el=>{ if(!el) return; el.addEventListener('pointerenter',mouse(show)); el.addEventListener('pointerleave',mouse(hide)); });
+  // a finger cannot hover: the tickets come out by themselves when she stands in front of you, and a touch on her puts them away or brings them back
+  if(PHONE){ let t0=0, off=false; [her,film].forEach(el=>el&&el.addEventListener('click',()=>{ off=box.classList.contains('on'); off?hide():show(); }));
+    setInterval(()=>{ const d=Math.abs(p.getBoundingClientRect().left)/innerWidth, free=wearing===null&&!document.body.classList.contains('locked'), on=box.classList.contains('on');
+      if(!free||d>.4){ t0=0; off=false; if(on) hide(); } else if(d<.2&&!on&&!off){ t0++; if(t0>3) show(); } },200); }
 });
 })();

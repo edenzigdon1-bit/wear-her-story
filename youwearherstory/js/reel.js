@@ -5,10 +5,11 @@ function reel(src,hold,fade){
   const v=document.createElement('video'); v.muted=true; v.playsInline=true; v.preload='none'; v.src=`${src}?v=${VER}`;
   const snap=document.createElement('canvas'); let want=false, end=0, back=0, bad=false, shown=false;
   v.addEventListener('error',()=>{ bad=true; });
-  const go=()=>{ const p=v.play(); if(p) p.catch(()=>{}); };
+  let asked=0; const go=()=>{ asked=performance.now(); const p=v.play(); if(p) p.catch(()=>{}); };
+  addEventListener('pointerup',()=>{ if(want&&v.paused&&!end) go(); });                        // a phone that saves battery lets a film start only from a touch
   return {v,snap,
     load(){ if(v.preload==='none'){ v.preload='auto'; v.load(); } },
-    play(){ if(want) return; want=true; this.load(); if(!end) go(); },
+    play(){ if(want){ if(v.paused&&!v.ended&&!end&&performance.now()-asked>1500) go(); return; } want=true; this.load(); if(!end) go(); },
     pause(){ if(!want) return; want=false; v.pause(); },
     rewind(){ end=back=0; if(v.readyState>0&&v.currentTime>0) v.currentTime=0; },
     get ready(){ return !bad&&(shown||v.readyState>=2&&(shown=true)); },

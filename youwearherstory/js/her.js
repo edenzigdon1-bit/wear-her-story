@@ -37,10 +37,12 @@ const HERV=[
     const cv=document.createElement('canvas'); cv.className='herv'; her.after(cv); return {p,her,H,cv,x:cv.getContext('2d'),r:reel(`assets/video/her${i+1}.mp4`,1400,700),ct:-1,seen:false}; }).filter(Boolean);
   // her feet stand where they stood in the picture, and she is as tall; where the film has a rod, it lies on the rod of the site
   function place(o){ const {p,her,H,cv}=o, P=p.getBoundingClientRect(), B=her.getBoundingClientRect(); if(!B.width||!B.height) return false;
-    const [pt,pf,pc]=H.pic,[t,f,m]=H.film, foot=B.top-P.top+pf*B.height, h=H.rod?(foot-innerHeight*.2065)/(f-H.rod):(pf-pt)*B.height/(f-t), w=h*480/848, D=Math.min(devicePixelRatio||1,2);
-    cv.style.cssText=`left:${B.left-P.left+pc*B.width-m*w}px;top:${foot-f*h}px;width:${w}px;height:${h}px`; const W=Math.round(w*D),K=Math.round(h*D); if(cv.width!==W||cv.height!==K){ cv.width=W; cv.height=K; o.ct=-1; } return true; }
-  const again=()=>all.forEach(o=>{ o.sized=false; }); addEventListener('resize',again);
-  let steam=null;
+    const [pt,pf,pc]=H.pic,[t,f,m]=H.film, bar=rod.getBoundingClientRect(), head=B.top-P.top+pt*B.height;
+    let foot=B.top-P.top+pf*B.height; if(tall) foot=Math.min(foot,p.querySelector('.nm').getBoundingClientRect().top-P.top-VH*.012);      // on a phone she stands above the title
+    const h=H.rod?(foot-(bar.top+bar.height/2-P.top))/(f-H.rod):(foot-head)/(f-t), w=h*480/848, D=Math.min(devicePixelRatio||1,2);
+    cv.style.cssText=`left:${B.left-P.left+pc*B.width-m*w}px;top:${foot-f*h}px;width:${w}px;height:${h}px`; const W=Math.round(w*D),K=Math.round(h*D); if(cv.width!==W||cv.height!==K){ cv.width=W; cv.height=K; o.ct=-1; } if(p.classList.contains('live')&&p._tags) p._tags(); return true; }
+  const again=()=>all.forEach(o=>{ o.sized=false; }); addEventListener('resize',again); if(document.fonts) document.fonts.ready.then(again);
+  let steam=null; const rod=document.querySelector('#stage .rod');
   function loop(now){ requestAnimationFrame(loop); if(lost) return;
     all.forEach(o=>{ const b=o.p.getBoundingClientRect(), W=innerWidth, near=b.left<W*2.2&&b.right>-W*.6, seen=b.left<W&&b.right>0&&wearing===null;
       if(near) o.r.load();

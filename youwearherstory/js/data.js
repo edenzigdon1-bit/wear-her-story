@@ -1,8 +1,9 @@
 /* a photograph for the place behind you in the mirror, one per era: 'assets/scenes/1.webp' … ; empty = your own room */
 const SCENES=[1,2,3,4,5].map(n=>`assets/scenes/${n}.webp`);   // the coffee house, the styling room, the office, Ross’s place, the purple apartment
 const SCENES_V=[1,2,3,4,5].map(n=>`assets/video/scene${n}.mp4`);   // and the same places as films, with her in them
+const SCENES_X=[.355,.78,.465,.38,.49];   // the middle of what a narrow mirror shows, so she stands beside you and not behind you
 /* where each kind of picture lives */
-const VER='1798815416';
+const VER='1798818061';
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;
 const $=id=>document.getElementById(id);
@@ -143,7 +144,7 @@ const onRail=k=>`assets/looks-h/${k}.webp?v=${VER}`;   // the same looks, on the
 // Rachel in her best-known look of each era: [image, left vw, top vh, height vh]
 const HER=[['rachel-era1',67.99,1.22,97.44],['rachel-era2',59.03,0,97.44],['rachel-era3',60.42,1.22,97.44],['rachel-era4',60.83,0,97.44],['rachel-era5',57.64,2.56,97.44]];
 // poster titles: [small line, big line, left vw, top vh]
-const PT=[['The One Where','She’s On Her Own',5.07,68.56],['The One Where','Rachel Quits',5.9,68.56],['The One At','Ralph Lauren',5.49,68.56],['The One Where','She Has It All',5.07,68.67],['The One Where','She Got<br>Off The Plane',4.17,55.33]];
+const PT=[['The One Where','She’s On Her Own',5.07,68.56],['The One Where','Rachel Quits',5.9,68.56],['The One At','Ralph Lauren',5.49,68.56],['The One Where','She Has It All',5.07,68.67],['The One Where','She Got<br class="w"> Off The Plane',4.17,55.33]];
 
 
 // general poster objects: [image, left vw, top vh, width vh, rotate]

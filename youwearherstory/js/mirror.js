@@ -138,14 +138,15 @@ function setScene(e){ if(scEra===e) return; scEra=e; scCv=null; sceneOn=!!SCENES
 /* the place is alive: a film of the same room plays over its photograph, and the photograph stays until the film is ready */
 const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches, films={}, filmOf=e=>CALM||!SCENES_V[e]?null:films[e]||(films[e]=reel(SCENES_V[e],0,900));
 function film(e,fresh){ Object.keys(films).forEach(k=>{ if(+k!==e) films[k].pause(); }); const r=e>=0&&filmOf(e); if(!r) return; if(fresh) r.rewind(); r.play(); }
+const sceneX=(w,W)=>clamp(w/2-SCENES_X[scEra]*W,w-W,0);
 let fmCv=null, fmAt='';
-function filmScene(w,h){ const r=filmOf(scEra); if(!r||!r.ready) return null; const m=r.tick(performance.now()), v=r.v;
+function filmScene(w,h){ const r=filmOf(scEra); if(!r) return null; if(wearing!==null) r.play(); if(!r.ready) return null; const m=r.tick(performance.now()), v=r.v;
   if(!fmCv) fmCv=document.createElement('canvas'); const at=[scEra,w,h,v.currentTime,m].join(); if(at===fmAt||v.readyState<2&&m<1) return fmAt.startsWith(scEra+','+w+','+h+',')?fmCv:null; fmAt=at;
-  if(fmCv.width!==w||fmCv.height!==h){ fmCv.width=w; fmCv.height=h; } const x=fmCv.getContext('2d'), s=Math.max(w/v.videoWidth,h/v.videoHeight), W=v.videoWidth*s, H=v.videoHeight*s, put=i=>x.drawImage(i,(w-W)/2,(h-H)*.6,W,H); x.imageSmoothingQuality='high';
+  if(fmCv.width!==w||fmCv.height!==h){ fmCv.width=w; fmCv.height=h; } const x=fmCv.getContext('2d'), s=Math.max(w/v.videoWidth,h/v.videoHeight), W=v.videoWidth*s, H=v.videoHeight*s, put=i=>x.drawImage(i,sceneX(w,W),(h-H)*.6,W,H); x.imageSmoothingQuality='high';
   if(m<1) put(v); if(m>0){ x.globalAlpha=m; put(r.snap); x.globalAlpha=1; } return fmCv; }
 function scene(w,h){ const f=filmScene(w,h); if(f) return f;
   if(scCv&&scCv.width===w&&scCv.height===h) return scCv; const c=scCv=Object.assign(document.createElement('canvas'),{width:w,height:h}), i=SCENES[scEra]&&pic(SCENES[scEra]); if(!i||!good(i)) return c;
-  const s=Math.max(w/i.naturalWidth,h/i.naturalHeight); c.getContext('2d').drawImage(i,(w-i.naturalWidth*s)/2,(h-i.naturalHeight*s)*.6,i.naturalWidth*s,i.naturalHeight*s); return c;
+  const s=Math.max(w/i.naturalWidth,h/i.naturalHeight); c.getContext('2d').drawImage(i,sceneX(w,i.naturalWidth*s),(h-i.naturalHeight*s)*.6,i.naturalWidth*s,i.naturalHeight*s); return c;
 }
 let youCv=null, youX=null;
 function behind(src,F,w,h,dt){ // the place is already drawn; put you in it

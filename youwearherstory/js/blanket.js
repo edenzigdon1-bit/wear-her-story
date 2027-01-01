@@ -4,8 +4,8 @@
 const BLANKET=(()=>{
   const NX=26,NY=30,N=(NX+1)*(NY+1), id=(i,j)=>j*(NX+1)+i;
   function start(im,o){                                                  // o: box of the blanket and of the letters, everything in vh on the poster
-    const c=document.createElement('canvas'), V=innerHeight/100, D=Math.min(devicePixelRatio||1,2), X0=o.x-14, Y0=12, CW=o.w+36, CH=88;
-    c.className='blk'; c.style.cssText=`left:${X0}vh;top:${Y0}vh;width:${CW}vh;height:${CH}vh`; c.width=CW*V*D; c.height=CH*V*D;
+    const c=document.createElement('canvas'), V=VH/100, D=Math.min(devicePixelRatio||1,2), X0=o.x-14, Y0=12, CW=o.w+36, CH=88;
+    c.className='blk'; c.style.cssText=`left:${X0}svh;top:${Y0}svh;width:${CW}svh;height:${CH}svh`; c.width=CW*V*D; c.height=CH*V*D;
     const g=c.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true}); if(!g) return null;
     const sh=(t,s)=>{ const x=g.createShader(t); g.shaderSource(x,s); g.compileShader(x); return x; }, pr=g.createProgram();
     g.attachShader(pr,sh(g.VERTEX_SHADER,`attribute vec3 p,n; attribute vec2 u; uniform vec4 R; varying vec2 v; varying vec3 m; varying float z; void main(){ v=u; m=n; z=p.z; vec2 q=(p.xy-R.xy)/R.zw; gl_Position=vec4(q.x*2.-1.,1.-q.y*2.,-p.z/40.,1.); }`));

@@ -4,13 +4,13 @@ const track=$('track'), posters=[], slots=[];
 ERAS.forEach((e,ei)=>{
   const p=document.createElement('div'); p.className='poster'+([1,3,4].includes(ei)?' dark':'');
   const [sm,bg,tl,tt]=PT[ei], H=HER[ei];
-  p.innerHTML=`<div class="nm" style="left:${tl}vw;top:${tt}vh"><span class="the">${sm}</span>${bg}</div>`+
-    HANG[ei].map(([k,l,h,how,px,act,r])=>`<div class="hz" data-k="${k}" data-do="${act}" style="left:${l}vw;top:${how==='drape'?(20.65-r*h).toFixed(2):19.9}vh;height:${h}vh;--px:${px}"><img src="${prop(k)}?v=${VER}" alt="" draggable="false"></div>`).join('')+
-    (H?`<img class="her" src="assets/rachel/${H[0]}.webp?v=${VER}" alt="Rachel" style="left:${H[1]}vw;top:${H[2]}vh;height:${H[3]}vh">`:'');
+  p.innerHTML=`<div class="nm" style="left:${tl}vw;top:${tt}svh"><span class="the">${sm}</span>${bg}</div>`+
+    HANG[ei].map(([k,l,h,how,px,act,r])=>`<div class="hz" data-k="${k}" data-do="${act}" style="left:${l}vw;top:${how==='drape'?(20.65-r*h).toFixed(2):19.9}svh;height:${h}svh;--px:${px}"><img src="${prop(k)}?v=${VER}" alt="" draggable="false"></div>`).join('')+
+    (H?`<img class="her" src="assets/rachel/${H[0]}.webp?v=${VER}" alt="Rachel" style="left:${H[1]}vw;top:${H[2]}svh;height:${H[3]}svh">`:'');
   track.appendChild(p); posters.push(p);
   SLOTS.filter(s=>s.era===ei).forEach(s=>{
     const i=slots.length, k=s.look[0], d=document.createElement('div'); d.className='slot'; d.dataset.i=i;
-    d.innerHTML=`<div class="g"><img class="look" src="${onRail(k)}" style="height:${(62/(1-HG[k])).toFixed(2)}vh" alt="${s.look[2].map(x=>x[2]).join(', ')}" decoding="async" draggable="false"></div>`;
+    d.innerHTML=`<div class="g"><img class="look" src="${onRail(k)}" style="height:${(62/(1-HG[k])).toFixed(2)}svh" alt="${s.look[2].map(x=>x[2]).join(', ')}" decoding="async" draggable="false"></div>`;
     track.appendChild(d); slots.push(d);
     // if a picture fails, fetch it again
     const im=d.querySelector('.look'); let tries=0;
@@ -20,10 +20,10 @@ ERAS.forEach((e,ei)=>{
   });
 });
 // one thing stands on the floor of every era, after Rachel
-const floors=FLOOR.map(([k,h,ar,at],ei)=>{ const d=document.createElement('div'); d.className='floor'; d.dataset.k=k; d.style.height=h+'vh'; d.innerHTML=`<img src="${prop(k)}?v=${VER}" alt="" draggable="false">`; track.appendChild(d); return Object.assign(d,{_ar:ar,_h:h,_at:at}); });
+const floors=FLOOR.map(([k,h,ar,at],ei)=>{ const d=document.createElement('div'); d.className='floor'; d.dataset.k=k; d.style.height=h+'svh'; d.innerHTML=`<img src="${prop(k)}?v=${VER}" alt="" draggable="false">`; track.appendChild(d); return Object.assign(d,{_ar:ar,_h:h,_at:at}); });
 floors[2].insertAdjacentHTML('beforeend',`<img class="trifle" src="${prop('trifle')}?v=${VER}" alt="" draggable="false">`);
 // something of the era among the clothes: it stands there, or it comes in by itself (things.js)
-const mids=MID.map(([k,era,h,ar,after,room,kind])=>{ const d=document.createElement('div'); d.className='floor mid'; d.dataset.k=k; d.style.height=h+'vh'; d.innerHTML=`<img src="${prop(k)}?v=${VER}" alt="" draggable="false">`; track.appendChild(d); return Object.assign(d,{_ar:ar,_h:h,_m:{era,after,room,kind}}); });
+const mids=MID.map(([k,era,h,ar,after,room,kind])=>{ const d=document.createElement('div'); d.className='floor mid'; d.dataset.k=k; d.style.height=h+'svh'; d.innerHTML=`<img src="${prop(k)}?v=${VER}" alt="" draggable="false">`; track.appendChild(d); return Object.assign(d,{_ar:ar,_h:h,_m:{era,after,room,kind}}); });
 // the things that hang on the rod
 const things=THINGS.map(([k,era,h,o,ph])=>{ const d=document.createElement('div'); d.className='hang th-'+k; d.innerHTML=`<img src="${prop(k)}?v=${VER}" alt="" decoding="async" draggable="false">`; track.appendChild(d); return Object.assign(d,{_t:{k,era,h,o,ph}}); });
 // the rail ends with an empty hanger: the next look is yours
@@ -34,9 +34,11 @@ track.appendChild(end);
 /* ---------- layout along the timeline ---------- */
 const PACE=1.35;                       // how far the rail travels for every pixel of scrolling
 let tall=false;                         // a phone held upright
-let VW,VH,range,ERA_AT=[],endX=0;
+/* VH is the height with the address bar of a phone showing (100svh): it stays the same while the bar comes and goes. SH is the stage as it is now */
+const probe=document.createElement('div'); probe.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none'; document.body.appendChild(probe);
+let VW,VH,SH,range,ERA_AT=[],endX=0;
 function layout(){
-  VW=innerWidth; VH=innerHeight; tall=VW<=VH; const PW=VW*1.04, SW=Math.max(VH*.36,VW*.22), GAP=VW*.42;
+  VW=innerWidth; VH=probe.offsetHeight||innerHeight; SH=$('stage').clientHeight; tall=matchMedia('(max-aspect-ratio:1/1)').matches; const PW=VW*1.04, SW=Math.max(VH*.36,VW*.22), GAP=VW*.42;
   let x=0; ERA_AT=[];
   ERAS.forEach((e,ei)=>{
     const p=posters[ei]; p.style.left=x+'px'; p.style.width=VW+'px';
@@ -44,7 +46,7 @@ function layout(){
     // the floor thing: a little after Rachel, half of it still outside the screen
     const F=floors[ei], fw=VH*F._h/100*F._ar, fl=F._at?ps+VW*F._at/100:Math.max(ps+VW*.93,ps+VW-fw/2); F.style.left=fl+'px'; F.style.width=fw+'px'; F._c=fl+fw/2;
     x=Math.max(x,fl+fw+SW*.62);
-    things.forEach(d=>{ const {era,h,o,ph}=d._t; if(era!==ei) return; d._h=tall&&ph?ph[1]:h; d.firstChild.style.height=d._h+'vh'; if(o.at===undefined||o.end) return; d._c=ps+(tall&&ph?ph[0]:o.at)*VW/100; const w=VH*d._h/100*.7; d.style.left=(d._c-w/2)+'px'; d.style.width=w+'px'; });
+    things.forEach(d=>{ const {era,h,o,ph}=d._t; if(era!==ei) return; d._h=tall&&ph?ph[1]:h; d.firstChild.style.height=d._h+'svh'; if(o.at===undefined||o.end) return; d._c=ps+(tall&&ph?ph[0]:o.at)*VW/100; const w=VH*d._h/100*.7; d.style.left=(d._c-w/2)+'px'; d.style.width=w+'px'; });
     const mine=slots.filter((d,i)=>SLOTS[i].era===ei);
     let first=null,last=null;
     // looks share the rod, and the keys come after the last one
@@ -57,7 +59,7 @@ function layout(){
   endX=ERA_AT[ERAS.length-1].last+SW*.75; end.style.left=endX+'px'; end.style.width=VW+'px'; range=endX;
   things.forEach(d=>{ const o=d._t.o; if(!o.end) return; d._c=endX+(tall?d._t.ph[0]:o.at)*VW/100; const w=VH*d._h/100*1.8; d.style.left=(d._c-w/2)+'px'; d.style.width=w+'px'; });
   track.style.width=(range+VW)+'px';
-  $('spacer').style.height=(VH+range/PACE)+'px';
+  $('spacer').style.height=`calc(100lvh + ${range/PACE}px)`;
 }
 layout();
 
@@ -110,7 +112,8 @@ function frame(now){
 requestAnimationFrame(frame);
 addEventListener('wheel',()=>{ pend=-1; },{passive:true});   // scrolling on changes your mind
 // a resize keeps you in front of the same look
-addEventListener('resize',()=>{ const i=wearing!==null?wearing:centerI, on=i>=0&&Math.abs(slots[i]._c-railX(cur)-VW/2)<slots[0].offsetWidth*.5, part=range?railX(cur)/range:0; layout();
+addEventListener('resize',()=>{ if(innerWidth===VW&&probe.offsetHeight===VH){ SH=$('stage').clientHeight; return; }   // only the address bar: nothing moves
+  const i=wearing!==null?wearing:centerI, on=i>=0&&Math.abs(slots[i]._c-railX(cur)-VW/2)<slots[0].offsetWidth*.5, part=range?railX(cur)/range:0; layout();
   cur=on?yFor(i):yOf(part*range); scrollTo(0,cur); });
 
 // settle gently onto the nearest look when the scrolling stops
@@ -132,7 +135,9 @@ function step(dir){ pend=-1;
   aimT=now; if(i>=slots.length){ aim=-1; scrollTo({top:yOf(range),behavior:'smooth'}); return; } aim=Math.max(i,0); scrollTo({top:yFor(aim),behavior:'smooth'}); }
 
 /* ---------- the seasons: the label opens into all five, and takes you there ---------- */
-const labels=ERAS.map((e,i)=>{ const b=document.createElement('button'); b.textContent=e.ss; b.onclick=()=>{ pend=-1; b.blur(); scrollTo({top:yOf(ERA_AT[i].ps),behavior:'smooth'}); }; $('label').appendChild(b); return b; });
+const labels=ERAS.map((e,i)=>{ const b=document.createElement('button'); b.textContent=e.ss; b.onclick=()=>{ pend=-1; b.blur(); const L=$('label'); if(PHONE&&!L.classList.contains('open')){ L.classList.add('open'); return; } L.classList.remove('open'); scrollTo({top:yOf(ERA_AT[i].ps),behavior:'smooth'}); }; $('label').appendChild(b); return b; });
+
+addEventListener('pointerdown',ev=>{ if(!ev.target.closest('#label')) $('label').classList.remove('open'); });   // on a phone the first touch opens the seasons, a touch elsewhere closes them
 
 /* ---------- choose a look: it goes straight to the mirror ---------- */
 track.addEventListener('click',ev=>{

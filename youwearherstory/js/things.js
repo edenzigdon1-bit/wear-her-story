@@ -90,7 +90,7 @@ function slip(d){ if(calm||d._down) return; const im=d.querySelector('img'), p=d
 
 /* on a string: it turns around itself and turns back */
 function spin(d){ if(calm||d._sp) return; const im=d.querySelector('img'); if(d.dataset.k==='e4b') return; d._sp=true; d._busy=performance.now()+2300;
-  im.animate([{transform:'perspective(90vh) rotateY(0deg)',easing:'cubic-bezier(.3,0,.5,1)'},{transform:'perspective(90vh) rotateY(720deg)',offset:.52,easing:'cubic-bezier(.4,0,.5,1)'},{transform:'perspective(90vh) rotateY(640deg)',offset:.76,easing:'cubic-bezier(.4,0,.4,1)'},{transform:'perspective(90vh) rotateY(720deg)'}],{duration:2200}).onfinish=()=>{ d._sp=false; }; }
+  im.animate([{transform:'perspective(90svh) rotateY(0deg)',easing:'cubic-bezier(.3,0,.5,1)'},{transform:'perspective(90svh) rotateY(720deg)',offset:.52,easing:'cubic-bezier(.4,0,.5,1)'},{transform:'perspective(90svh) rotateY(640deg)',offset:.76,easing:'cubic-bezier(.4,0,.4,1)'},{transform:'perspective(90svh) rotateY(720deg)'}],{duration:2200}).onfinish=()=>{ d._sp=false; }; }
 /* the waitress pad: it spins on its string and a check tears off and sails down */
 function tear(d){ if(calm) return; d._busy=performance.now()+3600; const hear=loud(d); if(hear) SFX.paper(); spin(d); d._busy=performance.now()+3600;
   const q=document.createElement('i'), H=d.offsetHeight, s=Math.random()<.5?-1:1; q.className='check'; q.innerHTML='<b>GUEST CHECK</b>'; d.parentElement.appendChild(q); q.style.left=d.offsetLeft-d.offsetWidth*.5+'px'; q.style.top=d.offsetTop+H*.62+'px'; const y=VH*.975-q.offsetTop-q.offsetHeight*.5, X=vh(6)*s;

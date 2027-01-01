@@ -81,8 +81,8 @@ const RAIL=(()=>{
     const seen=up>.01&&wearing===null;
     if(seen||!quiet){ SFX.rail(seen?a:0); quiet=!seen; }
     if(up<.005){ if(!dead){ g.clear(g.COLOR_BUFFER_BIT); dead=true; } return true; }
-    const dpr=Math.min(devicePixelRatio||1,1.75), W=Math.round(VW*dpr), H=Math.round(VH*dpr); if(c.width!==W||c.height!==H){ c.width=W; c.height=H; } dead=false;
-    g.viewport(0,0,W,H); g.clearColor(0,0,0,0); g.clear(g.COLOR_BUFFER_BIT); g.uniform2f(U.R,VW,VH); g.uniform1f(U.T,now/1000);
+    const dpr=Math.min(devicePixelRatio||1,1.75), W=Math.round(VW*dpr), H=Math.round(SH*dpr); if(c.width!==W||c.height!==H){ c.width=W; c.height=H; } dead=false;
+    g.viewport(0,0,W,H); g.clearColor(0,0,0,0); g.clear(g.COLOR_BUFFER_BIT); g.uniform2f(U.R,VW,SH); g.uniform1f(U.T,now/1000);
     blur+=((calm?0:clamp((a-.4)*.045,0,.11))-blur)*Math.min(1,dt*12);
     const cx=x+VW/2, SW=slots[0].offsetWidth, my=py-(1-up)*VH; let hit=-1, best=1e9, m=-1;
     // steps of 1/120 keep the springs steady on a slow computer
