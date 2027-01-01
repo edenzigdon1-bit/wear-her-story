@@ -1,6 +1,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+html{scrollbar-width:none;overscroll-behavior-x:none}html::-webkit-scrollbar{display:none}
 body{background:var(--plum);color:var(--cream);font-family:var(--sans);overflow-x:hidden}
 body.locked{overflow:hidden}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -27,7 +27,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #skip:hover{background:var(--yellow);color:var(--plum);box-shadow:none}
 
 /* ---------- 2. the scroll world ---------- */
-#view{position:fixed;inset:0;overflow:hidden}
+#view{position:fixed;inset:0;overflow:hidden;touch-action:pan-y}
 #spacer{width:1px}
 /* the small line has to be read on the dark worlds too */
 .poster:nth-of-type(n) .nm .the{color:var(--plum)}
