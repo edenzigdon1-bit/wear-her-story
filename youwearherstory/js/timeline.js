@@ -37,21 +37,29 @@ let tall=false;                         // a phone held upright
 /* VH is the height with the address bar of a phone showing (100svh): it stays the same while the bar comes and goes. SH is the stage as it is now */
 const probe=document.createElement('div'); probe.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none'; document.body.appendChild(probe);
 let VW,VH,SH,range,ERA_AT=[],endX=0;
+/* on a phone she fills the first screen, and the things of her era get a room of their own right after it:
+   the same things in the same order on the same rod, and the one from the floor stands under them. RK is their size there */
+const RK=.85;
+function room(ei){
+  const d=[...posters[ei].querySelectorAll('.hz')]; let c=0, last=0; const at=HANG[ei].map(([k,l],j)=>{ if(k==='h-pass') return last; c+=j?Math.min(l-HANG[ei][j-1][1],16)*1.778*RK:0; return last=c; });
+  const w=tall?Math.max(last+30,FLOOR[ei][1]*RK*FLOOR[ei][2]+8)*VH/100:0;
+  d.forEach((q,j)=>{ const [,l,h,how,,,r]=HANG[ei][j], k=tall?RK:1; q.style.left=tall?VW+w/2+(at[j]-last/2)*VH/100+'px':l+'vw'; q.style.height=h*k+'svh'; q.style.top=(how==='drape'?20.65-r*h*k:19.9).toFixed(2)+'svh'; });
+  return w; }
 function layout(){
   VW=innerWidth; VH=probe.offsetHeight||innerHeight; SH=$('stage').clientHeight; tall=matchMedia('(max-aspect-ratio:1/1)').matches; const PW=VW*1.04, SW=Math.max(VH*.36,VW*.22), GAP=VW*.42;
   let x=0; ERA_AT=[];
   ERAS.forEach((e,ei)=>{
-    const p=posters[ei]; p.style.left=x+'px'; p.style.width=VW+'px';
-    const ps=x; x+=PW+SW*.5;
+    const p=posters[ei], RW=room(ei); p.style.left=x+'px'; p.style.width=VW+RW+'px';
+    const ps=x; x+=tall?VW+RW+SW*.5:PW+SW*.5;
     // the floor thing: a little after Rachel, half of it still outside the screen
-    const F=floors[ei], fw=VH*F._h/100*F._ar, fl=F._at?ps+VW*F._at/100:Math.max(ps+VW*.93,ps+VW-fw/2); F.style.left=fl+'px'; F.style.width=fw+'px'; F._c=fl+fw/2;
-    x=Math.max(x,fl+fw+SW*.62);
+    const F=floors[ei], fw=VH*F._h*(tall?RK:1)/100*F._ar, fl=tall?ps+VW+(RW-fw)/2+(F.dataset.k==='table'?VH*.21:0):F._at?ps+VW*F._at/100:Math.max(ps+VW*.93,ps+VW-fw/2); F.style.left=fl+'px'; F.style.width=fw+'px'; F.style.height=F._h*(tall?RK:1)+'svh'; F._c=fl+fw/2;
+    if(!tall) x=Math.max(x,fl+fw+SW*.62);
     things.forEach(d=>{ const {era,h,o,ph}=d._t; if(era!==ei) return; d._h=tall&&ph?ph[1]:h; d.firstChild.style.height=d._h+'svh'; if(o.at===undefined||o.end) return; d._c=ps+(tall&&ph?ph[0]:o.at)*VW/100; const w=VH*d._h/100*.7; d.style.left=(d._c-w/2)+'px'; d.style.width=w+'px'; });
     const mine=slots.filter((d,i)=>SLOTS[i].era===ei);
     let first=null,last=null;
     // looks share the rod, and the keys come after the last one
     let half=SW/2; x-=half; const put=(d,w)=>{ x+=w/2; d.style.left=(x-w/2)+'px'; d.style.width=w+'px'; d._c=x; if(first===null) first=x; last=x; x+=w/2; }, extra=n=>things.forEach(d=>{ if(d._t.era===ei&&d._t.o.after===n){ x+=SW*(d._t.o.pad||0); put(d,SW*d._t.o.room); } });
-    const mid=n=>mids.forEach(d=>{ const m=d._m; if(tall||m.era!==ei||m.after!==n) return; const w=VH*d._h/100*d._ar; x+=SW*m.room/2; d._c=x; d.style.left=(x-w/2)+'px'; d.style.width=w+'px'; x+=SW*m.room/2; });
+    const mid=n=>mids.forEach(d=>{ const m=d._m; if(m.era!==ei||m.after!==n) return; const w=VH*d._h/100*d._ar; x+=SW*m.room/2; d._c=x; d.style.left=(x-w/2)+'px'; d.style.width=w+'px'; x+=SW*m.room/2; });
     extra(-1); mine.forEach((d,n)=>{ put(d,SW); extra(n); mid(n); });
     ERA_AT.push({ps,first,last});
     x=last+(ei<ERAS.length-1?GAP:0);

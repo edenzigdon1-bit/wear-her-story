@@ -82,7 +82,8 @@ function drop(q){ const d=q._d; if(calm||d._gone) return; q._gone=d._gone=true; 
   A.onfinish=()=>setTimeout(()=>{ const B=q.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}); B.onfinish=()=>{ A.cancel(); B.cancel(); q.animate([{opacity:0,transform:'translateY(-6%)'},{opacity:1,transform:'none'}],{duration:500,easing:'ease-out'}); q._gone=d._gone=false; d._w+=d===cv?70:0; }; },2200); }
 
 /* the blanket slides off the rod, falls and folds over the title (blanket.js); a moment later it is back on the rod */
-function slip(d){ if(calm||d._down) return; const im=d.querySelector('img'), p=d.parentElement, u=VH/100, P=p.getBoundingClientRect(), hear=loud(d);
+function slip(d){ if(calm||d._down) return; if(tall){ flap(d); return; }   // on a phone the title is not under it
+  const im=d.querySelector('img'), p=d.parentElement, u=VH/100, P=p.getBoundingClientRect(), hear=loud(d);
   const nm=p.querySelector('.nm'), a=nm.querySelector('.the').getBoundingClientRect(), rg=document.createRange(); rg.selectNodeContents(nm); rg.setStartAfter(nm.querySelector('.the')); const b=rg.getBoundingClientRect();
   const V=(r,t,m,z,e)=>({l:(r.left-P.left)/u-.5,r:(r.right-P.left)/u+.5,t:(r.top-P.top+r.height*t)/u,b:(r.top-P.top+r.height*m)/u,d:z,e});
   const w=d.offsetWidth/u, x=(d.offsetLeft-d.offsetWidth*d._px)/u, y=d.offsetTop/u, B=BLANKET.start(im,{x,y,w,h:d.offsetHeight/u,boxes:[{...V(a,.22,.8,4.6,.8),hold:1},V(b,.24,.82,5.4,1.2)],up:()=>hear&&SFX.lift(),done:()=>{ im.style.visibility=''; d._down=false; d._w+=50; d._busy=performance.now()+700; }});
@@ -134,7 +135,7 @@ const COMERS=mids.filter(d=>d._m.kind!=='stand').map(d=>{ const im=document.crea
   im.className='comer '+o.k; im.src=d.querySelector('img').src; im.alt=''; im.draggable=false; stage.appendChild(im); d.style.visibility='hidden';
   im.addEventListener('pointerenter',()=>{ const s=Math.sign(mvx)||1; if(o.t>=0) return; ({fly:()=>{ o.t=.08; o.done=false; SFX.paper(); },leaf:()=>{ o.yv-=75; o.av+=s*90; SFX.paper(); },roll:()=>{ o.xv+=s*46; o.av+=s*16; SFX.tick(); }}[o.k])(); }); return o; });
 function comeIn(o,dt){ const {d,im,c}=o, W=d.offsetWidth, H=d.offsetHeight, x=d._c-railX(cur), on=x<innerWidth*.92&&x>-innerWidth*.2, by=VH-H-vh(1.5);
-  if(tall||x>innerWidth*1.6||x<-innerWidth*1.2){ o.t=-1; o.done=false; im.style.opacity=0; im.style.pointerEvents='none'; return; }
+  if(x>innerWidth*1.6||x<-innerWidth*1.2){ o.t=-1; o.done=false; im.style.opacity=0; im.style.pointerEvents='none'; return; }
   if(o.t<0&&!o.done&&on&&!calm&&wearing===null&&!document.body.classList.contains('locked')) o.t=0;
   if(calm) o.done=true;
   // a small spring of its own, for the cursor

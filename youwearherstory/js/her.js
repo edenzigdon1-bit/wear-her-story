@@ -44,9 +44,9 @@ const HERV=[
   const again=()=>all.forEach(o=>{ o.sized=false; }); addEventListener('resize',again); if(document.fonts) document.fonts.ready.then(again);
   let steam=null; const rod=document.querySelector('#stage .rod');
   function loop(now){ requestAnimationFrame(loop); if(lost) return;
-    all.forEach(o=>{ const b=o.p.getBoundingClientRect(), W=innerWidth, near=b.left<W*2.2&&b.right>-W*.6, seen=b.left<W&&b.right>0&&wearing===null;
+    all.forEach(o=>{ const b=o.p.getBoundingClientRect(), W=innerWidth, right=b.left+W, near=b.left<W*2.2&&right>-W*.6, seen=b.left<W&&right>0&&wearing===null;   // she stands on the first screen of the poster
       if(near) o.r.load();
-      if(!seen){ o.r.pause(); if(o.seen&&wearing===null){ o.r.rewind(); o.ct=-1; } if(wearing===null) o.seen=false; if(b.left>=W*2.2||b.right<=0) return; }
+      if(!seen){ o.r.pause(); if(o.seen&&wearing===null){ o.r.rewind(); o.ct=-1; } if(wearing===null) o.seen=false; if(b.left>=W*2.2||right<=0) return; }
       else { o.seen=true; if(!document.body.classList.contains('locked')) o.r.play(); }
       if(!o.r.ready) return; if(!o.sized){ o.sized=place(o); if(!o.sized) return; }
       const m=o.r.tick(now), v=o.r.v; if(m===0&&v.currentTime===o.ct&&o.p.classList.contains('live')||v.readyState<2&&m<1) return; o.ct=v.currentTime;

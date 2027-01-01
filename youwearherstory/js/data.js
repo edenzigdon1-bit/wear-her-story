@@ -3,7 +3,7 @@ const SCENES=[1,2,3,4,5].map(n=>`assets/scenes/${n}.webp`);   // the coffee hous
 const SCENES_V=[1,2,3,4,5].map(n=>`assets/video/scene${n}.mp4`);   // and the same places as films, with her in them
 const SCENES_X=[.355,.78,.465,.38,.49];   // the middle of what a narrow mirror shows, so she stands beside you and not behind you
 /* where each kind of picture lives */
-const VER='1798818061';
+const VER='1798834048';
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;
 const $=id=>document.getElementById(id);
@@ -134,7 +134,7 @@ const THINGS=[
  ['apron',0,45.8,{at:10.8,flex:.8,soft:1},[14,24]],
  ['veil',0,48,{at:59.5,flex:1.5,soft:.42,flutter:3.2},[86,23]],
  ['sweater',3,36,{at:41.2,flex:.8,soft:1},[14,24]],
- ['body',3,20.7,{after:6,room:.62,flex:.7,soft:1.6},[85,15]],
+ ['body',3,20.7,{after:6,room:.62,flex:.7,soft:1.6}],
  ...[12,16.5,9.5,18.5,14,10.8].map((h,i)=>['key'+(i+1),4,h,{after:10,room:.17,pad:i?0:.45,flex:0,soft:1.25+i*.12,ring:1}]),
  ['hanger',4,15,{at:74,end:1,flex:0,soft:1.5},[70,8]]
 ];
