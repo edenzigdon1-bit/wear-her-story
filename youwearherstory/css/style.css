@@ -158,6 +158,11 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
 /* Rachel's outfit tags on the era posters */
 .poster .her{cursor:pointer;pointer-events:auto}
+.poster .herv{position:absolute;z-index:3;cursor:pointer;display:none}
+.poster.live .herv{display:block}
+.poster.live .her{opacity:0;pointer-events:none}
+.poster.live .hz[data-k="h-pass"]{display:none}   /* in the film she takes the pass from the rod herself */
+.poster .steam1{transition:opacity .5s}
 .htags{position:absolute;z-index:4;pointer-events:none}
 .htags .tag{pointer-events:none}
 .htags.on .tag{opacity:1;pointer-events:auto}
