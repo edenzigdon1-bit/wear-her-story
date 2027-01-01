@@ -207,7 +207,7 @@ p,li,.lede,label{text-wrap:pretty} h1,h2,h3{text-wrap:balance}
 .marq{background:var(--brown);color:var(--cream);overflow:hidden;padding:26px 0;position:relative;z-index:2;rotate:-1.2deg;margin:-10px -20px 0;box-shadow:0 20px 50px -30px rgba(0,0,0,.5)}
 .mq-track{display:flex;gap:42px;white-space:nowrap;width:max-content;font-size:clamp(34px,3.4vw,54px);font-weight:700;will-change:transform}
 .mq-track i{font-style:normal;color:var(--terra)}
-.me2{height:280vh;position:relative}
+.me2{height:190vh;position:relative}
 .me-pin{position:sticky;top:0;height:100vh;display:grid;place-items:center;align-content:center;gap:5vh;padding:0 8vw;overflow:hidden}
 .me-quote{width:min(1240px,84vw);color:var(--brown)}
 .me-quote .gl{transition:opacity .25s linear}

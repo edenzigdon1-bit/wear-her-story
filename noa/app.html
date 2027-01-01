@@ -16,7 +16,7 @@
   .side h1{font-size:clamp(34px,3vw,48px);line-height:1.1;margin-bottom:16px}
   .side p{font-size:18px;line-height:1.65;margin-bottom:16px}
   .side ul{list-style:none;display:grid;gap:10px;font-size:17px}
-  .side li::before{content:"✦ ";color:var(--terra)}
+  .side li::before{content:"— ";color:var(--terra)}
   .side a.btn{margin-top:10px}
   .dev{width:390px;height:min(844px,92vh);border-radius:56px;background:#111;padding:11px;box-shadow:0 60px 120px -40px rgba(62,42,30,.6),inset 0 0 0 2px #333}
   .app{width:100%;height:100%;border-radius:46px;overflow:hidden;background:var(--milk);position:relative;display:flex;flex-direction:column}
@@ -165,14 +165,14 @@ function render(){
 function head(title,sub){return `<div class="hd"><div><h2>${title}</h2><small>${sub}</small></div><div class="av" style="background:${C.bg}">${C.logo(C,1.3)}</div></div>`}
 
 function loginHTML(){
-  return `<div class="login"><div class="mk">${MARK}</div><h2>היי, טוב שבאת ✦</h2><p>בחרי את הקליניקה שלך כדי להיכנס לפתק המשותף.</p>
+  return `<div class="login"><div class="mk">${MARK}</div><h2>היי, טוב שבאת</h2><p>בחרי את הקליניקה שלך כדי להיכנס לפתק המשותף.</p>
    <div class="pick">${CLINICS.map((c,i)=>`<button data-c="${i}" style="background:${c.bg}" aria-label="${c.name}">${c.logo(c,1.15)}</button>`).join('')}</div>
    <small>בגרסה האמיתית נכנסים עם מספר טלפון וקוד ב־SMS</small></div>`;
 }
 function home(){
   const n=notes();
   return head(`בוקר טוב, ${FIRST[C.key]}`,'יום שישי · 1 בינואר')+`
-  <div class="card note"><p>צילמתי אתמול את הריל על הקפה, יצא מקסים. מחכה לאישור שלך בלוח ✦</p><div class="from">${MARK}<span>נעה · לפני שעה</span></div></div>
+  <div class="card note"><p>צילמתי אתמול את הריל על הקפה, יצא מקסים. מחכה לאישור שלך בלוח</p><div class="from">${MARK}<span>נעה · לפני שעה</span></div></div>
   <div class="two">
     <div class="card"><span class="tag">יום צילום</span><div class="big">6</div><p>ימים. ההכנות מחכות לך</p></div>
     <div class="card"><span class="tag">ממתין לאישור</span><div class="big">2</div><p>פוסטים בלוח השבוע</p></div>
@@ -208,7 +208,7 @@ function plan(){
   return head('לוח תוכן','השבוע הקרוב')+`
   <div class="days">${names.map((n,i)=>`<button data-d="${i}" class="${i===day?'on':''}">${n}<b>${dates[i]}</b>${PLAN.some(p=>p.d===i)?'<i></i>':'<span style="height:5px"></span>'}</button>`).join('')}</div>
   ${items.length?items.map(p=>`<div class="card"><div class="slot"><span class="time">${p.time}</span><div><span class="tag">${p.type}</span><h3>${p.t}</h3></div><span class="status ${st[p.s][1]}">${st[p.s][0]}</span></div>${p.s==='wait'?`<button class="approve" data-ap="${PLAN.indexOf(p)}">מאשרת ✓</button>`:''}</div>`).join('')
-   :`<div class="card"><p>אין כלום ביום הזה. יום חופש לפיד ✦</p></div>`}
+   :`<div class="card"><p>אין כלום ביום הזה. יום חופש לפיד</p></div>`}
   <div class="card" style="background:var(--paper);box-shadow:none"><h3>השבוע בקצרה</h3><p>2 ריל, קרוסלה, סטורי ופוסט צוות. ריל ביום שלישי כי אז המטופלות שלך הכי פעילות.</p></div>`;
 }
 const PREP=['לסדר את חדר הטיפולים ולהוריד דברים מהמדפים','חולצה בצבע אחיד, בלי לוגו גדול','2 מטופלות שהסכימו להצטלם (עם טופס אישור)','לחשוב על 3 שאלות שהכי שואלים אותך','קפה מוכן, בשביל הריל על הקפה'];
@@ -225,7 +225,7 @@ function shoot(){
     <div><b>12:30</b><span>תמונות צוות ופרטים</span></div></div></div>`;
 }
 function ig(){return `<div class="igwrap">${igHTML(C).replace('<div class="island"></div>','')}</div>`}
-const CAPS=['בוקר בקליניקה ☕ מי עוד מתחילה ככה את היום?','השאלה ששומעים אצלנו הכי הרבה, והתשובה הכנה.','שמרי את הפוסט הזה לפני הטיפול הבא ✦','תודה על המילים. בשביל זה אנחנו כאן ♡'];
+const CAPS=['בוקר בקליניקה ☕ מי עוד מתחילה ככה את היום?','השאלה ששומעים אצלנו הכי הרבה, והתשובה הכנה.','שמרי את הפוסט הזה לפני הטיפול הבא','תודה על המילים. בשביל זה אנחנו כאן ♡'];
 
 view.addEventListener('click',e=>{
   const t=e.target;
@@ -246,7 +246,7 @@ view.addEventListener('click',e=>{
 });
 view.addEventListener('submit',e=>{
   e.preventDefault(); const v=document.getElementById('idea').value.trim(); if(!v)return;
-  const n=notes(); n.push({k:'idea',who:FIRST[C.key],t:v,x:'נוסף עכשיו'}); saveNotes(n); noteFilter='all'; render(); toast('נוסף לפתק ✦');
+  const n=notes(); n.push({k:'idea',who:FIRST[C.key],t:v,x:'נוסף עכשיו'}); saveNotes(n); noteFilter='all'; render(); toast('נוסף לפתק');
 });
 tabs.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;document.getElementById('igpost').classList.remove('on');render()}});
 document.getElementById('igpost').addEventListener('click',e=>{if(e.target.closest('.ip-x'))e.currentTarget.classList.remove('on')});

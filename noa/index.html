@@ -27,6 +27,10 @@
   @keyframes drop{from{transform:translate(-20%,-90%) rotate(-50deg);opacity:0}}
   @keyframes swing{from{transform:translate(90%,25%) rotate(40deg);opacity:0}}
   .ghosts{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .ghosts .ghost{top:-40vh!important;bottom:auto!important;animation:fall 26s linear infinite}
+  .ghosts .ghost:nth-child(2){animation-duration:34s;animation-delay:-14s}
+  .ghosts .ghost:nth-child(3){animation-duration:30s;animation-delay:-24s;width:18vw!important;right:38vw!important;opacity:.08}
+  @keyframes fall{from{translate:0 -10vh;rotate:-20deg}to{translate:0 150vh;rotate:40deg}}
   section,.foot{position:relative;z-index:1}
   .lockup{width:min(62vw,820px)}
   .lockup svg{width:100%;display:block;overflow:visible}
@@ -46,6 +50,7 @@
 <div class="ghosts">
   <div class="ghost" style="width:34vw;top:-8vh;right:-9vw" data-depth="30" data-r="18" data-s=".35"><svg viewBox="0 0 13 27"><path fill="currentColor" d="M 5.160156 18.367188 C 7.371094 17.582031 8.492188 15.230469 7.707031 13.019531 C 7.03125 11.109375 5.621094 10.109375 3.984375 10.136719 C 3.089844 10.148438 2.28125 9.621094 1.980469 8.78125 L 0.140625 3.617188 C -0.0742188 3.007812 0.242188 2.335938 0.855469 2.121094 L 3.707031 1.109375 L 4.378906 0.871094 C 4.988281 0.65625 5.660156 0.972656 5.875 1.582031 L 11.78125 18.242188 C 13.136719 22.070312 11.785156 24.902344 7.957031 26.261719 Z"/></svg></div>
   <div class="ghost" style="width:30vw;bottom:-12vh;left:-6vw" data-depth="-24" data-r="-22" data-s=".22"><svg viewBox="0 0 25 15"><path fill="currentColor" d="M 9.160156 11.359375 C 8.375 9.152344 9.496094 6.796875 11.707031 6.015625 C 13.617188 5.335938 15.28125 5.800781 16.292969 7.085938 C 16.84375 7.789062 17.765625 8.089844 18.609375 7.792969 L 23.765625 5.972656 C 24.382812 5.757812 24.703125 5.082031 24.488281 4.464844 L 23.480469 1.621094 L 23.246094 0.957031 C 23.027344 0.34375 22.351562 0.0195312 21.734375 0.238281 L 5.085938 6.140625 C 1.257812 7.5 -0.0898438 10.332031 1.265625 14.160156 Z"/></svg></div>
+<div class="ghost" style="width:18vw;right:38vw" data-depth="12"><svg viewBox="217 249 11 9"><path fill="currentColor" d="M 217.269531 252.171875 C 219.9375 259.683594 227.957031 257.261719 227.957031 257.261719 L 225.160156 249.359375 Z"/></svg></div>
 </div>
 <header class="top hide" id="top">
   <a href="#" data-logo="mini" data-mark aria-label="נעה"></a>
@@ -184,7 +189,7 @@
   // scroll-linked transitions: hero recedes, words light up, panels open to full width
   await loadGlyphs();
   const quote=document.getElementById('quote'); let gls=[];
-  const layQuote=()=>{gls=handText(quote,'״אני לא מנהלת לך עמוד מרחוק. אני נכנסת לקליניקה, מכירה את הצוות, יושבת בחדר ההמתנה ושומעת מה המטופלות שואלות.״',{unit:Math.max(22,Math.min(innerWidth*.024,innerHeight*.05)),gap:.17,space:1.25,lineH:2.35,align:'center'})};
+  const layQuote=()=>{gls=handText(quote,'״אני לא מנהלת לך עמוד מרחוק. אני נכנסת לקליניקה, מכירה את הצוות, יושבת בחדר ההמתנה ושומעת מה המטופלות שואלות.״',{unit:Math.max(19,Math.min(innerWidth*.0185,innerHeight*.04)),gap:.2,space:1.6,lineH:2.9,align:'center'})};
   layQuote(); addEventListener('resize',layQuote);
   const me=document.getElementById('me'), sign=document.getElementById('sign');
   function cl2(v,a,b){return Math.min(b,Math.max(a,v))}
@@ -193,12 +198,11 @@
   const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
   function onScroll(){
     const vh=innerHeight, y=scrollY;
-    ghosts.forEach((g,i)=>{const s=+g.dataset.s;g.style.translate=`${Math.sin(y/900+i)*4}vw ${Math.sin(y/1400+i*2)*14*s*3}vh`;g.style.rotate=`${(i?-18:0)+y/vh*(+g.dataset.r)}deg`});
     const hp=clamp(y/vh); stack.style.transform=`translateY(${hp*-12}vh) scale(${1-hp*.12})`; stack.style.opacity=1-hp*1.1;
     // quote fills letter by letter while the section is pinned
     const mr=me.getBoundingClientRect(), mp=clamp(-mr.top/(mr.height-vh));
-    const qp=clamp(mp/.82)*gls.length; gls.forEach((g,i)=>{const a=clamp(qp-i);g.style.opacity=.13+.87*a});
-    sign.style.opacity=clamp((mp-.8)/.12); sign.style.transform=`translateY(${(1-clamp((mp-.8)/.12))*20}px)`;
+    const qp=clamp(mp/.75)*gls.length; gls.forEach((g,i)=>{const a=clamp(qp-i);g.style.opacity=.13+.87*a});
+    sign.style.opacity=clamp((mp-.74)/.14); sign.style.transform=`translateY(${(1-clamp((mp-.74)/.14))*20}px)`;
     // stacked steps shrink as the next one arrives
     cards.forEach((c,i)=>{const nx=cards[i+1]; if(!nx)return; const r1=nx.getBoundingClientRect(); const q=clamp(1-(r1.top-vh*.2)/(vh*.7));
       c.style.transform=`scale(${1-q*.08}) translateY(${-q*20}px)`; c.style.filter=`brightness(${1-q*.25})`});

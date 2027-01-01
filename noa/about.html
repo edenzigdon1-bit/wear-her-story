@@ -29,9 +29,15 @@
   .values button{border:1.5px solid rgba(231,214,176,.45);border-radius:40px;padding:12px 24px;font-size:19px;font-weight:600;transition:.3s}
   .values button:hover{border-color:var(--cream)}
   .values button.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
-  .topv{display:grid;gap:16px;justify-items:center}
+  .topv{display:grid;gap:18px;justify-items:center}
+  .topv h1{font-size:clamp(40px,4vw,64px);font-weight:800;line-height:1}
+  .v-kenut .stroke.show{transform:translate(-7%,-5%)} .v-kenut .bar.show{transform:translate(7%,5%)} .v-kenut .core{opacity:.2!important}
+  .v-meoravut .bar.show{opacity:.15} .v-meoravut .core{opacity:.3!important} .v-meoravut .stroke.show{opacity:.9}
+  .v-ichpatiyut .p.show{opacity:.85} .v-ichpatiyut .ink{transform:scale(1.05)}
+  .v-nagish .stroke.show{opacity:.15} .v-nagish .core{opacity:.3!important} .v-nagish .bar.show{opacity:.9}
+  .v-shutfut .stroke.show,.v-shutfut .bar.show{opacity:.2} .v-shutfut .core{transform:scale(1.08)}
   .capbox{text-align:center;min-height:6em}
-  .why{font-size:clamp(18px,1.4vw,22px);font-weight:300;opacity:.85;max-width:720px;margin:0 auto;line-height:1.6;transition:opacity .4s}
+  .why{font-size:clamp(18px,1.4vw,22px);font-weight:300;opacity:.85;max-width:780px;margin:0 auto;line-height:1.6;transition:opacity .4s}
   .why.fade{opacity:0}
   .kick{font-size:14px;letter-spacing:.22em;color:var(--terra);font-weight:600;text-align:center}
 </style>
@@ -44,7 +50,7 @@
 </header>
 
 <section class="stage" id="stage">
-  <div class="topv"><p class="kick">הערכים שלי</p>
+  <div class="topv"><h1>הערכים שלי</h1>
     <div class="values" id="values">
       <button data-v="kenut">כנות</button>
       <button data-v="meoravut">מעורבות</button>
@@ -69,11 +75,11 @@
 <script src="js/noa.js?v=4"></script>
 <script>
 const V={
-  kenut:['בוטות. ישירות. נוכחות.','שתי השכבות בלוגו שקופות ורואים דרכן. אין מה להסתיר, ואני אומרת מה עובד ומה לא.'],
-  meoravut:['הקשרים בין אנשים','הקווים נכנסים אחד בשני, כמו הקשר שנבנה ביני לבין הצוות והמטופלות שלך.'],
-  ichpatiyut:['דואגת לפני שמבקשים','אין בלוגו אף פינה חדה. אני שמה לב למה שחסר לך עוד לפני שאמרת.'],
-  nagish:['בגובה העיניים','העין באמצע נשארת פתוחה. אפשר לפנות אליי, לשאול ולקבל תשובה פשוטה.'],
-  shutfut:['אחת מהצוות, לא ספקית','איפה ששני הקווים נפגשים, הצבע מתמלא. את התוכן אנחנו בונות יחד.']
+  kenut:['בוטות. ישירות. נוכחות.','אני אומרת את האמת גם כשהיא לא נוחה, ונמצאת שם באמת. לכן בלוגו מודגשות שתי השכבות השקופות: הן זזות קצת זו מזו, ורואים דרכן שאין מה להסתיר.'],
+  meoravut:['הקשרים בין אנשים','אני לא עובדת מבחוץ. אני מכירה את האנשים בקליניקה, והתוכן נבנה מהקשרים ביניהם. לכן מודגש הקו שנכנס פנימה אל תוך האות, כמו שאני נכנסת פנימה לקליניקה.'],
+  ichpatiyut:['דואגת לפני שמבקשים','אני שמה לב למה שחסר לך עוד לפני שביקשת. לכן כל הלוגו מודגש ומתרכך: אין בו אף פינה חדה, וכל הקצוות מעוגלים.'],
+  nagish:['בגובה העיניים','קל לפנות אליי, ואני מדברת בשפה פשוטה, בלי מילים מפוצצות. לכן מודגשת הקערה הפתוחה שבצד: היא לא נסגרת, ותמיד אפשר להיכנס.'],
+  shutfut:['אחת מהצוות, לא ספקית','אני לא ספקית שמגיעה עם תבנית. אני חלק מהצוות, ואת התוכן אנחנו בונות יחד. לכן מודגש החלק התחתון: המקום שבו שני הקווים נפגשים והצבע מתמלא.']
 };
 const STEPS=[
   ['stroke','קו אחד, שקוף. זאת אני.'],
@@ -90,8 +96,8 @@ vals.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const on=b.classList.contains('on');
   vals.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
-  if(on){say(INTRO);return}
-  b.classList.add('on');say(...V[b.dataset.v]);
+  if(on){svg.setAttribute('class','');say(INTRO);return}
+  b.classList.add('on');svg.setAttribute('class','v-'+b.dataset.v);say(...V[b.dataset.v]);
 });
 (async()=>{await mountLogos();curtainLinks()})();
 </script>
