@@ -76,6 +76,20 @@
   .tl b{font-size:14px}
   .igwrap{margin:-58px -18px -100px;height:calc(100% + 158px)}
   .igwrap .ig{padding-top:48px;height:100%;background:#fff}
+  .igpost{position:absolute;inset:0 0 84px;background:#fff;z-index:8;transform:translateX(-100%);transition:transform .45s var(--ease);overflow-y:auto;padding-top:46px;font-family:Assistant,sans-serif}
+  .igpost.on{transform:none}
+  .ip-bar{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;padding:6px 12px;font-size:16px;text-align:center}
+  .ip-bar button{font-size:22px}
+  .ip-h{display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:14px}
+  .ip-h span{margin-inline-start:auto}
+  .ip-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;overflow:hidden}
+  .ip-av svg{width:92%}
+  .ip-img .post{opacity:1!important;transform:none!important;width:100%}
+  .ip-act{display:flex;gap:16px;padding:10px 14px;font-size:22px}
+  .ip-txt{padding:0 14px 20px;font-size:14px;line-height:1.5}
+  .ip-time{color:#888;font-size:12px;margin-top:4px}
+  .igwrap .post{opacity:1;transform:none;cursor:pointer}
+  .app .view{position:relative}
   .login{padding:70px 22px 30px;display:flex;flex-direction:column;gap:14px;height:100%}
   .login .mk{width:58px;margin-bottom:6px}
   .login h2{font-size:30px;line-height:1.1}
@@ -103,7 +117,7 @@
   <p>לכל קליניקה יש מקום אחד שבו אנחנו עובדות יחד, מהטלפון או מהמחשב.</p>
   <a href="index.html" data-page class="btn line">→ חזרה לאתר</a>
 </aside>
-<div class="dev"><div class="app" id="app"><div class="island"></div><div class="view" id="view"></div><nav class="tabs" id="tabs" hidden></nav></div></div>
+<div class="dev"><div class="app" id="app"><div class="island"></div><div class="view" id="view"></div><nav class="tabs" id="tabs" hidden></nav><div class="igpost" id="igpost"></div></div></div>
 <aside class="side l">
   <ul>
     <li>רעיונות של שתינו במקום אחד</li>
@@ -211,6 +225,7 @@ function shoot(){
     <div><b>12:30</b><span>תמונות צוות ופרטים</span></div></div></div>`;
 }
 function ig(){return `<div class="igwrap">${igHTML(C).replace('<div class="island"></div>','')}</div>`}
+const CAPS=['בוקר בקליניקה ☕ מי עוד מתחילה ככה את היום?','השאלה ששומעים אצלנו הכי הרבה, והתשובה הכנה.','שמרי את הפוסט הזה לפני הטיפול הבא ✦','תודה על המילים. בשביל זה אנחנו כאן ♡'];
 
 view.addEventListener('click',e=>{
   const t=e.target;
@@ -220,13 +235,21 @@ view.addEventListener('click',e=>{
   const f=t.closest('[data-f]'); if(f){noteFilter=f.dataset.f;render();return}
   const d=t.closest('[data-d]'); if(d){day=+d.dataset.d;render();return}
   const ap=t.closest('[data-ap]'); if(ap){PLAN[+ap.dataset.ap].s='ok';toast('אישרת ✓ נעה קיבלה הודעה');render();return}
+  const post=t.closest('.igwrap .post'); if(post){const i=[...post.parentNode.children].indexOf(post),box=document.getElementById('igpost');
+    box.innerHTML=`<div class="ip-bar"><button class="ip-x">→</button><b>פוסטים</b><span></span></div>
+     <div class="ip-h"><div class="ip-av" style="background:${C.bg}">${C.logo(C,1.3)}</div><b>${C.handle}</b><span>···</span></div>
+     <div class="ip-img">${post.outerHTML}</div>
+     <div class="ip-act"><span>♡</span><span>◯</span><span>➤</span><span style="margin-inline-start:auto">⌑</span></div>
+     <div class="ip-txt"><b>${(140+i*37)%900+60} לייקים</b><br><b>${C.handle}</b> ${CAPS[i%CAPS.length]}<div class="ip-time">לפני ${i+1} ימים</div></div>`;
+    box.classList.add('on');return}
   const ch=t.closest('.check'); if(ch){let done=store.get('noa-prep-'+C.key,[]);const i=+ch.dataset.c;done=done.includes(i)?done.filter(x=>x!==i):[...done,i];store.set('noa-prep-'+C.key,done);ch.classList.toggle('done');return}
 });
 view.addEventListener('submit',e=>{
   e.preventDefault(); const v=document.getElementById('idea').value.trim(); if(!v)return;
   const n=notes(); n.push({k:'idea',who:FIRST[C.key],t:v,x:'נוסף עכשיו'}); saveNotes(n); noteFilter='all'; render(); toast('נוסף לפתק ✦');
 });
-tabs.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;render()}});
+tabs.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;document.getElementById('igpost').classList.remove('on');render()}});
+document.getElementById('igpost').addEventListener('click',e=>{if(e.target.closest('.ip-x'))e.currentTarget.classList.remove('on')});
 // allow ?c=maya to open a clinic directly
 const q=new URLSearchParams(location.search).get('c'); if(q){C=CLINICS.find(c=>c.key===q)||null}
 render(); curtainLinks(); noWidows('.side p');
