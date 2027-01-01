@@ -7,7 +7,7 @@ function openMirror(i){
   wearing=i; const s=SLOTS[i]; slots[i].classList.add('taken'); document.body.classList.add('locked');
   const tb=$('tagbox'); tb.innerHTML=''; tb.classList.remove('on');
   tags=s.look[2].map((it,k)=>{ const t=makeTag(s.look[0],it,k,it[4]); t.classList.add('open'); tb.appendChild(t); return {el:t,q:it[2],y:it[3],side:it[4]==='r'?1:-1}; });
-  worn=0; still=null; frozen=false; far=0; if(!first) SFX.swap(); setScene(s.era); $('tryon').classList.add('on'); $('tryon').removeAttribute('inert');
+  worn=0; still=null; frozen=false; far=0; if(!first) SFX.swap(); setScene(s.era); film(s.era,first); $('tryon').classList.add('on'); $('tryon').removeAttribute('inert');
   Fit.load(s.look[0]).then(()=>{ if(wearing===i) tb.classList.add('on'); });
   // keep the rail in step, so going back lands on the look you were wearing
   if(!first){ const y=yFor(i); scrollTo(0,y); cur=y; }
@@ -15,7 +15,7 @@ function openMirror(i){
 }
 let shutT=0;
 function closeMirror(){
-  if(wearing===null) return; const i=wearing; wearing=null; SFX.away();
+  if(wearing===null) return; const i=wearing; wearing=null; SFX.away(); film(-1);
   $('tryon').classList.remove('on'); $('tryon').setAttribute('inert',''); stopCam();
   slots[i].classList.remove('taken'); shutT=setTimeout(()=>document.body.classList.remove('locked'),500);
 }
@@ -135,7 +135,15 @@ function mirrorLoop(now){
 let sceneOn=false, scEra=-1, scCv=null; const scImg={};
 const pic=u=>scImg[u]||(scImg[u]=(()=>{ const i=new Image(); i.onload=()=>{ scCv=null; if(SCENES[scEra]===u) sceneOn=true; }; i.src=u; return i; })()), good=i=>i.complete&&i.naturalWidth;
 function setScene(e){ if(scEra===e) return; scEra=e; scCv=null; sceneOn=!!SCENES[e]&&!!good(pic(SCENES[e])); }
-function scene(w,h){
+/* the place is alive: a film of the same room plays over its photograph, and the photograph stays until the film is ready */
+const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches, films={}, filmOf=e=>CALM||!SCENES_V[e]?null:films[e]||(films[e]=reel(SCENES_V[e],0,900));
+function film(e,fresh){ Object.keys(films).forEach(k=>{ if(+k!==e) films[k].pause(); }); const r=e>=0&&filmOf(e); if(!r) return; if(fresh) r.rewind(); r.play(); }
+let fmCv=null, fmAt='';
+function filmScene(w,h){ const r=filmOf(scEra); if(!r||!r.ready) return null; const m=r.tick(performance.now()), v=r.v;
+  if(!fmCv) fmCv=document.createElement('canvas'); const at=[scEra,w,h,v.currentTime,m].join(); if(at===fmAt||v.readyState<2&&m<1) return fmAt.startsWith(scEra+','+w+','+h+',')?fmCv:null; fmAt=at;
+  if(fmCv.width!==w||fmCv.height!==h){ fmCv.width=w; fmCv.height=h; } const x=fmCv.getContext('2d'), s=Math.max(w/v.videoWidth,h/v.videoHeight), W=v.videoWidth*s, H=v.videoHeight*s, put=i=>x.drawImage(i,(w-W)/2,(h-H)*.6,W,H); x.imageSmoothingQuality='high';
+  if(m<1) put(v); if(m>0){ x.globalAlpha=m; put(r.snap); x.globalAlpha=1; } return fmCv; }
+function scene(w,h){ const f=filmScene(w,h); if(f) return f;
   if(scCv&&scCv.width===w&&scCv.height===h) return scCv; const c=scCv=Object.assign(document.createElement('canvas'),{width:w,height:h}), i=SCENES[scEra]&&pic(SCENES[scEra]); if(!i||!good(i)) return c;
   const s=Math.max(w/i.naturalWidth,h/i.naturalHeight); c.getContext('2d').drawImage(i,(w-i.naturalWidth*s)/2,(h-i.naturalHeight*s)*.6,i.naturalWidth*s,i.naturalHeight*s); return c;
 }
@@ -153,4 +161,4 @@ function placeTags(at){ const m=WH*.075, lo=WH-WH*.06; [1,-1].forEach(s=>{ let l
     T.forEach(o=>{ o.y=Math.max(clamp(o.p.y,m,lo),last+WH*.12); last=o.y; }); for(let i=T.length-1,c=lo;i>=0;i--){ T[i].y=Math.min(T[i].y,c); c=T[i].y-WH*.12; }
     T.forEach(({t,p,y})=>{ const w=t.el.offsetWidth, x=clamp(p.x,s<0?w+8:8,s<0?WW-8:WW-w-8); t.el.style.transform=`translate(${s<0?x-w:x}px,${y}px) translateY(-50%)`; }); }); }
 // have the place of this era ready before anybody asks for it
-setInterval(()=>{ if(lastEra>=0&&SCENES[lastEra]) pic(SCENES[lastEra]); },1200);
+setInterval(()=>{ if(lastEra>=0&&SCENES[lastEra]) { pic(SCENES[lastEra]); const r=!document.body.classList.contains('locked')&&filmOf(lastEra); if(r) r.load(); } },1200);

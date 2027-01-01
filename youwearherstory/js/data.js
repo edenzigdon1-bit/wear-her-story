@@ -1,7 +1,8 @@
 /* a photograph for the place behind you in the mirror, one per era: 'assets/scenes/1.webp' … ; empty = your own room */
 const SCENES=[1,2,3,4,5].map(n=>`assets/scenes/${n}.webp`);   // the coffee house, the styling room, the office, Ross’s place, the purple apartment
+const SCENES_V=[1,2,3,4,5].map(n=>`assets/video/scene${n}.mp4`);   // and the same places as films, with her in them
 /* where each kind of picture lives */
-const VER='1798735378';
+const VER='1798815416';
 const prop=k=>`assets/props/${k}.webp`;
 const logo=br=>`assets/logos/${LKEY[br]}.png`;
 const $=id=>document.getElementById(id);
