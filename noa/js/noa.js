@@ -137,3 +137,29 @@ function noWidows(sel = 'p, h2, h3, li, label, .lede'){
     lastText.nodeValue = keep + ' ' + tail + lastText.nodeValue.slice(v.length);
   });
 }
+
+/* Build running text from Noa's own handwritten alphabet */
+let GLYPHS = null;
+async function loadGlyphs(){ if (!GLYPHS) GLYPHS = await (await fetch('js/noa-glyphs.json?v=1')).json(); return GLYPHS; }
+function handText(el, text, { unit = 48, gap = .13, space = .55, lineH = 2.05, align = 'right' } = {}){
+  const G = GLYPHS, maxW = el.clientWidth / unit;
+  const words = text.trim().split(/\s+/).map(w => {
+    const chars = [...w].filter(c => G[c]); let wd = 0;
+    chars.forEach((c, i) => { wd += G[c].w + (i ? gap : 0); });
+    return { chars, w: wd };
+  });
+  const lines = [[]]; let lw = 0;
+  words.forEach(w => { const add = (lines[lines.length - 1].length ? space : 0) + w.w;
+    if (lw + add > maxW && lines[lines.length - 1].length){ lines.push([w]); lw = w.w; } else { lines[lines.length - 1].push(w); lw += add; } });
+  let paths = '', n = 0; const H = lines.length * lineH;
+  lines.forEach((ln, li) => {
+    const lineW = ln.reduce((s, w, i) => s + w.w + (i ? space : 0), 0);
+    let x = align === 'center' ? maxW - (maxW - lineW) / 2 : maxW; const y = 1.45 + li * lineH;
+    ln.forEach((w, wi) => {
+      if (wi) x -= space;
+      w.chars.forEach((c, ci) => { if (ci) x -= gap; paths += `<path class="gl" style="--i:${n++}" transform="translate(${x.toFixed(3)} ${y})" d="${G[c].d}"/>`; x -= G[c].w; });
+    });
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${maxW.toFixed(3)} ${H}" style="width:100%;overflow:visible;display:block" fill="currentColor" role="img" aria-label="${text}">${paths}</svg>`;
+  return [...el.querySelectorAll('.gl')];
+}

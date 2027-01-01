@@ -22,7 +22,7 @@
   .eye .bar:not(.show){transform:translate(60%,20%) rotate(25deg)}
   .eye .core:not(.show){transform:scale(0)}
   .eye .base{stroke:var(--cream);stroke-width:.3;stroke-dasharray:44;stroke-dashoffset:44;transition:stroke-dashoffset 1.2s var(--ease)}
-  .caption{font-size:clamp(20px,1.7vw,26px);text-align:center;min-height:2.6em;max-width:760px;line-height:1.5;margin:10px auto 18px;transition:opacity .4s}
+  .caption{font-size:clamp(24px,2.2vw,34px);font-weight:600;text-align:center;min-height:2.6em;max-width:760px;line-height:1.5;margin:10px auto 18px;transition:opacity .4s}
   .caption.fade{opacity:0}
   .values{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;opacity:0;transform:translateY(16px);transition:.9s var(--ease)}
   .built .values{opacity:1;transform:none}
@@ -68,12 +68,11 @@
     <p class="kick">הערכים שלי</p>
     <p class="caption" id="cap"></p>
     <div class="values" id="values">
-      <button data-v="shutfut">שותפות</button>
       <button data-v="kenut">כנות</button>
       <button data-v="meoravut">מעורבות</button>
       <button data-v="ichpatiyut">אכפתיות</button>
       <button data-v="nagish">נגיש</button>
-      <button data-v="karka">מקורקע</button>
+      <button data-v="shutfut">שותפות</button>
     </div>
   </div>
 </section>
@@ -81,12 +80,11 @@
 <script src="js/noa.js?v=4"></script>
 <script>
 const V={
-  shutfut:'איפה ששני הקווים נפגשים, הצבע מתמלא. התוכן הכי טוב נבנה כשאנחנו עובדות עליו יחד.',
-  kenut:'הקווים שקופים ורואים דרכם. אני אומרת לך מה עובד ומה לא, גם כשפחות נעים לשמוע.',
-  meoravut:'הקו נכנס פנימה ולא נשאר בחוץ. אני באה לקליניקה, מכירה את הצוות ונמצאת בתמונה.',
-  ichpatiyut:'אין בלוגו אף פינה חדה. אכפת לי מהמטופלות שלך כמו שאכפת לך.',
-  nagish:'הקערה של האות פתוחה. אפשר לפנות אליי, לשאול ולקבל תשובה בגובה העיניים.',
-  karka:'הקערה יושבת על הקו. אני מתחילה ממה שקורה אצלך ביום רגיל, לא מכל טרנד שעובר.'
+  kenut:'בוטות. ישירות. נוכחות.',
+  meoravut:'הקשרים בין אנשים',
+  ichpatiyut:'דואגת לפני שמבקשים',
+  nagish:'בגובה העיניים',
+  shutfut:'אחת מהצוות, לא ספקית'
 };
 const STEPS=[
   ['stroke','קו אחד, שקוף. זאת אני.'],

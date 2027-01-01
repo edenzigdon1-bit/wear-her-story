@@ -202,3 +202,45 @@ p,li,.lede,label{text-wrap:pretty} h1,h2,h3{text-wrap:balance}
 .sheet.to-next .story,.sheet.to-prev .story{opacity:0;transform:translateY(-20px);transition:.35s}
 .sheet.from-next .story,.sheet.from-prev .story{opacity:0;transform:translateY(24px);transition:none}
 .screen,.screen :not(svg,svg *){font-family:'Assistant',sans-serif!important}
+
+/* ---- v5: scroll experiences ---- */
+.marq{background:var(--brown);color:var(--cream);overflow:hidden;padding:26px 0;position:relative;z-index:2;rotate:-1.2deg;margin:-10px -20px 0;box-shadow:0 20px 50px -30px rgba(0,0,0,.5)}
+.mq-track{display:flex;gap:42px;white-space:nowrap;width:max-content;font-size:clamp(34px,3.4vw,54px);font-weight:700;will-change:transform}
+.mq-track i{font-style:normal;color:var(--terra)}
+.me2{height:280vh;position:relative}
+.me-pin{position:sticky;top:0;height:100vh;display:grid;place-items:center;align-content:center;gap:5vh;padding:0 8vw;overflow:hidden}
+.me-quote{width:min(1240px,84vw);color:var(--brown)}
+.me-quote .gl{transition:opacity .25s linear}
+.me-sign{font-size:18px;letter-spacing:.14em;color:var(--rust);font-weight:600;opacity:0}
+.work2{background:var(--paper);position:relative}
+.w-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:minmax(300px,30vw) 1fr;align-items:center}
+.w-head{padding:0 5vw 0 3vw;z-index:3;position:relative;height:100%;justify-content:center;background:var(--paper);box-shadow:-60px 0 60px -20px var(--paper);display:flex;flex-direction:column;gap:16px;align-self:center}
+.w-head .hw{height:clamp(46px,5vw,70px);width:auto}
+.w-head .lede{font-size:19px;max-width:360px}
+.w-count{font-size:16px;letter-spacing:.2em;color:var(--rust)}
+.w-count b{font-size:46px;letter-spacing:0;color:var(--ink)}
+.w-track{display:flex;gap:3vw;padding-inline-start:2vw;will-change:transform;transform-origin:center}
+.w-track .clinic{flex:none;width:min(30vw,440px);aspect-ratio:3/4;transform:skewX(var(--skew,0deg));opacity:1}
+.w-track .clinic.reveal{opacity:1;transform:skewX(var(--skew,0deg))}
+.w-track .clinic:nth-child(even){margin-top:12vh}
+.w-track .clinic:hover{transform:skewX(var(--skew,0deg)) translateY(-10px) rotate(-.6deg)}
+.w-bar{position:absolute;bottom:6vh;right:5vw;left:5vw;height:2px;background:rgba(94,65,47,.15)}
+.w-bar i{display:block;height:100%;background:var(--terra);transform:scaleX(0);transform-origin:right}
+.how2{padding:18vh 0 10vh}
+.mask span{display:block;overflow:hidden;font-size:clamp(38px,4vw,64px);line-height:1.15;font-weight:800}
+.mask span{clip-path:inset(0 0 100% 0);transform:translateY(40%);transition:clip-path 1s var(--ease),transform 1s var(--ease)}
+.mask span:nth-child(2){transition-delay:.12s}
+.mask.in span{clip-path:inset(0 0 -10% 0);transform:none}
+.stack2{display:grid;gap:6vh;margin-top:8vh;padding-bottom:20vh}
+.card2{position:sticky;top:calc(14vh + var(--i)*28px);min-height:62vh;border-radius:34px;background:var(--bg);color:var(--fg);padding:6vh 5vw;display:grid;align-content:start;gap:14px;overflow:hidden;transform-origin:top center;box-shadow:0 -20px 60px -40px rgba(0,0,0,.5)}
+.card2 .n{font-size:16px;letter-spacing:.2em;font-weight:700;opacity:.8}
+.card2 h3{font-size:clamp(44px,5vw,84px);font-weight:800;line-height:1}
+.card2 p{font-size:clamp(19px,1.6vw,24px);line-height:1.6;max-width:640px}
+.card2 .big-n{position:absolute;left:3vw;bottom:-6vh;font-size:clamp(180px,24vw,380px);font-weight:800;line-height:1;opacity:.12}
+.cur{position:fixed;top:0;left:0;z-index:95;pointer-events:none;mix-blend-mode:normal}
+.cur span{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--terra);transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s;display:grid;place-items:center;color:#fff;font-size:0;font-weight:700}
+.cur.link span{width:34px;height:34px;margin:-17px 0 0 -17px;background:rgba(179,121,108,.35)}
+.cur.view span{width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--ink);font-size:15px}
+.cur.view span::after{content:"לצפייה"}
+@media (hover:none){.cur{display:none}}
+@media (max-width:900px){.w-pin{grid-template-columns:1fr;align-content:center}.w-track .clinic{width:70vw}.w-track .clinic:nth-child(even){margin-top:0}.card2 .big-n{display:none}}
