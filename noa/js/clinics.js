@@ -11,7 +11,7 @@ const CLINICS = [
     <text x="100" y="138" text-anchor="middle" font-family="Cinzel" font-weight="600" font-size="15.5" letter-spacing="3" fill="url(#${g})">DR. MAYA ALON</text>
     <line x1="40" y1="152" x2="160" y2="152" stroke="#B08D4F" stroke-width=".7"/>
     <text x="100" y="172" text-anchor="middle" font-family="Frank Ruhl Libre" font-size="15" fill="${c.ink}">רפואה אסתטית</text></svg>`},
-  bio:'רפואה אסתטית עדינה ומדויקת ✦<br>בוטוקס · חומצה היאלורונית · טיפולי עור<br>כיכר המדינה, תל אביב<br>לתיאום פגישת ייעוץ ⤵ <a>link.bio/drmaya</a>',
+  bio:'רפואה אסתטית עדינה ומדויקת<br>בוטוקס · חומצה היאלורונית · טיפולי עור<br>כיכר המדינה, תל אביב<br>לתיאום פגישת ייעוץ ⤵ <a>link.bio/drmaya</a>',
   stats:['218','12.4K','310'], hl:[['שאלות','?'],['לפני / אחרי','◐'],['הקליניקה','⌂'],['המלצות','♡']],
   story:{ t:'מאיה רצתה שיכירו אותה, לא רק את הטיפולים',
     p:['כשהתחלנו, הפיד היה מלא בתמונות מאגר של מזרקים ופנים חלקות. מטופלות סיפרו לה שהן הגיעו בזכות חברה, לא בזכות האינסטגרם.',
@@ -41,8 +41,8 @@ const CLINICS = [
     <line x1="42" y1="116" x2="70" y2="116" stroke="url(#${g})" stroke-width=".8"/><line x1="130" y1="116" x2="158" y2="116" stroke="url(#${g})" stroke-width=".8"/>
     <text x="100" y="120" text-anchor="middle" font-family="Cinzel" font-size="9.5" letter-spacing="3" fill="#E9D3A0">SKIN</text>
     <text x="100" y="140" text-anchor="middle" font-family="Cinzel" font-size="10" letter-spacing="5" fill="#E9D3A0">CLINIC</text></svg>`},
-  bio:'✦ טיפולי עור ופנים ברמה של ספא<br>פילינג · מיקרונידלינג · לייזר<br>הרצליה פיתוח, מדינת היהודים 89<br><a>velvetskin.co.il</a>',
-  stats:['164','8,920','201'], hl:[['טיפולים','✦'],['הצוות','◯'],['אחרי טיפול','☽'],['מבצעים','%']],
+  bio:'טיפולי עור ופנים ברמה של ספא<br>פילינג · מיקרונידלינג · לייזר<br>הרצליה פיתוח, מדינת היהודים 89<br><a>velvetskin.co.il</a>',
+  stats:['164','8,920','201'], hl:[['טיפולים',''],['הצוות','◯'],['אחרי טיפול','☽'],['מבצעים','%']],
   story:{ t:'הקליניקה נראתה יוקרתית, אבל הפיד היה קר',
     p:['היו להם תמונות יפות של החדר ושל המוצרים, ואף אדם אחד בפריים. אנשים שמרו פוסטים אבל לא שלחו הודעות.',
        'הכנסנו את הצוות לתמונה והראינו את הטיפול מהצד של המטופלת: המגבת החמה, הריח, הדקה שאחרי. הצבעים נשארו, החום חזר.'],
@@ -69,8 +69,8 @@ const CLINICS = [
     <text x="56" y="128" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-size="104" fill="${c.acc}">É</text>
     <text x="120" y="118" text-anchor="middle" font-family="Cinzel" font-size="34" letter-spacing="4" fill="${c.ink}">LLE</text>
     <text x="122" y="142" text-anchor="middle" font-family="Assistant" font-size="13" letter-spacing="1.5" fill="${c.ink}">Esthetic Clinic</text></svg>`},
-  bio:'קליניקת יופי בוטיק לנשים ✦<br>עיצוב גבות · הסרת שיער · טיפולי פנים<br>אבן גבירול 112, תל אביב<br>לקביעת תור בוואטסאפ ⤵',
-  stats:['342','21.7K','498'], hl:[['גבות','✎'],['5 דקות','▷'],['טיפים','✦'],['ביקורות','★']],
+  bio:'קליניקת יופי בוטיק לנשים<br>עיצוב גבות · הסרת שיער · טיפולי פנים<br>אבן גבירול 112, תל אביב<br>לקביעת תור בוואטסאפ ⤵',
+  stats:['342','21.7K','498'], hl:[['גבות','✎'],['5 דקות','▷'],['טיפים',''],['ביקורות','★']],
   story:{ t:'אלה פונה לקהל צעיר, והתוכן נראה כמו של אמא שלו',
     p:['רוב הלקוחות של הקליניקה בנות 20 עד 30, והן מוצאות קליניקות בטיקטוק ובריילס. הפיד היה מלא בפוסטים סטטיים עם מבצעים.',
        'בנינו פורמט קבוע: ״5 דקות עם אלה״, ריל שבועי אחד שבו היא עובדת ומדברת. מסביבו טיפים קצרים שנוח לשמור ולשלוח לחברה.'],
@@ -95,7 +95,7 @@ const CLINICS = [
     <text x="100" y="152" text-anchor="middle" font-family="Frank Ruhl Libre" font-weight="500" font-size="44" fill="url(#${g})">שקד</text>
     <line x1="38" y1="166" x2="64" y2="166" stroke="url(#${g})" stroke-width=".8"/><line x1="136" y1="166" x2="162" y2="166" stroke="url(#${g})" stroke-width=".8"/>
     <text x="100" y="170" text-anchor="middle" font-family="Assistant" font-size="11.5" letter-spacing="2" fill="${c.ink}">קליניקה לאסתטיקה</text></svg>`},
-  bio:'אסתטיקה טבעית, בלי להגזים ✦<br>טיפולי פנים · מזותרפיה · ייעוץ עור<br>ראשון לציון · קביעת תור ⤵',
+  bio:'אסתטיקה טבעית, בלי להגזים<br>טיפולי פנים · מזותרפיה · ייעוץ עור<br>ראשון לציון · קביעת תור ⤵',
   stats:['127','4,380','256'], hl:[['מטופלות','♡'],['טיפולים','❀'],['שאלות','?'],['שקד','◡']],
   story:{ t:'שקד מקבלת את רוב המטופלות מהמלצות',
     p:['אין לה תקציב לפרסום ואין לה זמן לצלם. מה שיש לה זה מטופלות שחוזרות כבר שנים ומספרות עליה לחברות.',
@@ -121,7 +121,7 @@ const SPANS={
   word:(c)=>`<svg viewBox="0 0 300 125" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;background:${c.bg}">
      <text x="150" y="92" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-size="96" fill="#fff">Élle</text>
      <text x="150" y="112" text-anchor="middle" font-family="Cinzel" font-size="7" letter-spacing="4" fill="#fff" opacity=".85">BEAUTY · BROWS · SKIN</text>
-     <text x="286" y="18" text-anchor="end" font-family="Assistant" font-size="6.5" fill="#fff" opacity=".9">פתחנו סניף חדש באבן גבירול ✦</text></svg>`,
+     <text x="286" y="18" text-anchor="end" font-family="Assistant" font-size="6.5" fill="#fff" opacity=".9">פתחנו סניף חדש באבן גבירול</text></svg>`,
   brow:(c)=>`<svg viewBox="0 0 300 125" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;background:#EFE2DA">
      <path d="M30 78 C 90 28, 150 30, 190 46 C 220 58, 250 66, 272 60" fill="none" stroke="${c.deep}" stroke-width="2.6" stroke-linecap="round"/>
      <path d="M30 78 C 90 34, 150 36, 190 50" fill="none" stroke="${c.deep}" stroke-width=".8" stroke-dasharray="2 3" opacity=".6"/>

@@ -11,7 +11,7 @@
   body{background:var(--brown);color:var(--cream)}
   .top .back{border:1.5px solid var(--cream);color:var(--cream)}
   .top .back:hover{background:var(--cream)!important;color:var(--ink)}
-  .stage{min-height:100vh;display:grid;grid-template-rows:1fr auto;justify-items:center;padding:100px 6vw 6vh;gap:3vh}
+  .stage{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:100px 6vw 6vh;gap:3vh}
   .eye{display:grid;place-items:center;align-self:center}
   .eye svg{height:min(48vh,520px);overflow:visible}
   .eye svg *{transform-box:fill-box;transform-origin:center;transition:opacity .7s var(--ease),transform 1s var(--ease)}
@@ -22,28 +22,18 @@
   .eye .bar:not(.show){transform:translate(60%,20%) rotate(25deg)}
   .eye .core:not(.show){transform:scale(0)}
   .eye .base{stroke:var(--cream);stroke-width:.3;stroke-dasharray:44;stroke-dashoffset:44;transition:stroke-dashoffset 1.2s var(--ease)}
-  .caption{font-size:clamp(24px,2.2vw,34px);font-weight:600;text-align:center;min-height:2.6em;max-width:760px;line-height:1.5;margin:10px auto 18px;transition:opacity .4s}
+  .caption{font-size:clamp(30px,2.8vw,44px);font-weight:700;text-align:center;min-height:1.3em;max-width:760px;line-height:1.3;margin:6px auto 12px;transition:opacity .4s}
   .caption.fade{opacity:0}
   .values{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;opacity:0;transform:translateY(16px);transition:.9s var(--ease)}
   .built .values{opacity:1;transform:none}
   .values button{border:1.5px solid rgba(231,214,176,.45);border-radius:40px;padding:12px 24px;font-size:19px;font-weight:600;transition:.3s}
   .values button:hover{border-color:var(--cream)}
   .values button.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+  .topv{display:grid;gap:16px;justify-items:center}
+  .capbox{text-align:center;min-height:6em}
+  .why{font-size:clamp(18px,1.4vw,22px);font-weight:300;opacity:.85;max-width:720px;margin:0 auto;line-height:1.6;transition:opacity .4s}
+  .why.fade{opacity:0}
   .kick{font-size:14px;letter-spacing:.22em;color:var(--terra);font-weight:600;text-align:center}
-  .v-shutfut .stroke.show,.v-shutfut .bar.show{opacity:.2}
-  .v-shutfut .core{transform:scale(1.08)}
-  .v-kenut .stroke.show{transform:translate(-7%,-5%)}
-  .v-kenut .bar.show{transform:translate(7%,5%)}
-  .v-kenut .core{opacity:.2!important}
-  .v-meoravut .bar.show{opacity:.15}.v-meoravut .core{opacity:.3!important}
-  .v-meoravut .stroke.show{opacity:.9;transform:translate(3%,4%)}
-  .v-ichpatiyut .p.show{opacity:.85}
-  .v-ichpatiyut .ink{transform:scale(1.05)}
-  .v-nagish .stroke.show{opacity:.15}.v-nagish .core{opacity:.3!important}
-  .v-nagish .bar.show{opacity:.9;transform:scale(1.04)}
-  .v-karka .stroke.show{opacity:.15}
-  .v-karka .bar.show{opacity:.85}
-  .v-karka .base{stroke-dashoffset:0}
 </style>
 </head>
 <body>
@@ -54,6 +44,15 @@
 </header>
 
 <section class="stage" id="stage">
+  <div class="topv"><p class="kick">הערכים שלי</p>
+    <div class="values" id="values">
+      <button data-v="kenut">כנות</button>
+      <button data-v="meoravut">מעורבות</button>
+      <button data-v="ichpatiyut">אכפתיות</button>
+      <button data-v="nagish">נגיש</button>
+      <button data-v="shutfut">שותפות</button>
+    </div>
+  </div>
   <div class="eye">
     <svg viewBox="208 229 34 31" id="eyesvg">
       <line class="base" x1="206" y1="258.2" x2="244" y2="258.2"/>
@@ -64,44 +63,35 @@
       </g>
     </svg>
   </div>
-  <div>
-    <p class="kick">הערכים שלי</p>
-    <p class="caption" id="cap"></p>
-    <div class="values" id="values">
-      <button data-v="kenut">כנות</button>
-      <button data-v="meoravut">מעורבות</button>
-      <button data-v="ichpatiyut">אכפתיות</button>
-      <button data-v="nagish">נגיש</button>
-      <button data-v="shutfut">שותפות</button>
-    </div>
-  </div>
+  <div class="capbox"><p class="caption" id="cap"></p><p class="why" id="why"></p></div>
 </section>
 
 <script src="js/noa.js?v=4"></script>
 <script>
 const V={
-  kenut:'בוטות. ישירות. נוכחות.',
-  meoravut:'הקשרים בין אנשים',
-  ichpatiyut:'דואגת לפני שמבקשים',
-  nagish:'בגובה העיניים',
-  shutfut:'אחת מהצוות, לא ספקית'
+  kenut:['בוטות. ישירות. נוכחות.','שתי השכבות בלוגו שקופות ורואים דרכן. אין מה להסתיר, ואני אומרת מה עובד ומה לא.'],
+  meoravut:['הקשרים בין אנשים','הקווים נכנסים אחד בשני, כמו הקשר שנבנה ביני לבין הצוות והמטופלות שלך.'],
+  ichpatiyut:['דואגת לפני שמבקשים','אין בלוגו אף פינה חדה. אני שמה לב למה שחסר לך עוד לפני שאמרת.'],
+  nagish:['בגובה העיניים','העין באמצע נשארת פתוחה. אפשר לפנות אליי, לשאול ולקבל תשובה פשוטה.'],
+  shutfut:['אחת מהצוות, לא ספקית','איפה ששני הקווים נפגשים, הצבע מתמלא. את התוכן אנחנו בונות יחד.']
 };
 const STEPS=[
   ['stroke','קו אחד, שקוף. זאת אני.'],
   ['bar','קו שני, שקוף גם הוא. זאת את, והקליניקה שלך.'],
   ['core','איפה שנפגשנו, הצבע מתמלא. שם נבנה התוכן.']
 ];
-const INTRO='לחצי על ערך כדי לראות איפה הוא בלוגו.';
+const INTRO='לחצי על ערך';
 const svg=document.getElementById('eyesvg'), cap=document.getElementById('cap'), stage=document.getElementById('stage'), vals=document.getElementById('values');
-function say(t){cap.classList.add('fade');setTimeout(()=>{cap.textContent=t;cap.classList.remove('fade')},350)}
+const why=document.getElementById('why');
+function say(t,w=''){cap.classList.add('fade');why.classList.add('fade');setTimeout(()=>{cap.textContent=t;why.textContent=w;cap.classList.remove('fade');why.classList.remove('fade')},350)}
 STEPS.forEach(([k,t],i)=>setTimeout(()=>{svg.querySelector('.'+k).classList.add('show');say(t)},800+i*2300));
 setTimeout(()=>{stage.classList.add('built');say(INTRO)},800+STEPS.length*2300+400);
 vals.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const on=b.classList.contains('on');
   vals.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
-  if(on){svg.setAttribute('class','');say(INTRO);return}
-  b.classList.add('on');svg.setAttribute('class','v-'+b.dataset.v);say(V[b.dataset.v]);
+  if(on){say(INTRO);return}
+  b.classList.add('on');say(...V[b.dataset.v]);
 });
 (async()=>{await mountLogos();curtainLinks()})();
 </script>
