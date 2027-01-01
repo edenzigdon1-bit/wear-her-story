@@ -23,6 +23,8 @@ js/marker.js      the yellow marker on the story page
 js/fitdata.js     the cut of every look: shoulders, sleeves, neck, bag, measured from its photo
 js/fit.js         the fitting room: stretches body, sleeves and bag over the visitor (WebGL)
 js/mirror.js      the mirror: camera, body tracking (MediaPipe Pose), tickets, and the place behind you
+js/reel.js        a silent film that goes round, its end melting into its beginning
+js/her.js         Rachel on the posters as a film, the green screen taken out live (WebGL)
 js/posters.js     the small things that move on the posters
 js/intro.js       the teaser
 story.html        the presentation
