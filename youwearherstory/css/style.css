@@ -191,8 +191,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 @media (max-aspect-ratio:1/1){
   .poster .nm .the{font-size:7.4vw;line-height:1.3}
   .poster .nm{font-size:15vw;line-height:.95;white-space:normal}
-  .poster .nm{left:7vw!important;top:auto!important;bottom:5svh;right:5vw;z-index:4;text-shadow:0 0 5vw rgba(20,12,28,.4)}
-  .poster .her{left:50%!important;top:9svh!important;height:66svh!important;transform:translateX(-50%)}
+  .poster .nm{left:7vw!important;top:auto!important;bottom:5svh;width:88vw;z-index:4;text-shadow:0 0 5vw rgba(20,12,28,.4)}
+  .poster .her{left:50vw!important;top:9svh!important;height:66svh!important;transform:translateX(-50%)}
   .poster .pz{display:none}
   #track{z-index:4}   /* her tickets lie over the clothes, which are drawn on #cloth */
   .poster:not(.end) br.w{display:none}
@@ -311,7 +311,7 @@ canvas.blk{position:absolute;z-index:5;pointer-events:none;filter:drop-shadow(.3
 .steam1 i:nth-child(2){left:52%;animation-delay:1.2s}.steam1 i:nth-child(3){left:18%;animation-delay:2.3s}
 @keyframes steam1{0%{opacity:0;transform:translateY(2svh) scale(.6,.5)}35%{opacity:.85}100%{opacity:0;transform:translate(.8svh,-7svh) scale(1.5,1.2) rotate(8deg)}}
 @media (prefers-reduced-motion:reduce){.steam1{display:none}}
-@media (max-aspect-ratio:1/1){ .poster .hz,.floor,img.comer,.steam1{display:none} }
+@media (max-aspect-ratio:1/1){ .poster .hz[data-k="h-pass"]{display:none}.steam1{width:5svh}.poster .hz .card{width:4svh;height:2.55svh} }
 
 /* the rod passes through the suitcase handle: a short piece of it is drawn in front */
 
