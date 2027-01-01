@@ -30,8 +30,8 @@
   .values button:hover{border-color:var(--cream)}
   .values button.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
   .topv{display:grid;gap:18px;justify-items:center}
-  .hwtitle{width:min(620px,70vw);color:var(--terra)}
-  .caption.step{font-weight:300;font-size:clamp(22px,1.9vw,30px);color:var(--terra);letter-spacing:.01em}
+  .hwtitle{width:min(480px,60vw);color:var(--terra)}
+  .caption.step{font-weight:300;font-size:clamp(22px,1.9vw,30px);color:var(--cream);letter-spacing:.01em}
   .v-kenut .stroke.show{transform:translate(-7%,-5%)} .v-kenut .bar.show{transform:translate(7%,5%)} .v-kenut .core{opacity:.2!important}
   .v-meoravut .bar.show{opacity:.15} .v-meoravut .core{opacity:.3!important} .v-meoravut .stroke.show{opacity:.9}
   .v-ichpatiyut .p.show{opacity:.85} .v-ichpatiyut .ink{transform:scale(1.05)}
@@ -100,7 +100,7 @@ vals.addEventListener('click',e=>{
   if(on){svg.setAttribute('class','');say(INTRO,'',true);return}
   b.classList.add('on');svg.setAttribute('class','v-'+b.dataset.v);say(...V[b.dataset.v]);
 });
-(async()=>{await mountLogos();curtainLinks();await loadGlyphs();handText(document.getElementById('hwtitle'),'הערכים שלי',{unit:Math.min(40,innerWidth*.028),gap:.2,space:1.1,lineH:2.2,align:'center'})})();
+(async()=>{await mountLogos();curtainLinks();await loadGlyphs();handText(document.getElementById('hwtitle'),'הערכים שלי',{unit:Math.min(30,innerWidth*.021),gap:.2,space:1.1,lineH:2.2,align:'center'})})();
 </script>
 </body>
 </html>
