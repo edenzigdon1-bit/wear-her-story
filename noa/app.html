@@ -2,11 +2,11 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#E7D6B0">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-v2.png">
+<link rel="icon" href="assets/icons/icon-192-v2.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="נעה">
@@ -30,13 +30,15 @@
   .app .island{position:absolute;top:10px;left:50%;translate:-50% 0;width:32%;height:28px;border-radius:20px;background:#111;z-index:9}
   .view{flex:1;overflow-y:auto;scrollbar-width:none;padding:58px 18px 100px;animation:vin .5s var(--ease)}
   .view::-webkit-scrollbar{display:none}
-  @keyframes vin{from{opacity:0;transform:translateY(14px)}}
-  .tabs{position:absolute;bottom:0;inset-inline:0;height:84px;padding:10px 10px 22px;background:rgba(250,245,234,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(94,65,47,.1);display:grid;grid-template-columns:repeat(5,1fr)}
+  @keyframes vin{from{opacity:0}}
+  .tabs{position:absolute;bottom:0;inset-inline:0;height:84px;padding:10px 10px 22px;background:rgba(250,245,234,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(94,65,47,.1);display:grid;grid-template-columns:repeat(4,1fr);align-items:start;z-index:20}
   .tabs[hidden]{display:none}
-  .tabs button{display:grid;justify-items:center;gap:3px;font-size:11.5px;color:var(--brown);opacity:.55;transition:.25s}
-  .tabs button span{font-size:20px;line-height:1}
-  .tabs button.on{opacity:1;font-weight:700}
-  .tabs button.on span{color:var(--terra)}
+  .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;width:100%;min-width:0;padding:0;font-size:11.5px;color:var(--brown);opacity:.5;transition:opacity .25s;-webkit-tap-highlight-color:transparent}
+  .tabs button svg{width:24px;height:24px;flex:none;display:block}
+  .tabs button b{font-weight:600;line-height:1;white-space:nowrap}
+  .tabs button.on{opacity:1}
+  .tabs button.on svg{color:var(--terra)}
+  .tabs button.on b{font-weight:800}
   .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
   .hd h2{font-size:26px;line-height:1.1}
   .hd small{display:block;font-size:14px;opacity:.6;font-weight:400;margin-top:3px}
@@ -61,7 +63,7 @@
   .ig-share{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
   .ig-share .thumb{aspect-ratio:4/5;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:700;text-align:center;padding:4px;line-height:1.15}
   .add{position:sticky;bottom:0;display:flex;gap:8px;padding-top:8px}
-  .add input{flex:1;font:inherit;font-size:15px;border:1.5px solid rgba(94,65,47,.2);border-radius:30px;padding:11px 16px;background:#fff;outline:none}
+  .add input{flex:1;font:inherit;font-size:16px;border:1.5px solid rgba(94,65,47,.2);border-radius:30px;padding:11px 16px;background:#fff;outline:none}
   .add button{width:46px;height:46px;border-radius:50%;background:var(--terra);color:#fff;font-size:22px;flex:none}
   .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:16px}
   .days button{border-radius:14px;padding:8px 0;font-size:12px;display:grid;gap:2px;background:#fff}
@@ -127,7 +129,13 @@
     .side{display:none}
     .dev{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}
     .app{border-radius:0}.app .island{display:none}
-    .view{padding-top:calc(24px + env(safe-area-inset-top))}
+    html,body{height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%}
+    .dev{position:fixed;inset:0;height:auto}
+    .app{position:absolute;inset:0;height:auto}
+    .view{padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(110px + env(safe-area-inset-bottom));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+    .tabs{position:fixed;left:0;right:0;bottom:0;height:auto;padding:9px 0 calc(8px + env(safe-area-inset-bottom));grid-template-columns:repeat(4,minmax(0,1fr));transform:translateZ(0)}
+    .view{overscroll-behavior:none;touch-action:pan-y;overflow-x:hidden}
+    html,body{touch-action:pan-y}
   }
 </style>
 </head>
@@ -158,7 +166,8 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(_)
 
 let C=null, tab='home', noteFilter='all', sub=null, planView='status';
 const view=document.getElementById('view'), tabs=document.getElementById('tabs');
-const TABS=[['home','⌂','בית'],['plan','▦','תוכן'],['ideas','✎','רעיונות'],['ig','◫','אינסטגרם']];
+const ICO={"home": "<path d=\"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/>", "plan": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"2\"/><path d=\"M3 9h18M8 2v4M16 2v4\"/>", "ideas": "<path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/>", "ig": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.3\" cy=\"6.7\" r=\".6\" fill=\"currentColor\"/>"};
+const TABS=[['home','','בית'],['plan','','תוכן'],['ideas','','רעיונות'],['ig','','אינסטגרם']];
 const MAYA=CLINICS.find(c=>c.key==='maya');
 
 function notes(){
@@ -185,7 +194,7 @@ const ST={wait:['מחכה לאישורך','s-wait'],edit:['נעה עורכת','s
 function render(){
   if(!C){ tabs.hidden=true; view.innerHTML=loginHTML(); return }
   tabs.hidden=false;
-  tabs.innerHTML=TABS.map(([k,i,l])=>`<button data-t="${k}" class="${k===tab&&!sub?'on':''}"><span>${i}</span>${l}</button>`).join('');
+  tabs.innerHTML=TABS.map(([k,i,l])=>`<button data-t="${k}" class="${k===tab&&!sub?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg><b>${l}</b></button>`).join('');
   view.style.animation='none'; view.offsetHeight; view.style.animation='';
   view.scrollTop=0;
   view.innerHTML=sub==='shoot'?shoot():({home,plan,ideas,ig})[tab]();
