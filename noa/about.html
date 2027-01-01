@@ -30,7 +30,8 @@
   .values button:hover{border-color:var(--cream)}
   .values button.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
   .topv{display:grid;gap:18px;justify-items:center}
-  .topv h1{font-size:clamp(40px,4vw,64px);font-weight:800;line-height:1}
+  .hwtitle{width:min(620px,70vw);color:var(--terra)}
+  .caption.step{font-weight:300;font-size:clamp(22px,1.9vw,30px);color:var(--terra);letter-spacing:.01em}
   .v-kenut .stroke.show{transform:translate(-7%,-5%)} .v-kenut .bar.show{transform:translate(7%,5%)} .v-kenut .core{opacity:.2!important}
   .v-meoravut .bar.show{opacity:.15} .v-meoravut .core{opacity:.3!important} .v-meoravut .stroke.show{opacity:.9}
   .v-ichpatiyut .p.show{opacity:.85} .v-ichpatiyut .ink{transform:scale(1.05)}
@@ -50,7 +51,7 @@
 </header>
 
 <section class="stage" id="stage">
-  <div class="topv"><h1>הערכים שלי</h1>
+  <div class="topv"><div class="hwtitle" id="hwtitle" aria-label="הערכים שלי"></div>
     <div class="values" id="values">
       <button data-v="kenut">כנות</button>
       <button data-v="meoravut">מעורבות</button>
@@ -72,14 +73,14 @@
   <div class="capbox"><p class="caption" id="cap"></p><p class="why" id="why"></p></div>
 </section>
 
-<script src="js/noa.js?v=4"></script>
+<script src="js/noa.js?v=6"></script>
 <script>
 const V={
-  kenut:['בוטות. ישירות. נוכחות.','אני אומרת את האמת גם כשהיא לא נוחה, ונמצאת שם באמת. לכן בלוגו מודגשות שתי השכבות השקופות: הן זזות קצת זו מזו, ורואים דרכן שאין מה להסתיר.'],
-  meoravut:['הקשרים בין אנשים','אני לא עובדת מבחוץ. אני מכירה את האנשים בקליניקה, והתוכן נבנה מהקשרים ביניהם. לכן מודגש הקו שנכנס פנימה אל תוך האות, כמו שאני נכנסת פנימה לקליניקה.'],
-  ichpatiyut:['דואגת לפני שמבקשים','אני שמה לב למה שחסר לך עוד לפני שביקשת. לכן כל הלוגו מודגש ומתרכך: אין בו אף פינה חדה, וכל הקצוות מעוגלים.'],
-  nagish:['בגובה העיניים','קל לפנות אליי, ואני מדברת בשפה פשוטה, בלי מילים מפוצצות. לכן מודגשת הקערה הפתוחה שבצד: היא לא נסגרת, ותמיד אפשר להיכנס.'],
-  shutfut:['אחת מהצוות, לא ספקית','אני לא ספקית שמגיעה עם תבנית. אני חלק מהצוות, ואת התוכן אנחנו בונות יחד. לכן מודגש החלק התחתון: המקום שבו שני הקווים נפגשים והצבע מתמלא.']
+  kenut:['בוטות. ישירות. נוכחות.','אני אומרת את האמת גם כשהיא לא נוחה, ונמצאת שם באמת.'],
+  meoravut:['הקשרים בין אנשים','אני לא עובדת מבחוץ. אני מכירה את האנשים בקליניקה, והתוכן נבנה מהקשרים ביניהם.'],
+  ichpatiyut:['דואגת לפני שמבקשים','אני שמה לב למה שחסר לך עוד לפני שביקשת.'],
+  nagish:['בגובה העיניים','קל לפנות אליי, ואני מדברת בשפה פשוטה, בלי מילים מפוצצות.'],
+  shutfut:['אחת מהצוות, לא ספקית','אני לא ספקית שמגיעה עם תבנית. אני חלק מהצוות, ואת התוכן אנחנו בונות יחד.']
 };
 const STEPS=[
   ['stroke','קו אחד, שקוף. זאת אני.'],
@@ -89,17 +90,17 @@ const STEPS=[
 const INTRO='לחצי על ערך';
 const svg=document.getElementById('eyesvg'), cap=document.getElementById('cap'), stage=document.getElementById('stage'), vals=document.getElementById('values');
 const why=document.getElementById('why');
-function say(t,w=''){cap.classList.add('fade');why.classList.add('fade');setTimeout(()=>{cap.textContent=t;why.textContent=w;cap.classList.remove('fade');why.classList.remove('fade')},350)}
-STEPS.forEach(([k,t],i)=>setTimeout(()=>{svg.querySelector('.'+k).classList.add('show');say(t)},800+i*2300));
-setTimeout(()=>{stage.classList.add('built');say(INTRO)},800+STEPS.length*2300+400);
+function say(t,w='',step=false){cap.classList.add('fade');why.classList.add('fade');setTimeout(()=>{cap.textContent=t;why.textContent=w;cap.classList.toggle('step',step);cap.classList.remove('fade');why.classList.remove('fade')},350)}
+STEPS.forEach(([k,t],i)=>setTimeout(()=>{svg.querySelector('.'+k).classList.add('show');say(t,'',true)},800+i*2300));
+setTimeout(()=>{stage.classList.add('built');say(INTRO,'',true)},800+STEPS.length*2300+400);
 vals.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const on=b.classList.contains('on');
   vals.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
-  if(on){svg.setAttribute('class','');say(INTRO);return}
+  if(on){svg.setAttribute('class','');say(INTRO,'',true);return}
   b.classList.add('on');svg.setAttribute('class','v-'+b.dataset.v);say(...V[b.dataset.v]);
 });
-(async()=>{await mountLogos();curtainLinks()})();
+(async()=>{await mountLogos();curtainLinks();await loadGlyphs();handText(document.getElementById('hwtitle'),'הערכים שלי',{unit:Math.min(40,innerWidth*.028),gap:.2,space:1.1,lineH:2.2,align:'center'})})();
 </script>
 </body>
 </html>

@@ -27,10 +27,6 @@
   @keyframes drop{from{transform:translate(-20%,-90%) rotate(-50deg);opacity:0}}
   @keyframes swing{from{transform:translate(90%,25%) rotate(40deg);opacity:0}}
   .ghosts{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .ghosts .ghost{top:-40vh!important;bottom:auto!important;animation:fall 26s linear infinite}
-  .ghosts .ghost:nth-child(2){animation-duration:34s;animation-delay:-14s}
-  .ghosts .ghost:nth-child(3){animation-duration:30s;animation-delay:-24s;width:18vw!important;right:38vw!important;opacity:.08}
-  @keyframes fall{from{translate:0 -10vh;rotate:-20deg}to{translate:0 150vh;rotate:40deg}}
   section,.foot{position:relative;z-index:1}
   .lockup{width:min(62vw,820px)}
   .lockup svg{width:100%;display:block;overflow:visible}
@@ -185,7 +181,14 @@
   // ghosts drift with the mouse
   const ghosts=[...document.querySelectorAll('.ghost')];
   addEventListener('pointermove',e=>{const nx=e.clientX/innerWidth-.5, ny=e.clientY/innerHeight-.5;
-    ghosts.forEach(g=>g.style.transform=`translate(${nx*g.dataset.depth}px,${ny*g.dataset.depth}px)`)});
+    ghosts.forEach(g=>{g._mx=nx*g.dataset.depth;g._my=ny*g.dataset.depth})});
+  // the background pieces rest, and glide to a new place only when you scroll
+  ghosts.forEach(g=>{g._y=0;g._r=0;g._mx=0;g._my=0});
+  (function glide(){const y=scrollY, vh=innerHeight;
+    ghosts.forEach((g,i)=>{const ty=Math.sin(y/(650+i*220)+i*2)*vh*.3-Math.sin(i*2)*vh*.3, tr=(i===1?-18:0)+y/vh*(i===1?-24:20);
+      g._y+=(ty-g._y)*.09; g._r+=(tr-g._r)*.09;
+      g.style.transform=`translate(${g._mx}px,${g._y+g._my}px) rotate(${g._r}deg)`});
+    requestAnimationFrame(glide)})();
   // scroll-linked transitions: hero recedes, words light up, panels open to full width
   await loadGlyphs();
   const quote=document.getElementById('quote'); let gls=[];
